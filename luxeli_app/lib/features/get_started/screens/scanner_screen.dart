@@ -1,37 +1,58 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
-import '../widgets/scanner_frame.dart';
 import '../models/app_state_model.dart';
+import '../widgets/scanner_frame.dart';
 
-class ScannerScreen extends StatelessWidget {
+class ScannerScreen extends StatefulWidget {
   const ScannerScreen({Key? key}) : super(key: key);
 
   @override
+  State<ScannerScreen> createState() => _ScannerScreenState();
+}
+
+class _ScannerScreenState extends State<ScannerScreen> {
+  bool _hasStartedScanning = false;
+
+  @override
   Widget build(BuildContext context) {
+    // Start scanning when the screen is first displayed
+    if (!_hasStartedScanning) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        context.read<AppProvider>().startScanning();
+      });
+      _hasStartedScanning = true;
+    }
+
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
         child: Consumer<AppProvider>(
           builder: (context, appProvider, child) {
-            // Check if we should navigate to home
+            // Check if we should navigate to home directly after scanning
             if (appProvider.currentScreen == AppScreen.home) {
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 Navigator.of(context).pushReplacementNamed('/home');
               });
             }
-            
+            // Check if we should navigate to confirmation (in case we want to keep that option)
+            else if (appProvider.currentScreen == AppScreen.confirmation) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                Navigator.of(context).pushReplacementNamed('/confirmation');
+              });
+            }
+
             return Stack(
               children: [
                 // Camera view (mock)
                 _buildCameraView(),
-                
+
                 // Top bar
                 _buildTopBar(context),
-                
+
                 // Scanner frame with corners
                 Center(child: ScannerFrame()),
-                
+
                 // Bottom section
                 _buildBottomSection(),
               ],

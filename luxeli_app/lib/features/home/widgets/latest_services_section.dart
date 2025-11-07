@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+
+class LatestServicesSection extends StatelessWidget {
+  const LatestServicesSection({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Latest Services',
+            style: TextStyle(
+              fontFamily: 'Fustat',
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              color: Colors.black,
+            ),
+          ),
+          SizedBox(height: 12),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            physics: BouncingScrollPhysics(),
+            child: Row(
+              children: [
+                _buildServiceChip(
+                  icon: Icons.cleaning_services_outlined,
+                  label: 'Housekeeping',
+                  onTap: () {},
+                ),
+                SizedBox(width: 12),
+                _buildServiceChip(
+                  icon: Icons.delivery_dining_outlined,
+                  label: 'Delivery',
+                  onTap: () {},
+                ),
+                SizedBox(width: 12),
+                _buildServiceChip(
+                  icon: Icons.local_laundry_service_outlined,
+                  label: 'Laundry',
+                  onTap: () {},
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildServiceChip({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 8,
+              offset: Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 20, color: Colors.black),
+            SizedBox(width: 8),
+            Text(
+              label,
+              style: TextStyle(
+                fontFamily: 'Fustat',
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                color: Colors.black,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

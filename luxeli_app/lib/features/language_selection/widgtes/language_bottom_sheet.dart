@@ -3,7 +3,7 @@ import 'package:luxeli_app/features/language_selection/provider/language_provide
 import 'package:provider/provider.dart';
 
 class LanguageBottomSheet extends StatelessWidget {
-  const LanguageBottomSheet({Key? key}) : super(key: key);
+  const LanguageBottomSheet({super.key});
 
   @override
   Widget build(BuildContext context) {

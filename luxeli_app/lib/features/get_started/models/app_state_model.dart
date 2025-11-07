@@ -2,6 +2,7 @@ enum AppScreen {
   getStarted,
   connection,
   scanner,
+  confirmation,
   home, // Added home screen
 }
 

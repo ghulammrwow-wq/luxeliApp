@@ -1,0 +1,147 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/home_provider.dart';
+import '../models/activity_model.dart';
+import 'service_item_card.dart';
+
+class MostRequestedSection extends StatelessWidget {
+  const MostRequestedSection({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Title and Subtitle
+          Text(
+            'Most Requested Items',
+            style: TextStyle(
+              fontFamily: 'Fustat',
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              color: Colors.black,
+            ),
+          ),
+          SizedBox(height: 4),
+          Text(
+            'See what guests request the most.',
+            style: TextStyle(
+              fontFamily: 'Fustat',
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+              color: Colors.black.withOpacity(0.6),
+            ),
+          ),
+          SizedBox(height: 16),
+
+          // Category Tabs
+          _buildCategoryTabs(),
+
+          SizedBox(height: 16),
+
+          // Service Items
+          _buildServiceItems(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCategoryTabs() {
+    return Consumer<HomeProvider>(
+      builder: (context, provider, child) {
+        return Row(
+          children: [
+            _buildCategoryTab(
+              context,
+              label: 'Bookings',
+              isSelected: provider.selectedCategory == ServiceCategory.bookings,
+              onTap: () =>
+                  provider.setSelectedCategory(ServiceCategory.bookings),
+            ),
+            SizedBox(width: 8),
+            _buildCategoryTab(
+              context,
+              label: 'Housekeeping',
+              isSelected:
+                  provider.selectedCategory == ServiceCategory.housekeeping,
+              onTap: () =>
+                  provider.setSelectedCategory(ServiceCategory.housekeeping),
+            ),
+            SizedBox(width: 8),
+            _buildCategoryTab(
+              context,
+              label: 'Activities',
+              isSelected:
+                  provider.selectedCategory == ServiceCategory.activities,
+              onTap: () =>
+                  provider.setSelectedCategory(ServiceCategory.activities),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildCategoryTab(
+    BuildContext context, {
+    required String label,
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? Colors.white : Colors.transparent,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: isSelected
+                ? Colors.transparent
+                : Colors.black.withOpacity(0.1),
+            width: 1,
+          ),
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.06),
+                    blurRadius: 8,
+                    offset: Offset(0, 2),
+                  ),
+                ]
+              : null,
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontFamily: 'Fustat',
+            fontSize: 14,
+            fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+            color: Colors.black,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildServiceItems() {
+    return Consumer<HomeProvider>(
+      builder: (context, provider, child) {
+        return Row(
+          children: provider.serviceItems.map((item) {
+            return Expanded(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  right: item == provider.serviceItems.last ? 0 : 12,
+                ),
+                child: ServiceItemCard(item: item),
+              ),
+            );
+          }).toList(),
+        );
+      },
+    );
+  }
+}

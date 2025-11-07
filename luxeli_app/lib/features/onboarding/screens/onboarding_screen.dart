@@ -61,7 +61,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     onSkip: () {
                       if (provider.isLastPage) {
                         provider.completeOnboarding();
-                        Navigator.of(context).pushReplacementNamed('/get-started');
+                        Navigator.of(
+                          context,
+                        ).pushReplacementNamed('/get-started');
                       } else {
                         provider.skipToEnd();
                       }
@@ -69,7 +71,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     onNext: () {
                       if (provider.isLastPage) {
                         provider.completeOnboarding();
-                        Navigator.of(context).pushReplacementNamed('/get-started');
+                        Navigator.of(
+                          context,
+                        ).pushReplacementNamed('/get-started');
                       } else {
                         provider.nextPage();
                       }

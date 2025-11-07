@@ -1,0 +1,35 @@
+class CleaningRequest {
+  final String id;
+  final String title;
+  final String description;
+  final DateTime date;
+  final String status;
+  final List<String> itemsNeeded;
+
+  CleaningRequest({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.date,
+    required this.status,
+    required this.itemsNeeded,
+  });
+
+  CleaningRequest copyWith({
+    String? id,
+    String? title,
+    String? description,
+    DateTime? date,
+    String? status,
+    List<String>? itemsNeeded,
+  }) {
+    return CleaningRequest(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      date: date ?? this.date,
+      status: status ?? this.status,
+      itemsNeeded: itemsNeeded ?? this.itemsNeeded,
+    );
+  }
+}

@@ -20,6 +20,11 @@ class AppProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void navigateToConfirmation() {
+    _state = _state.copyWith(currentScreen: AppScreen.confirmation);
+    notifyListeners();
+  }
+
   void navigateToGetStarted() {
     _state = _state.copyWith(currentScreen: AppScreen.getStarted);
     notifyListeners();
@@ -47,7 +52,7 @@ class AppProvider extends ChangeNotifier {
     // Show success message
     await Future.delayed(Duration(milliseconds: 500));
 
-    // Navigate to home screen after successful scan
+    // Navigate directly to home screen after successful scan
     _state = _state.copyWith(currentScreen: AppScreen.home);
     notifyListeners();
   }

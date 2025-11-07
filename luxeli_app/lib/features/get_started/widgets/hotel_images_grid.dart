@@ -11,28 +11,81 @@ class HotelImagesGrid extends StatelessWidget {
       child: Stack(
         children: [
           // Left edge images
-          _buildLeftEdgeImage(top: -2, asset: 'assets/images/onboarding/onboarding1.png'),
-          _buildLeftEdgeImage(top: 85, asset: 'assets/images/onboarding/onboarding2.png'),
-          _buildLeftEdgeImage(top: 172, asset: 'assets/images/onboarding/onboarding3.png'),
-          
+          _buildLeftEdgeImage(
+            top: -2,
+            asset: 'assets/images/onboarding/onboarding1.png',
+          ),
+          _buildLeftEdgeImage(
+            top: 85,
+            asset: 'assets/images/onboarding/onboarding2.png',
+          ),
+          _buildLeftEdgeImage(
+            top: 172,
+            asset: 'assets/images/onboarding/onboarding3.png',
+          ),
+
           // Right edge images
-          _buildRightEdgeImage(top: -2, asset: 'assets/images/onboarding/onboarding4.png'),
-          _buildRightEdgeImage(top: 85, asset: 'assets/images/onboarding/onboarding5.png'),
-          _buildRightEdgeImage(top: 172, asset: 'assets/images/onboarding/onboarding1.png'),
-          
+          _buildRightEdgeImage(
+            top: -2,
+            asset: 'assets/images/onboarding/onboarding4.png',
+          ),
+          _buildRightEdgeImage(
+            top: 85,
+            asset: 'assets/images/onboarding/onboarding5.png',
+          ),
+          _buildRightEdgeImage(
+            top: 172,
+            asset: 'assets/images/onboarding/onboarding1.png',
+          ),
+
           // Top row images
-          _buildTopImage(left: 67, width: 80, height: 50, asset: 'assets/images/onboarding/onboarding2.png'),
-          _buildTopImage(left: 156, width: 80, height: 87, asset: 'assets/images/onboarding/onboarding3.png'),
-          _buildTopImage(left: 245, width: 80, height: 50, asset: 'assets/images/onboarding/onboarding4.png'),
-          
+          _buildTopImage(
+            left: 67,
+            width: 80,
+            height: 50,
+            asset: 'assets/images/onboarding/onboarding2.png',
+          ),
+          _buildTopImage(
+            left: 156,
+            width: 80,
+            height: 87,
+            asset: 'assets/images/onboarding/onboarding3.png',
+          ),
+          _buildTopImage(
+            left: 245,
+            width: 80,
+            height: 50,
+            asset: 'assets/images/onboarding/onboarding4.png',
+          ),
+
           // Middle row images
-          _buildMiddleImage(left: 67, top: 50, asset: 'assets/images/onboarding/onboarding5.png'),
-          _buildMiddleImage(left: 156, top: 87, asset: 'assets/images/onboarding/onboarding1.png'),
-          _buildMiddleImage(left: 245, top: 50, asset: 'assets/images/onboarding/onboarding2.png'),
-          
+          _buildMiddleImage(
+            left: 67,
+            top: 50,
+            asset: 'assets/images/onboarding/onboarding5.png',
+          ),
+          _buildMiddleImage(
+            left: 156,
+            top: 87,
+            asset: 'assets/images/onboarding/onboarding1.png',
+          ),
+          _buildMiddleImage(
+            left: 245,
+            top: 50,
+            asset: 'assets/images/onboarding/onboarding2.png',
+          ),
+
           // Bottom row images
-          _buildMiddleImage(left: 67, top: 138, asset: 'assets/images/onboarding/onboarding3.png'),
-          _buildMiddleImage(left: 245, top: 138, asset: 'assets/images/onboarding/onboarding4.png'),
+          _buildMiddleImage(
+            left: 67,
+            top: 138,
+            asset: 'assets/images/onboarding/onboarding3.png',
+          ),
+          _buildMiddleImage(
+            left: 245,
+            top: 138,
+            asset: 'assets/images/onboarding/onboarding4.png',
+          ),
         ],
       ),
     );
@@ -50,10 +103,7 @@ class HotelImagesGrid extends StatelessWidget {
             topRight: Radius.circular(8),
             bottomRight: Radius.circular(8),
           ),
-          image: DecorationImage(
-            image: AssetImage(asset),
-            fit: BoxFit.cover,
-          ),
+          image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover),
         ),
       ),
     );
@@ -71,10 +121,7 @@ class HotelImagesGrid extends StatelessWidget {
             topLeft: Radius.circular(8),
             bottomLeft: Radius.circular(8),
           ),
-          image: DecorationImage(
-            image: AssetImage(asset),
-            fit: BoxFit.cover,
-          ),
+          image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover),
         ),
       ),
     );
@@ -97,16 +144,17 @@ class HotelImagesGrid extends StatelessWidget {
             bottomLeft: Radius.circular(8),
             bottomRight: Radius.circular(8),
           ),
-          image: DecorationImage(
-            image: AssetImage(asset),
-            fit: BoxFit.cover,
-          ),
+          image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover),
         ),
       ),
     );
   }
 
-  Widget _buildMiddleImage({required double left, required double top, required String asset}) {
+  Widget _buildMiddleImage({
+    required double left,
+    required double top,
+    required String asset,
+  }) {
     return Positioned(
       left: left,
       top: top,
@@ -115,10 +163,7 @@ class HotelImagesGrid extends StatelessWidget {
         height: 80,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
-          image: DecorationImage(
-            image: AssetImage(asset),
-            fit: BoxFit.cover,
-          ),
+          image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover),
         ),
       ),
     );

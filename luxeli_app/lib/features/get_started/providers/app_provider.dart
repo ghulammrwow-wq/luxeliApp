@@ -1,0 +1,65 @@
+import 'package:flutter/material.dart';
+import '../models/app_state_model.dart';
+
+class AppProvider extends ChangeNotifier {
+  AppStateModel _state = AppStateModel();
+
+  AppStateModel get state => _state;
+  AppScreen get currentScreen => _state.currentScreen;
+  bool get isConnecting => _state.isConnecting;
+  bool get isScanning => _state.isScanning;
+  String? get scannedData => _state.scannedData;
+
+  void navigateToConnection() {
+    _state = _state.copyWith(currentScreen: AppScreen.connection);
+    notifyListeners();
+  }
+
+  void navigateToScanner() {
+    _state = _state.copyWith(currentScreen: AppScreen.scanner);
+    notifyListeners();
+  }
+
+  void navigateToGetStarted() {
+    _state = _state.copyWith(currentScreen: AppScreen.getStarted);
+    notifyListeners();
+  }
+
+  void closeModal() {
+    _state = _state.copyWith(currentScreen: AppScreen.getStarted);
+    notifyListeners();
+  }
+
+  Future<void> startScanning() async {
+    _state = _state.copyWith(isScanning: true);
+    notifyListeners();
+
+    // Simulate scanning delay
+    await Future.delayed(Duration(seconds: 2));
+
+    // Mock scanned data
+    _state = _state.copyWith(
+      isScanning: false,
+      scannedData: 'ROOM-123-CHECK-IN',
+    );
+    notifyListeners();
+
+    // Show success message
+    await Future.delayed(Duration(milliseconds: 500));
+
+    // Navigate to home screen after successful scan
+    _state = _state.copyWith(currentScreen: AppScreen.home);
+    notifyListeners();
+  }
+
+  void resetScan() {
+    _state = _state.copyWith(scannedData: null, isScanning: false);
+    notifyListeners();
+  }
+
+  void navigateToHome() {
+    // This method can be called to navigate to the home screen
+    // The actual navigation should be handled by the widget that has access to context
+    print('Navigate to home screen requested');
+  }
+}

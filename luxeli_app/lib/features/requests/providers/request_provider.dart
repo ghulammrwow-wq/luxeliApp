@@ -23,8 +23,6 @@ class RequestProvider extends ChangeNotifier {
   }
 
   void _loadMockRequests() {
-    final now = DateTime.now();
-
     _allRequests = [
       RequestModel(
         id: '15654',

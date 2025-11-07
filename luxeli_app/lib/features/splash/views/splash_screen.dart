@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:luxeli_app/core/constants/app_colors.dart';
-import 'package:luxeli_app/core/constants/app_images.dart';
 import 'package:luxeli_app/features/splash/providers/splash_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -17,7 +16,6 @@ class SplashScreen extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Use a colored container as background since we don't have the asset yet
           Container(
             color: AppColors.primaryDark,
             child: const Center(
@@ -35,7 +33,6 @@ class SplashScreen extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Image.asset(AppImages., width: 200, height: 200),
                 const SizedBox(height: 2),
                 const CircularProgressIndicator(
                   color: Colors.white,

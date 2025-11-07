@@ -10,7 +10,7 @@ import '../widgets/bottom_nav_bar.dart';
 import '../widgets/onboarding_overlay.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,8 +23,6 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               children: [
                 HomeAppBar(),
-
-                // Main Content
                 Expanded(
                   child: Container(
                     decoration: BoxDecoration(
@@ -45,21 +43,12 @@ class HomeScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             ContentHeader(),
-
                             SizedBox(height: 20),
-
                             ActivityCardsSection(),
-
                             SizedBox(height: 24),
-
-                            // Latest Services
                             LatestServicesSection(),
-
                             SizedBox(height: 24),
-
-                            // Most Requested Items
                             MostRequestedSection(),
-
                             SizedBox(height: 100),
                           ],
                         ),
@@ -70,11 +59,7 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-
-          // Bottom Navigation
           Positioned(left: 0, right: 0, bottom: 0, child: BottomNavBar()),
-
-          // Onboarding Overlay
           Consumer<HomeProvider>(
             builder: (context, provider, child) {
               if (provider.showOnboarding) {

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'dart:math' as math;
 
 class ScannerFrame extends StatelessWidget {
   const ScannerFrame({Key? key}) : super(key: key);

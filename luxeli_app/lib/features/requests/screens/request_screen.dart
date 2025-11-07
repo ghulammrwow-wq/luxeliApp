@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:luxeli_app/core/routes/app_routes.dart';
 import 'package:luxeli_app/features/requests/widgets/request_app_bar.dart';
 import 'package:luxeli_app/features/requests/widgets/request_empty_state.dart';
 import 'package:luxeli_app/features/requests/widgets/request_filter_modal.dart';
@@ -23,7 +22,7 @@ class RequestScreen extends StatelessWidget {
               children: [
                 // App Bar
                 RequestAppBar(),
-                
+
                 // Main Content
                 Expanded(
                   child: Container(
@@ -53,7 +52,7 @@ class RequestScreen extends StatelessWidget {
               ],
             ),
           ),
-          
+
           // Bottom Navigation
           Positioned(
             left: 0,
@@ -61,7 +60,7 @@ class RequestScreen extends StatelessWidget {
             bottom: 0,
             child: RequestBottomNavBar(),
           ),
-          
+
           // Filter Modal
           Consumer<RequestProvider>(
             builder: (context, provider, child) {

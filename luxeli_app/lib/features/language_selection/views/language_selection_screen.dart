@@ -10,7 +10,7 @@ class LanguageSelectionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     // Initialize languages on first build
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final provider = context.read<LanguageProvider>();
+      context.read<LanguageProvider>();
       // Removed the call to initializeLanguages since it doesn't exist
     });
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/core/utils/app_logger.dart';
 import '../models/app_state_model.dart';
 
 class AppProvider extends ChangeNotifier {
@@ -65,6 +66,6 @@ class AppProvider extends ChangeNotifier {
   void navigateToHome() {
     // This method can be called to navigate to the home screen
     // The actual navigation should be handled by the widget that has access to context
-    print('Navigate to home screen requested');
+    AppLogger.log('Navigate to home screen requested');
   }
 }

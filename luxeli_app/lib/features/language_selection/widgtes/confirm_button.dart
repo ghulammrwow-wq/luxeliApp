@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class ConfirmButton extends StatelessWidget {
   final VoidCallback? onPressed;
 
-  const ConfirmButton({Key? key, required this.onPressed}) : super(key: key);
+  const ConfirmButton({super.key, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {

@@ -5,8 +5,7 @@ import 'onboarding_logo.dart';
 class OnboardingPageContent extends StatelessWidget {
   final OnboardingModel onboardingData;
 
-  const OnboardingPageContent({Key? key, required this.onboardingData})
-    : super(key: key);
+  const OnboardingPageContent({super.key, required this.onboardingData});
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +85,7 @@ class OnboardingPageContent extends StatelessWidget {
         fontFamily: 'Fustat',
         fontSize: 16,
         fontWeight: FontWeight.w400,
-        color: Color(0xFF212121).withOpacity(0.6),
+        color: Color(0xFF212121).withValues(alpha: 0.6),
         height: 1.4,
       ),
     );

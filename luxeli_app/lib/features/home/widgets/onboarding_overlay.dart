@@ -4,12 +4,12 @@ import '../providers/home_provider.dart';
 import 'dart:ui';
 
 class OnboardingOverlay extends StatelessWidget {
-  const OnboardingOverlay({Key? key}) : super(key: key);
+  const OnboardingOverlay({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Color(0xFF2D3F5D).withOpacity(0.85),
+      color: Color(0xFF2D3F5D).withValues(alpha: 0.85),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Stack(
@@ -41,7 +41,7 @@ class OnboardingOverlay extends StatelessWidget {
                         fontFamily: 'Fustat',
                         fontSize: 16,
                         fontWeight: FontWeight.w400,
-                        color: Colors.white.withOpacity(0.9),
+                        color: Colors.white.withValues(alpha: 0.9),
                         height: 1.4,
                       ),
                     ),

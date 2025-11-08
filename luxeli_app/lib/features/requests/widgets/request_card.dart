@@ -7,7 +7,7 @@ import '../providers/request_provider.dart';
 class RequestCard extends StatelessWidget {
   final RequestModel request;
 
-  const RequestCard({Key? key, required this.request}) : super(key: key);
+  const RequestCard({super.key, required this.request});
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +58,7 @@ class RequestCard extends StatelessWidget {
                         fontFamily: 'Fustat',
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
-                        color: Colors.black.withOpacity(0.6),
+                        color: Colors.black.withValues(alpha: 0.6),
                       ),
                     ),
                   ],
@@ -119,7 +119,7 @@ class RequestCard extends StatelessWidget {
             fontFamily: 'Fustat',
             fontSize: 12,
             fontWeight: FontWeight.w400,
-            color: Colors.black.withOpacity(0.6),
+            color: Colors.black.withValues(alpha: 0.6),
           ),
         ),
         SizedBox(height: 4),
@@ -153,7 +153,7 @@ class RequestCard extends StatelessWidget {
                   fontFamily: 'Fustat',
                   fontSize: 12,
                   fontWeight: FontWeight.w400,
-                  color: Colors.black.withOpacity(0.6),
+                  color: Colors.black.withValues(alpha: 0.6),
                 ),
               ),
               SizedBox(width: 40),

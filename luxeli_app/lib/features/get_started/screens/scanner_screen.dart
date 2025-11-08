@@ -5,7 +5,7 @@ import '../models/app_state_model.dart';
 import '../widgets/scanner_frame.dart';
 
 class ScannerScreen extends StatefulWidget {
-  const ScannerScreen({Key? key}) : super(key: key);
+  const ScannerScreen({super.key});
 
   @override
   State<ScannerScreen> createState() => _ScannerScreenState();
@@ -92,7 +92,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
         child: Column(
           children: [
             // Notch indicator
-            Container(
+            SizedBox(
               height: 15,
               child: Center(
                 child: Container(
@@ -193,7 +193,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 fontFamily: 'Poppins',
                 fontSize: 16,
                 fontWeight: FontWeight.w400,
-                color: Color(0xFF212121).withOpacity(0.6),
+                color: Color(0xFF212121).withValues(alpha: 0.6),
               ),
             ),
             SizedBox(height: 16),

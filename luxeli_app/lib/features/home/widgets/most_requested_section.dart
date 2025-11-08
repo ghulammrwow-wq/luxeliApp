@@ -5,7 +5,7 @@ import '../models/activity_model.dart';
 import 'service_item_card.dart';
 
 class MostRequestedSection extends StatelessWidget {
-  const MostRequestedSection({Key? key}) : super(key: key);
+  const MostRequestedSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,7 @@ class MostRequestedSection extends StatelessWidget {
               fontFamily: 'Fustat',
               fontSize: 12,
               fontWeight: FontWeight.w400,
-              color: Colors.black.withOpacity(0.6),
+              color: Colors.black.withValues(alpha: 0.6),
             ),
           ),
           SizedBox(height: 16),
@@ -100,13 +100,13 @@ class MostRequestedSection extends StatelessWidget {
           border: Border.all(
             color: isSelected
                 ? Colors.transparent
-                : Colors.black.withOpacity(0.1),
+                : Colors.black.withValues(alpha: 0.1),
             width: 1,
           ),
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.06),
+                    color: Colors.black.withValues(alpha: 0.06),
                     blurRadius: 8,
                     offset: Offset(0, 2),
                   ),

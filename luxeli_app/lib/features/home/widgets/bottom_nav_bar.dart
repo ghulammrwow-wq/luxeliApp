@@ -4,7 +4,7 @@ import 'package:luxeli_app/core/routes/app_routes.dart';
 import '../providers/home_provider.dart';
 
 class BottomNavBar extends StatelessWidget {
-  const BottomNavBar({Key? key}) : super(key: key);
+  const BottomNavBar({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +13,7 @@ class BottomNavBar extends StatelessWidget {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.06),
+            color: Colors.black.withValues(alpha: 0.06),
             blurRadius: 20,
             offset: Offset(0, -4),
           ),
@@ -87,6 +87,9 @@ class BottomNavBar extends StatelessWidget {
         if (index == 1) {
           // Navigate to requests screen
           Navigator.pushNamed(context, AppRoutes.requests);
+        } else if (index == 4) {
+          // Navigate to profile screen
+          Navigator.pushNamed(context, AppRoutes.profile);
         } else {
           context.read<HomeProvider>().setBottomNavIndex(index);
         }
@@ -101,7 +104,7 @@ class BottomNavBar extends StatelessWidget {
               size: 24,
               color: isActive
                   ? Color(0xFF01286B)
-                  : Colors.black.withOpacity(0.4),
+                  : Colors.black.withValues(alpha: 0.4),
             ),
             SizedBox(height: 4),
             Text(
@@ -112,7 +115,7 @@ class BottomNavBar extends StatelessWidget {
                 fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
                 color: isActive
                     ? Color(0xFF01286B)
-                    : Colors.black.withOpacity(0.4),
+                    : Colors.black.withValues(alpha: 0.4),
               ),
             ),
           ],
@@ -124,7 +127,7 @@ class BottomNavBar extends StatelessWidget {
   Widget _buildCenterButton(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        context.read<HomeProvider>().setBottomNavIndex(2);
+        Navigator.pushNamed(context, AppRoutes.housekeeping);
       },
       child: Container(
         width: 56,
@@ -134,7 +137,7 @@ class BottomNavBar extends StatelessWidget {
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: Color(0xFF01286B).withOpacity(0.3),
+              color: Color(0xFF01286B).withValues(alpha: 0.3),
               blurRadius: 12,
               offset: Offset(0, 4),
             ),

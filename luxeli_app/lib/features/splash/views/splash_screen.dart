@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:luxeli_app/core/constants/app_colors.dart';
-import 'package:luxeli_app/features/splash/providers/splash_provider.dart';
-import 'package:provider/provider.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final splashProvider = Provider.of<SplashProvider>(context, listen: false);
-    splashProvider.startTimer(context);
+    // Start the timer directly without needing the provider
+    // The provider will be accessed in the App widget
+    Future.delayed(const Duration(seconds: 3), () {
+      // Check if the context is still mounted before navigating
+      if (context.mounted) {
+        // Navigate to the next screen
+        Navigator.pushReplacementNamed(context, '/languageSelector');
+      }
+    });
 
     return Scaffold(
       backgroundColor: AppColors.primaryDark,

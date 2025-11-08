@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class RequestEmptyState extends StatelessWidget {
-  const RequestEmptyState({Key? key}) : super(key: key);
+  const RequestEmptyState({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +36,7 @@ class RequestEmptyState extends StatelessWidget {
               fontFamily: 'Fustat',
               fontSize: 14,
               fontWeight: FontWeight.w400,
-              color: Color(0xFF212121).withOpacity(0.6),
+              color: Color(0xFF212121).withValues(alpha: 0.6),
             ),
           ),
         ],

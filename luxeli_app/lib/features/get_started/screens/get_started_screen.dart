@@ -6,7 +6,7 @@ import '../widgets/hotel_logo.dart';
 import '../widgets/primary_button.dart';
 
 class GetStartedScreen extends StatelessWidget {
-  const GetStartedScreen({Key? key}) : super(key: key);
+  const GetStartedScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +79,7 @@ class GetStartedScreen extends StatelessWidget {
               fontFamily: 'Fustat',
               fontSize: 16,
               fontWeight: FontWeight.w400,
-              color: Color(0xFF212121).withOpacity(0.6),
+              color: Color(0xFF212121).withValues(alpha: 0.6),
               height: 1.4,
             ),
           ),
@@ -98,7 +98,7 @@ class GetStartedScreen extends StatelessWidget {
             fontFamily: 'Fustat',
             fontSize: 14,
             fontWeight: FontWeight.w400,
-            color: Color(0xFF212121).withOpacity(0.6),
+            color: Color(0xFF212121).withValues(alpha: 0.6),
             height: 1.4,
           ),
           children: [

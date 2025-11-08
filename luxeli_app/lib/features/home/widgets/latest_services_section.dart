@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/core/routes/app_routes.dart';
 
 class LatestServicesSection extends StatelessWidget {
-  const LatestServicesSection({Key? key}) : super(key: key);
+  const LatestServicesSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,25 +23,31 @@ class LatestServicesSection extends StatelessWidget {
           SizedBox(height: 12),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            physics: BouncingScrollPhysics(),
+            physics: const BouncingScrollPhysics(),
             child: Row(
               children: [
                 _buildServiceChip(
                   icon: Icons.cleaning_services_outlined,
                   label: 'Housekeeping',
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.pushNamed(context, AppRoutes.housekeeping);
+                  },
                 ),
                 SizedBox(width: 12),
                 _buildServiceChip(
                   icon: Icons.delivery_dining_outlined,
                   label: 'Delivery',
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.pushNamed(context, AppRoutes.requests);
+                  },
                 ),
                 SizedBox(width: 12),
                 _buildServiceChip(
                   icon: Icons.local_laundry_service_outlined,
                   label: 'Laundry',
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.pushNamed(context, AppRoutes.requests);
+                  },
                 ),
               ],
             ),
@@ -58,15 +65,15 @@ class LatestServicesSection extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.04),
+              color: Colors.black.withValues(alpha: 0.04),
               blurRadius: 8,
-              offset: Offset(0, 2),
+              offset: const Offset(0, 2),
             ),
           ],
         ),

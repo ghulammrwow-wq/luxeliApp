@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 class HotelImagesGrid extends StatelessWidget {
-  const HotelImagesGrid({Key? key}) : super(key: key);
+  const HotelImagesGrid({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: 218,
       width: double.infinity,
       child: Stack(

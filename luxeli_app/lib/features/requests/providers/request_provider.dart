@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/core/utils/app_logger.dart';
 import '../models/request_model.dart';
 
 class RequestProvider extends ChangeNotifier {
@@ -122,6 +123,6 @@ class RequestProvider extends ChangeNotifier {
 
   void viewRequestDetails(String requestId) {
     // Navigate to request details screen
-    print('View request details: $requestId');
+    AppLogger.log('View request details: $requestId');
   }
 }

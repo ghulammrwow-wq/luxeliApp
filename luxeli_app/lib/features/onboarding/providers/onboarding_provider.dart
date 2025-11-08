@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/core/utils/app_logger.dart';
 import '../models/onboarding_model.dart';
 import '../../../core/constants/app_images.dart';
 
@@ -89,7 +90,7 @@ class OnboardingProvider extends ChangeNotifier {
   void completeOnboarding() {
     // Logic to complete onboarding
     // This could navigate to the main app screen
-    print('Onboarding completed!');
+    AppLogger.log('Onboarding completed!');
   }
 
   @override

@@ -6,7 +6,7 @@ import '../widgets/hotel_logo.dart';
 import '../widgets/primary_button.dart';
 
 class ConfirmationScreen extends StatelessWidget {
-  const ConfirmationScreen({Key? key}) : super(key: key);
+  const ConfirmationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class ConfirmationScreen extends StatelessWidget {
 
             // Blur overlay
             Positioned.fill(
-              child: Container(color: Color(0xFF1F2A44).withOpacity(0.6)),
+              child: Container(color: Color(0xFF1F2A44).withValues(alpha: 0.6)),
             ),
 
             // Modal card
@@ -86,7 +86,7 @@ class ConfirmationScreen extends StatelessWidget {
               fontFamily: 'Fustat',
               fontSize: 16,
               fontWeight: FontWeight.w400,
-              color: Color(0xFF212121).withOpacity(0.6),
+              color: Color(0xFF212121).withValues(alpha: 0.6),
               height: 1.4,
             ),
           ),
@@ -142,7 +142,7 @@ class ConfirmationScreen extends StatelessWidget {
               fontFamily: 'Fustat',
               fontSize: 16,
               fontWeight: FontWeight.w400,
-              color: Color(0xFF212121).withOpacity(0.6),
+              color: Color(0xFF212121).withValues(alpha: 0.6),
               height: 1.4,
             ),
           ),

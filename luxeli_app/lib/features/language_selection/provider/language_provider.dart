@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/core/utils/app_logger.dart';
 import 'package:luxeli_app/features/language_selection/model/language_model.dart';
 
 class LanguageProvider extends ChangeNotifier {
@@ -52,6 +53,6 @@ class LanguageProvider extends ChangeNotifier {
   void confirmLanguageSelection() {
     // Here you can add logic to save the selected language
     // to shared preferences or perform any other action
-    print('Language confirmed: $_selectedLanguageCode');
+    AppLogger.log('Language confirmed: $_selectedLanguageCode');
   }
 }

@@ -7,7 +7,7 @@ import '../widgets/primary_button.dart';
 import '../widgets/qr_icon.dart';
 
 class ConnectionScreen extends StatelessWidget {
-  const ConnectionScreen({Key? key}) : super(key: key);
+  const ConnectionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,7 @@ class ConnectionScreen extends StatelessWidget {
             // Blur overlay
             Positioned.fill(
               child: Container(
-                color: Color(0xFF1F2A44).withOpacity(0.6),
+                color: Color(0xFF1F2A44).withValues(alpha: 0.6),
               ),
             ),
             
@@ -89,7 +89,7 @@ class ConnectionScreen extends StatelessWidget {
               fontFamily: 'Fustat',
               fontSize: 16,
               fontWeight: FontWeight.w400,
-              color: Color(0xFF212121).withOpacity(0.6),
+              color: Color(0xFF212121).withValues(alpha: 0.6),
               height: 1.4,
             ),
           ),
@@ -137,7 +137,7 @@ class ConnectionScreen extends StatelessWidget {
               fontFamily: 'Fustat',
               fontSize: 16,
               fontWeight: FontWeight.w400,
-              color: Color(0xFF212121).withOpacity(0.6),
+              color: Color(0xFF212121).withValues(alpha: 0.6),
               height: 1.4,
             ),
           ),

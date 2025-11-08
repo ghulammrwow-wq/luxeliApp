@@ -5,7 +5,7 @@ import '../models/request_model.dart';
 import '../providers/request_provider.dart';
 
 class RequestFilterModal extends StatelessWidget {
-  const RequestFilterModal({Key? key}) : super(key: key);
+  const RequestFilterModal({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +14,7 @@ class RequestFilterModal extends StatelessWidget {
         context.read<RequestProvider>().closeFilterModal();
       },
       child: Container(
-        color: Colors.black.withOpacity(0.5),
+        color: Colors.black.withValues(alpha: 0.5),
         child: GestureDetector(
           onTap: () {}, // Prevent closing when tapping modal content
           child: Center(child: _FilterContent()),
@@ -25,7 +25,7 @@ class RequestFilterModal extends StatelessWidget {
 }
 
 class _FilterContent extends StatefulWidget {
-  const _FilterContent({Key? key}) : super(key: key);
+  const _FilterContent();
 
   @override
   State<_FilterContent> createState() => _FilterContentState();
@@ -191,13 +191,13 @@ class _FilterContentState extends State<_FilterContent> {
                     fontWeight: FontWeight.w400,
                     color: value != null
                         ? Colors.black
-                        : Colors.black.withOpacity(0.4),
+                        : Colors.black.withValues(alpha: 0.4),
                   ),
                 ),
                 Icon(
                   Icons.keyboard_arrow_down,
                   size: 20,
-                  color: Colors.black.withOpacity(0.6),
+                  color: Colors.black.withValues(alpha: 0.6),
                 ),
               ],
             ),
@@ -245,13 +245,13 @@ class _FilterContentState extends State<_FilterContent> {
                     fontWeight: FontWeight.w400,
                     color: value != null
                         ? Colors.black
-                        : Colors.black.withOpacity(0.4),
+                        : Colors.black.withValues(alpha: 0.4),
                   ),
                 ),
                 Icon(
                   Icons.calendar_today_outlined,
                   size: 18,
-                  color: Colors.black.withOpacity(0.6),
+                  color: Colors.black.withValues(alpha: 0.6),
                 ),
               ],
             ),
@@ -280,7 +280,7 @@ class _FilterContentState extends State<_FilterContent> {
                     Navigator.pop(sheetContext);
                   },
                 );
-              }).toList(),
+              }),
             ],
           ),
         );
@@ -307,7 +307,7 @@ class _FilterContentState extends State<_FilterContent> {
                     Navigator.pop(sheetContext);
                   },
                 );
-              }).toList(),
+              }),
             ],
           ),
         );

@@ -6,10 +6,10 @@ class LanguageOptionItem extends StatelessWidget {
   final VoidCallback onTap;
 
   const LanguageOptionItem({
-    Key? key,
+    super.key,
     required this.language,
     required this.onTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +24,7 @@ class LanguageOptionItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: language.isSelected
-                ? Color(0xFF90CAF9).withOpacity(0.5)
+                ? Color(0xFF90CAF9).withValues(alpha: 0.5)
                 : Color(0xFFE0E0E0),
             width: 1.5,
           ),

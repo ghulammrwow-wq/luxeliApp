@@ -4,7 +4,7 @@ import '../providers/request_provider.dart';
 import 'request_card.dart';
 
 class RequestList extends StatelessWidget {
-  const RequestList({Key? key}) : super(key: key);
+  const RequestList({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +34,7 @@ class RequestList extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: 12),
                       child: RequestCard(request: request),
                     );
-                  }).toList(),
+                  }),
                   SizedBox(height: 20),
                 ],
 
@@ -55,7 +55,7 @@ class RequestList extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: 12),
                       child: RequestCard(request: request),
                     );
-                  }).toList(),
+                  }),
                 ],
 
                 SizedBox(height: 100),

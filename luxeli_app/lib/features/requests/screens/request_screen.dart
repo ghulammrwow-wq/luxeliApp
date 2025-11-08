@@ -8,7 +8,7 @@ import 'package:provider/provider.dart';
 import '../providers/request_provider.dart';
 
 class RequestScreen extends StatelessWidget {
-  const RequestScreen({Key? key}) : super(key: key);
+  const RequestScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

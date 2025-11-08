@@ -21,7 +21,7 @@ class ActivityCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(12),
+      padding: EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
@@ -35,7 +35,7 @@ class ActivityCard extends StatelessWidget {
               fontFamily: 'Fustat',
               fontSize: 10,
               fontWeight: FontWeight.w400,
-              color: Colors.black.withOpacity(0.6),
+              color: Colors.black.withValues(alpha: 0.6),
             ),
           ),
 
@@ -69,7 +69,7 @@ class ActivityCard extends StatelessWidget {
             width: 24,
             height: 24,
             decoration: BoxDecoration(
-              color: Color(0xFF56C6FF).withOpacity(0.1),
+              color: Color(0xFF56C6FF).withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: Icon(emptyIcon, size: 14, color: Color(0xFF56C6FF)),
@@ -83,7 +83,7 @@ class ActivityCard extends StatelessWidget {
               fontFamily: 'Fustat',
               fontSize: 10,
               fontWeight: FontWeight.w400,
-              color: Colors.black.withOpacity(0.6),
+              color: Colors.black.withValues(alpha: 0.6),
               height: 1.4,
             ),
           ),

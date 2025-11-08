@@ -6,11 +6,11 @@ class OnboardingSkipButton extends StatelessWidget {
   final VoidCallback onNext;
 
   const OnboardingSkipButton({
-    Key? key,
+    super.key,
     required this.isLastPage,
     required this.onSkip,
     required this.onNext,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -1,12 +1,14 @@
+import 'dart:developer' as developer;
+
 class AppLogger {
   static void log(String message) {
-    print('[AppLogger] $message');
+    developer.log('[AppLogger] $message');
   }
 
   static void error(String message, [Object? error]) {
-    print('[AppLogger Error] $message');
+    developer.log('[AppLogger Error] $message');
     if (error != null) {
-      print(error);
+      developer.log(error.toString());
     }
   }
 }

@@ -5,10 +5,10 @@ class OnboardingPageIndicator extends StatelessWidget {
   final int totalPages;
 
   const OnboardingPageIndicator({
-    Key? key,
+    super.key,
     required this.currentPage,
     required this.totalPages,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +40,6 @@ class OnboardingPageIndicator extends StatelessWidget {
     if (index == currentPage) {
       return Color(0xFF56C6FF); // Active color (cyan blue)
     }
-    return Color(0xFF212121).withOpacity(0.06); // Inactive color (light gray)
+    return Color(0xFF212121).withValues(alpha: 0.06); // Inactive color (light gray)
   }
 }

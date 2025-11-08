@@ -6,6 +6,8 @@ import 'package:luxeli_app/features/language_selection/views/language_selection_
 import 'package:luxeli_app/features/get_started/screens/get_started_main_screen.dart';
 import 'package:luxeli_app/features/home/screens/home_screen.dart';
 import 'package:luxeli_app/features/requests/screens/request_screen.dart';
+import 'package:luxeli_app/features/housekeeping/views/housekeeping_screen.dart';
+import 'package:luxeli_app/features/profile/views/profile_screen.dart';
 // Add imports for other screens
 
 class AppRouter {
@@ -27,6 +29,10 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const HomeScreen());
       case AppRoutes.requests:
         return MaterialPageRoute(builder: (_) => const RequestScreen());
+      case AppRoutes.housekeeping:
+        return MaterialPageRoute(builder: (_) => const HousekeepingScreen());
+      case AppRoutes.profile:
+        return MaterialPageRoute(builder: (_) => const ProfileScreen());
       case AppRoutes.languageSelector:
         return MaterialPageRoute(
           builder: (_) => const LanguageSelectionScreen(),

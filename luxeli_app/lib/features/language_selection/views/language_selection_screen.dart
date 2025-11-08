@@ -4,7 +4,7 @@ import 'package:luxeli_app/features/language_selection/widgtes/language_bottom_s
 import 'package:provider/provider.dart';
 
 class LanguageSelectionScreen extends StatelessWidget {
-  const LanguageSelectionScreen({Key? key}) : super(key: key);
+  const LanguageSelectionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +40,7 @@ class LanguageSelectionScreen extends StatelessWidget {
           image: AssetImage('assets/images/background.jpg'),
           fit: BoxFit.cover,
           colorFilter: ColorFilter.mode(
-            Colors.black.withOpacity(0.3),
+            Colors.black.withValues(alpha: 0.3),
             BlendMode.darken,
           ),
         ),
@@ -50,7 +50,7 @@ class LanguageSelectionScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Colors.transparent, Colors.white.withOpacity(0.8)],
+            colors: [Colors.transparent, Colors.white.withValues(alpha: 0.8)],
             stops: [0.0, 0.7],
           ),
         ),
@@ -71,7 +71,7 @@ class LanguageSelectionScreen extends StatelessWidget {
             width: 150,
             height: 40,
             decoration: BoxDecoration(
-              color: Colors.grey.withOpacity(0.3),
+              color: Colors.grey.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(8),
             ),
           ),
@@ -81,7 +81,7 @@ class LanguageSelectionScreen extends StatelessWidget {
             width: double.infinity,
             height: 80,
             decoration: BoxDecoration(
-              color: Colors.grey.withOpacity(0.3),
+              color: Colors.grey.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(8),
             ),
           ),

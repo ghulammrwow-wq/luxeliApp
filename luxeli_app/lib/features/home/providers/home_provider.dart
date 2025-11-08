@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/core/utils/app_logger.dart';
 import '../models/activity_model.dart';
 
 class HomeProvider extends ChangeNotifier {
@@ -53,7 +54,7 @@ class HomeProvider extends ChangeNotifier {
         id: '1',
         title: 'Morning Yoga Class',
         description: 'Rorem ipsum dolor sit amet...',
-        imagePath: 'assets/images/yoga_class.jpg',
+        imagePath: 'assets/images/onboarding/onboarding1.png',
         price: '20',
         isFree: false,
       ),
@@ -61,7 +62,7 @@ class HomeProvider extends ChangeNotifier {
         id: '2',
         title: 'Pool Access',
         description: 'Rorem ipsum dolor sit amet...',
-        imagePath: 'assets/images/pool_access.jpg',
+        imagePath: 'assets/images/onboarding/onboarding2.png',
         price: '0',
         isFree: true,
       ),
@@ -92,6 +93,6 @@ class HomeProvider extends ChangeNotifier {
 
   void requestService(String serviceId) {
     // Handle service request
-    print('Service requested: $serviceId');
+    AppLogger.log('Service requested: $serviceId');
   }
 }

@@ -7,6 +7,8 @@ class AppRoutes {
   static const String confirmation = '/confirmation';
   static const String home = '/home';
   static const String requests = '/requests';
+  static const String housekeeping = '/housekeeping';
+  static const String profile = '/profile';
   static const String languageSelector = '/languageSelector';
   // Add more routes here
 }

@@ -6,7 +6,7 @@ import '../providers/home_provider.dart';
 class ServiceItemCard extends StatelessWidget {
   final ServiceItemModel item;
 
-  const ServiceItemCard({Key? key, required this.item}) : super(key: key);
+  const ServiceItemCard({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class ServiceItemCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 12,
             offset: Offset(0, 4),
           ),
@@ -94,7 +94,7 @@ class ServiceItemCard extends StatelessWidget {
                     fontFamily: 'Fustat',
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
-                    color: Colors.black.withOpacity(0.6),
+                    color: Colors.black.withValues(alpha: 0.6),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

@@ -8,7 +8,7 @@ import 'scanner_screen.dart';
 import 'confirmation_screen.dart';
 
 class GetStartedMainScreen extends StatelessWidget {
-  const GetStartedMainScreen({Key? key}) : super(key: key);
+  const GetStartedMainScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 class ScannerFrame extends StatelessWidget {
-  const ScannerFrame({Key? key}) : super(key: key);
+  const ScannerFrame({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: 350,
       height: 350,
       child: Stack(
@@ -51,7 +51,7 @@ class ScannerFrame extends StatelessWidget {
     bool bottomLeft = false,
     bool bottomRight = false,
   }) {
-    return Container(
+    return SizedBox(
       width: 34,
       height: 34,
       child: CustomPaint(
@@ -85,7 +85,7 @@ class ScannerFrame extends StatelessWidget {
 class ScannerOverlayPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = Color(0xFFDADADA).withOpacity(0.25);
+    final paint = Paint()..color = Color(0xFFDADADA).withValues(alpha: 0.25);
 
     // Draw the full overlay
     canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), paint);

@@ -16,118 +16,119 @@ class ActivityCardsSection extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                // Today's Activity
                 SizedBox(
                   width: 120,
                   child: ActivityCard(
-                    label: "Today's Activity",
-                    isEmpty: (provider.todayActivity.title?.isEmpty ?? true),
+                    label: 'Today\'s Activity',
+                    isEmpty: provider.todayActivity.isEmpty,
                     emptyIcon: Icons.calendar_today_outlined,
                     emptyMessage: 'No activity\nplanned today',
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          provider.todayActivity.title ?? '',
-                          style: const TextStyle(
-                            fontFamily: 'Fustat',
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.black,
+                    child: provider.todayActivity.isEmpty
+                        ? null
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                provider.todayActivity.title ?? '',
+                                style: TextStyle(
+                                  fontFamily: 'Fustat',
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.black,
+                                ),
+                              ),
+                              SizedBox(height: 2),
+                              Text(
+                                provider.todayActivity.subtitle ?? '',
+                                style: TextStyle(
+                                  fontFamily: 'Fustat',
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          provider.todayActivity.subtitle ?? '',
-                          style: const TextStyle(
-                            fontFamily: 'Fustat',
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                            color: Colors.black,
-                          ),
-                        ),
-                      ],
-                    ),
                   ),
                 ),
 
-                const SizedBox(width: 12),
+                SizedBox(width: 12),
 
                 // Next Cleaning
                 SizedBox(
                   width: 120,
                   child: ActivityCard(
                     label: 'Next cleaning',
-                    sublabel:
-                        ((provider.nextCleaning.time?.isNotEmpty ?? false))
-                        ? 'Starts in'
-                        : null,
-                    isEmpty: (provider.nextCleaning.time?.isEmpty ?? true),
+                    sublabel: provider.nextCleaning.isEmpty
+                        ? null
+                        : 'Starts in',
+                    isEmpty: provider.nextCleaning.isEmpty,
                     emptyIcon: Icons.cleaning_services_outlined,
                     emptyMessage: 'No cleaning\nscheduled yet',
-                    child: Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            provider.nextCleaning.time ?? '',
-                            style: const TextStyle(
-                              fontFamily: 'Fustat',
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.black,
-                            ),
-                            overflow: TextOverflow.ellipsis,
+                    child: provider.nextCleaning.isEmpty
+                        ? null
+                        : Row(
+                            children: [
+                              Text(
+                                provider.nextCleaning.time ?? '',
+                                style: TextStyle(
+                                  fontFamily: 'Fustat',
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.black,
+                                ),
+                              ),
+                              SizedBox(width: 4),
+                              Text(
+                                'Hours',
+                                style: TextStyle(
+                                  fontFamily: 'Fustat',
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w400,
+                                  color: Colors.black.withValues(alpha: 0.6),
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          'Hours',
-                          style: TextStyle(
-                            fontFamily: 'Fustat',
-                            fontSize: 10,
-                            fontWeight: FontWeight.w400,
-                            color: Colors.black.withOpacity(0.6),
-                          ),
-                        ),
-                      ],
-                    ),
                   ),
                 ),
 
-                const SizedBox(width: 12),
+                SizedBox(width: 12),
 
                 // Your Food
                 SizedBox(
                   width: 120,
                   child: ActivityCard(
                     label: 'Your Food',
-                    isEmpty: (provider.foodOrder.status?.isEmpty ?? true),
+                    isEmpty: provider.foodOrder.isEmpty,
                     emptyIcon: Icons.restaurant_outlined,
                     emptyMessage: 'No current\nfood orders',
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          provider.foodOrder.status ?? '',
-                          style: const TextStyle(
-                            fontFamily: 'Fustat',
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.black,
+                    child: provider.foodOrder.isEmpty
+                        ? null
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                provider.foodOrder.status ?? '',
+                                style: TextStyle(
+                                  fontFamily: 'Fustat',
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.black,
+                                ),
+                              ),
+                              SizedBox(height: 2),
+                              Text(
+                                '${provider.foodOrder.itemCount ?? 0} Items',
+                                style: TextStyle(
+                                  fontFamily: 'Fustat',
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          '${provider.foodOrder.itemCount ?? 0} Items',
-                          style: const TextStyle(
-                            fontFamily: 'Fustat',
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                            color: Colors.black,
-                          ),
-                        ),
-                      ],
-                    ),
                   ),
                 ),
               ],

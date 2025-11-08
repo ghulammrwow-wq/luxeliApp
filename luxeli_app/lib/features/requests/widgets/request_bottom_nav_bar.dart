@@ -4,7 +4,7 @@ import 'package:luxeli_app/core/routes/app_routes.dart';
 import '../../home/providers/home_provider.dart';
 
 class RequestBottomNavBar extends StatelessWidget {
-  const RequestBottomNavBar({Key? key}) : super(key: key);
+  const RequestBottomNavBar({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +13,7 @@ class RequestBottomNavBar extends StatelessWidget {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.06),
+            color: Colors.black.withValues(alpha: 0.06),
             blurRadius: 20,
             offset: Offset(0, -4),
           ),
@@ -82,11 +82,22 @@ class RequestBottomNavBar extends StatelessWidget {
       onTap: () {
         if (index == 0) {
           // Navigate to home screen
-          Navigator.pushNamedAndRemoveUntil(context, AppRoutes.home, (route) => false);
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            AppRoutes.home,
+            (route) => false,
+          );
+        } else if (index == 4) {
+          // Navigate to profile screen
+          Navigator.pushNamed(context, AppRoutes.profile);
         } else if (index != 1) {
           // For other tabs, update the home provider and navigate
           context.read<HomeProvider>().setBottomNavIndex(index);
-          Navigator.pushNamedAndRemoveUntil(context, AppRoutes.home, (route) => false);
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            AppRoutes.home,
+            (route) => false,
+          );
         }
         // If index == 1 (requests), do nothing as we're already on the requests screen
       },
@@ -100,7 +111,7 @@ class RequestBottomNavBar extends StatelessWidget {
               size: 24,
               color: isActive
                   ? Color(0xFF01286B)
-                  : Colors.black.withOpacity(0.4),
+                  : Colors.black.withValues(alpha: 0.4),
             ),
             SizedBox(height: 4),
             Text(
@@ -111,7 +122,7 @@ class RequestBottomNavBar extends StatelessWidget {
                 fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
                 color: isActive
                     ? Color(0xFF01286B)
-                    : Colors.black.withOpacity(0.4),
+                    : Colors.black.withValues(alpha: 0.4),
               ),
             ),
           ],
@@ -123,8 +134,8 @@ class RequestBottomNavBar extends StatelessWidget {
   Widget _buildCenterButton(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        context.read<HomeProvider>().setBottomNavIndex(2);
-        Navigator.pushNamedAndRemoveUntil(context, AppRoutes.home, (route) => false);
+        // Navigate to housekeeping screen
+        Navigator.pushNamed(context, AppRoutes.housekeeping);
       },
       child: Container(
         width: 56,
@@ -134,7 +145,7 @@ class RequestBottomNavBar extends StatelessWidget {
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: Color(0xFF01286B).withOpacity(0.3),
+              color: Color(0xFF01286B).withValues(alpha: 0.3),
               blurRadius: 12,
               offset: Offset(0, 4),
             ),

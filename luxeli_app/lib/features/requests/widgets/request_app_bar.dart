@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import '../providers/request_provider.dart';
 
 class RequestAppBar extends StatelessWidget {
-  const RequestAppBar({Key? key}) : super(key: key);
+  const RequestAppBar({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -36,10 +36,10 @@ class RequestAppBar extends StatelessWidget {
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.1),
+                    color: Colors.white.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(18),
                     border: Border.all(
-                      color: Colors.white.withOpacity(0.2),
+                      color: Colors.white.withValues(alpha: 0.2),
                       width: 0.818,
                     ),
                   ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class HomeScreen extends StatelessWidget {
               'Your hotel experience starts here.',
               style: TextStyle(
                 fontSize: 16,
-                color: Color(0xFF212121).withOpacity(0.6),
+                color: Color(0xFF212121).withValues(alpha: 0.6),
               ),
             ),
           ],

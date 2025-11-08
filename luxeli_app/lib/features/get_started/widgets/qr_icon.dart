@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 class QrIcon extends StatelessWidget {
-  const QrIcon({Key? key}) : super(key: key);
+  const QrIcon({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: 60,
       height: 60,
       child: CustomPaint(painter: QrIconPainter()),

@@ -28,9 +28,9 @@ class LatestServicesSection extends StatelessWidget {
               children: [
                 _buildServiceChip(
                   icon: Icons.cleaning_services_outlined,
-                  label: 'Housekeeping',
+                  label: 'Cleaning',
                   onTap: () {
-                    Navigator.pushNamed(context, AppRoutes.housekeeping);
+                    Navigator.pushNamed(context, AppRoutes.cleaningServices);
                   },
                 ),
                 SizedBox(width: 12),

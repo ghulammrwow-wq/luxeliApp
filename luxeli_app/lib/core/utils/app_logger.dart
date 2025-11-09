@@ -1,15 +1,19 @@
-import 'dart:developer' as developer;
-
 class AppLogger {
   static void log(String message) {
-    developer.log('[AppLogger] $message');
+    // In a real app, you might want to use a proper logging package
+    // For now, we'll just print to the console
+    print('LOG: $message');
   }
-
-  static void error(String message, [Object? error]) {
-    developer.log('[AppLogger Error] $message');
-    if (error != null) {
-      developer.log(error.toString());
-    }
+  
+  static void logError(String message) {
+    print('ERROR: $message');
+  }
+  
+  static void logWarning(String message) {
+    print('WARNING: $message');
+  }
+  
+  static void logInfo(String message) {
+    print('INFO: $message');
   }
 }
-

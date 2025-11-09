@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/core/constants/app_images.dart';
 import 'package:luxeli_app/core/utils/app_logger.dart';
 import '../models/activity_model.dart';
 
@@ -54,7 +55,7 @@ class HomeProvider extends ChangeNotifier {
         id: '1',
         title: 'Morning Yoga Class',
         description: 'Rorem ipsum dolor sit amet...',
-        imagePath: 'assets/images/onboarding/onboarding1.png',
+        imagePath: AppImages.onboarding1,
         price: '20',
         isFree: false,
       ),
@@ -62,7 +63,7 @@ class HomeProvider extends ChangeNotifier {
         id: '2',
         title: 'Pool Access',
         description: 'Rorem ipsum dolor sit amet...',
-        imagePath: 'assets/images/onboarding/onboarding2.png',
+        imagePath: AppImages.onboarding2,
         price: '0',
         isFree: true,
       ),

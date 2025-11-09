@@ -1,16 +1,62 @@
-# luxeli_app
+# Luxeli App
 
-A new Flutter project.
+## Running the App in Different Environments
 
-## Getting Started
+### Development Environment
+```bash
+flutter run -t lib/main_dev.dart
+```
 
-This project is a starting point for a Flutter application.
+### Staging Environment
+```bash
+flutter run -t lib/main_staging.dart
+```
 
-A few resources to get you started if this is your first Flutter project:
+### Production Environment
+```bash
+flutter run -t lib/main_prod.dart
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Building for Different Environments
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Development Build
+```bash
+flutter build apk -t lib/main_dev.dart --release
+```
+
+### Staging Build
+```bash
+flutter build apk -t lib/main_staging.dart --release
+```
+
+### Production Build
+```bash
+flutter build apk -t lib/main_prod.dart --release
+```
+
+## Environment Configurations
+
+- **Development**: Uses development API endpoints with debug features enabled
+- **Staging**: Uses staging API endpoints with debug features enabled
+- **Production**: Uses production API endpoints with debug features disabled
+
+## Folder Structure
+
+```
+lib/
+├── main.dart
+├── main_dev.dart
+├── main_staging.dart
+├── main_prod.dart
+├── core/
+│   └── constants/
+│       └── app_config.dart
+├── providers/
+│   └── app_provider.dart
+├── features/
+│   └── splash/
+│       ├── providers/
+│       │   └── splash_provider.dart
+│       └── views/
+│           └── splash_screen.dart
+```

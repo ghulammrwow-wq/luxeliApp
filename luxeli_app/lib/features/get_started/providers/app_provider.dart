@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:luxeli_app/core/utils/app_logger.dart';
-import '../models/app_state_model.dart';
+import 'package:luxeli_app/features/get_started/model/app_state_model.dart';
 
-class AppProvider extends ChangeNotifier {
+class GetStartedScreenProvider extends ChangeNotifier {
   AppStateModel _state = AppStateModel();
 
   AppStateModel get state => _state;
@@ -53,8 +53,8 @@ class AppProvider extends ChangeNotifier {
     // Show success message
     await Future.delayed(Duration(milliseconds: 500));
 
-    // Navigate directly to home screen after successful scan
-    _state = _state.copyWith(currentScreen: AppScreen.home);
+    // Navigate to confirmation screen after successful scan
+    _state = _state.copyWith(currentScreen: AppScreen.confirmation);
     notifyListeners();
   }
 
@@ -66,6 +66,7 @@ class AppProvider extends ChangeNotifier {
   void navigateToHome() {
     // This method can be called to navigate to the home screen
     // The actual navigation should be handled by the widget that has access to context
-    AppLogger.log('Navigate to home screen requested');
+    _state = _state.copyWith(currentScreen: AppScreen.home);
+    notifyListeners();
   }
 }

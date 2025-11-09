@@ -12,12 +12,8 @@ class OnboardingPageContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Top image section - extend to top
         Expanded(flex: 5, child: _buildImageSection()),
-
         SizedBox(height: 30),
-
-        // Content section with logo, title, and description
         Expanded(
           flex: 4,
           child: SafeArea(
@@ -38,7 +34,6 @@ class OnboardingPageContent extends StatelessWidget {
           ),
         ),
 
-        // Bottom spacing for indicators and buttons
         SizedBox(height: 100),
       ],
     );
@@ -49,7 +44,6 @@ class OnboardingPageContent extends StatelessWidget {
       onboardingData.imagePath,
       fit: BoxFit.cover,
       errorBuilder: (context, error, stackTrace) {
-        // Fallback container if image fails to load
         return Container(
           color: Colors.grey[300],
           child: Center(

@@ -9,7 +9,7 @@ class OnboardingLogo extends StatelessWidget {
     return SizedBox(
       height: 43,
       width: 129,
-      child: Image.asset(AppImages.logoScreenshot, fit: BoxFit.contain),
+      child: Image.asset(AppImages.logo, fit: BoxFit.contain),
     );
   }
 }

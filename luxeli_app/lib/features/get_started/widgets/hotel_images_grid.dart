@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/core/constants/app_images.dart';
+import 'package:luxeli_app/core/utils/asset_helper.dart';
 
 class HotelImagesGrid extends StatelessWidget {
   const HotelImagesGrid({super.key});
@@ -10,81 +12,76 @@ class HotelImagesGrid extends StatelessWidget {
       width: double.infinity,
       child: Stack(
         children: [
-          // Left edge images
           _buildLeftEdgeImage(
             top: -2,
-            asset: 'assets/images/onboarding/onboarding1.png',
+            asset: AppImages.onboarding1,
           ),
           _buildLeftEdgeImage(
             top: 85,
-            asset: 'assets/images/onboarding/onboarding2.png',
+            asset: AppImages.onboarding2,
           ),
           _buildLeftEdgeImage(
             top: 172,
-            asset: 'assets/images/onboarding/onboarding3.png',
+            asset: AppImages.onboarding3,
           ),
-
-          // Right edge images
           _buildRightEdgeImage(
             top: -2,
-            asset: 'assets/images/onboarding/onboarding4.png',
+            asset: AppImages.onboarding4,
           ),
           _buildRightEdgeImage(
             top: 85,
-            asset: 'assets/images/onboarding/onboarding5.png',
+            asset: AppImages.onboarding5,
           ),
           _buildRightEdgeImage(
             top: 172,
-            asset: 'assets/images/onboarding/onboarding1.png',
+            asset: AppImages.onboarding1,
           ),
-
-          // Top row images
           _buildTopImage(
             left: 67,
             width: 80,
             height: 50,
-            asset: 'assets/images/onboarding/onboarding2.png',
+            asset: AppImages.onboarding2,
           ),
           _buildTopImage(
             left: 156,
             width: 80,
             height: 87,
-            asset: 'assets/images/onboarding/onboarding3.png',
+            asset: AppImages.onboarding3,
           ),
           _buildTopImage(
             left: 245,
             width: 80,
             height: 50,
-            asset: 'assets/images/onboarding/onboarding4.png',
+            asset: AppImages.onboarding4,
           ),
 
           // Middle row images
           _buildMiddleImage(
             left: 67,
             top: 50,
-            asset: 'assets/images/onboarding/onboarding5.png',
+            asset: AppImages.onboarding5,
           ),
           _buildMiddleImage(
             left: 156,
             top: 87,
-            asset: 'assets/images/onboarding/onboarding1.png',
+            asset: AppImages.onboarding1,
           ),
           _buildMiddleImage(
             left: 245,
             top: 50,
-            asset: 'assets/images/onboarding/onboarding2.png',
+            asset: AppImages.onboarding2,
           ),
 
           // Bottom row images
           _buildMiddleImage(
             left: 67,
             top: 138,
-            asset: 'assets/images/onboarding/onboarding3.png',
+            asset: AppImages.onboarding3,
           ),
           _buildMiddleImage(
             left: 245,
             top: 138,
-            asset: 'assets/images/onboarding/onboarding4.png',
+            asset: AppImages.onboarding4,
           ),
         ],
       ),
@@ -103,7 +100,7 @@ class HotelImagesGrid extends StatelessWidget {
             topRight: Radius.circular(8),
             bottomRight: Radius.circular(8),
           ),
-          image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover),
+          image: DecorationImage(image: AssetImage(AssetHelper.normalizeAssetPath(asset)), fit: BoxFit.cover),
         ),
       ),
     );
@@ -121,7 +118,7 @@ class HotelImagesGrid extends StatelessWidget {
             topLeft: Radius.circular(8),
             bottomLeft: Radius.circular(8),
           ),
-          image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover),
+          image: DecorationImage(image: AssetImage(AssetHelper.normalizeAssetPath(asset)), fit: BoxFit.cover),
         ),
       ),
     );
@@ -144,7 +141,7 @@ class HotelImagesGrid extends StatelessWidget {
             bottomLeft: Radius.circular(8),
             bottomRight: Radius.circular(8),
           ),
-          image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover),
+          image: DecorationImage(image: AssetImage(AssetHelper.normalizeAssetPath(asset)), fit: BoxFit.cover),
         ),
       ),
     );
@@ -163,7 +160,7 @@ class HotelImagesGrid extends StatelessWidget {
         height: 80,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
-          image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover),
+          image: DecorationImage(image: AssetImage(AssetHelper.normalizeAssetPath(asset)), fit: BoxFit.cover),
         ),
       ),
     );

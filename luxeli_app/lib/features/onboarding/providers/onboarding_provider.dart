@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/core/constants/app_images.dart';
 import 'package:luxeli_app/core/utils/app_logger.dart';
 import '../models/onboarding_model.dart';
-import '../../../core/constants/app_images.dart';
 
 class OnboardingProvider extends ChangeNotifier {
   int _currentPage = 0;

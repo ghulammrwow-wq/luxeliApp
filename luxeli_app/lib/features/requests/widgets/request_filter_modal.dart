@@ -16,7 +16,7 @@ class RequestFilterModal extends StatelessWidget {
       child: Container(
         color: Colors.black.withValues(alpha: 0.5),
         child: GestureDetector(
-          onTap: () {}, // Prevent closing when tapping modal content
+          onTap: () {},
           child: Center(child: _FilterContent()),
         ),
       ),

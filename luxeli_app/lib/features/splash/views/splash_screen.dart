@@ -1,53 +1,57 @@
 import 'package:flutter/material.dart';
-import 'package:luxeli_app/core/constants/app_colors.dart';
+import 'package:provider/provider.dart';
+import 'package:luxeli_app/core/constants/app_images.dart';
+import '../providers/splash_provider.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Start the timer directly without needing the provider
-    // The provider will be accessed in the App widget
-    Future.delayed(const Duration(seconds: 3), () {
-      // Check if the context is still mounted before navigating
-      if (context.mounted) {
-        // Navigate to the next screen
-        Navigator.pushReplacementNamed(context, '/languageSelector');
-      }
+    // Get the provider instance
+    final splashProvider = Provider.of<SplashProvider>(context, listen: false);
+    
+    // Initialize app on first build
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _initializeAndNavigate(context, splashProvider);
     });
 
     return Scaffold(
-      backgroundColor: AppColors.primaryDark,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          Container(
-            color: AppColors.primaryDark,
-            child: const Center(
-              child: Text(
-                'Luxeli App',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(AppImages.splashBackground),
+            fit: BoxFit.cover,
           ),
-          Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const SizedBox(height: 2),
-                const CircularProgressIndicator(
-                  color: Colors.white,
-                  strokeWidth: 2.5,
-                ),
-              ],
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Logo
+            Image.asset(
+              AppImages.logo,
+              width: 150,
+              height: 150,
             ),
-          ),
-        ],
+            SizedBox(height: 30),
+            // Loading indicator
+            Provider.of<SplashProvider>(context).isLoading
+                ? CircularProgressIndicator(
+                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                  )
+                : SizedBox(),
+          ],
+        ),
       ),
     );
+  }
+
+  void _initializeAndNavigate(BuildContext context, SplashProvider splashProvider) async {
+    await splashProvider.initializeApp();
+    if (context.mounted) {
+      Navigator.pushReplacementNamed(context, '/language-selection');
+    }
   }
 }

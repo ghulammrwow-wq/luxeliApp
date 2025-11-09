@@ -3,7 +3,7 @@ import 'package:luxeli_app/features/requests/widgets/request_app_bar.dart';
 import 'package:luxeli_app/features/requests/widgets/request_empty_state.dart';
 import 'package:luxeli_app/features/requests/widgets/request_filter_modal.dart';
 import 'package:luxeli_app/features/requests/widgets/request_list.dart';
-import 'package:luxeli_app/features/requests/widgets/request_bottom_nav_bar.dart';
+import 'package:luxeli_app/ui_components/bottom_nav/luxeli_bottom_nav_bar.dart';
 import 'package:provider/provider.dart';
 import '../providers/request_provider.dart';
 
@@ -58,7 +58,7 @@ class RequestScreen extends StatelessWidget {
             left: 0,
             right: 0,
             bottom: 0,
-            child: RequestBottomNavBar(),
+            child: LuxeliBottomNavBar(),
           ),
 
           // Filter Modal

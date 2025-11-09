@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:luxeli_app/core/routes/app_routes.dart';
-import 'package:luxeli_app/features/delivery/views/delivery_screen.dart';
+import 'package:luxeli_app/features/services/service_screen.dart';
 import 'package:luxeli_app/features/housekeeping/views/housekeeping_screen.dart';
 
 class LatestServicesSection extends StatelessWidget {
@@ -32,11 +31,8 @@ class LatestServicesSection extends StatelessWidget {
                   icon: Icons.cleaning_services_outlined,
                   label: 'Housekeeping',
                   onTap: () {
-                    showModalBottomSheet(
-                      context: context,
-                      backgroundColor: Colors.transparent,
-                      isScrollControlled: true,
-                      builder: (_) => const AddRequestOptionsModal(),
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const HousekeepingScreen(icon: Icons.cleaning_services_outlined)),
                     );
                   },
                 ),
@@ -45,11 +41,14 @@ class LatestServicesSection extends StatelessWidget {
                   icon: Icons.delivery_dining_outlined,
                   label: 'Delivery',
                   onTap: () {
-                    showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      backgroundColor: Colors.transparent,
-                      builder: (_) => const ItemsNeededSheet(),
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const ServiceScreen(
+                          title: 'Delivery',
+                          subtitle: 'Send or receive items quickly and safely.',
+                          icon: Icons.delivery_dining_outlined,
+                        ),
+                      ),
                     );
                   },
                 ),
@@ -58,11 +57,59 @@ class LatestServicesSection extends StatelessWidget {
                   icon: Icons.local_laundry_service_outlined,
                   label: 'Laundry',
                   onTap: () {
-                    showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      backgroundColor: Colors.transparent,
-                      builder: (_) => const ItemsNeededSheet(),
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const ServiceScreen(
+                          title: 'Laundry',
+                          subtitle: 'Get your clothes cleaned and returned.',
+                          icon: Icons.local_laundry_service_outlined,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                _buildServiceChip(
+                  icon: Icons.event_available_outlined,
+                  label: 'Activities',
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const ServiceScreen(
+                          title: 'Activities',
+                          subtitle: 'Explore hotel activities and events.',
+                          icon: Icons.event_available_outlined,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                _buildServiceChip(
+                  icon: Icons.event_note_outlined,
+                  label: 'Booking',
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const ServiceScreen(
+                          title: 'Booking',
+                          subtitle: 'Reserve services and amenities.',
+                          icon: Icons.event_note_outlined,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                _buildServiceChip(
+                  icon: Icons.star_border,
+                  label: 'Special',
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const ServiceScreen(
+                          title: 'Special',
+                          subtitle: 'Special services and offers.',
+                          icon: Icons.star_border,
+                        ),
+                      ),
                     );
                   },
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/core/routes/app_routes.dart';
+import 'package:luxeli_app/features/housekeeping/views/housekeeping_screen.dart';
 import 'package:luxeli_app/features/home/providers/home_provider.dart';
 
 class LuxeliBottomNavBar extends StatelessWidget {
@@ -159,8 +160,13 @@ class LuxeliBottomNavBar extends StatelessWidget {
   Widget _buildCenterButton(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        // Navigate to housekeeping screen
-        Navigator.pushNamed(context, AppRoutes.housekeeping);
+        // Open the Add Request options modal for housekeeping (bottom sheet)
+        showModalBottomSheet(
+          context: context,
+          backgroundColor: Colors.transparent,
+          isScrollControlled: true,
+          builder: (context) => const AddRequestOptionsModal(),
+        );
       },
       child: Container(
         width: 55,

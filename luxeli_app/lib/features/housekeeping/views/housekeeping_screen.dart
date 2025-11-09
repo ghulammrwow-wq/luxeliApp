@@ -3,11 +3,16 @@ import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart'
 import 'package:provider/provider.dart';
 import '../providers/housekeeping_provider.dart';
 // import 'add_request_screen.dart'; // Removed: This screen is no longer directly used, replaced by modal
-import 'package:uuid/uuid.dart'; // Import uuid for generating unique IDs
+import 'dart:math';
+// Use Random to generate short numeric IDs for display
 import 'package:intl/intl.dart'; // Import for date formatting
+import 'package:luxeli_app/features/delivery/views/delivery_screen.dart';
+import 'package:luxeli_app/core/routes/app_routes.dart';
 
 class HousekeepingScreen extends StatelessWidget {
-  const HousekeepingScreen({super.key});
+  final IconData? icon;
+
+  const HousekeepingScreen({super.key, this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -88,13 +93,30 @@ class HousekeepingScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 16),
-                      // Housekeeping illustration image
+                      // Housekeeping illustration image or icon
                       Flexible(
                         flex: 1,
-                        child: Image.asset(
-                          'assets/images/logo.png',
+                        child: Container(
                           height: 80,
-                          fit: BoxFit.contain,
+                          alignment: Alignment.centerRight,
+                          child: icon != null
+                              ? Container(
+                                  height: 80,
+                                  width: 80,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(12),
+                                    boxShadow: [
+                                      BoxShadow(color: Colors.grey.withOpacity(0.1), blurRadius: 6),
+                                    ],
+                                  ),
+                                  child: Center(child: Icon(icon, size: 44, color: const Color(0xFF0A3B78))),
+                                )
+                              : Image.asset(
+                                  'assets/images/logo.png',
+                                  height: 80,
+                                  fit: BoxFit.contain,
+                                ),
                         ),
                       ),
                     ],
@@ -517,7 +539,8 @@ class AddRequestOptionsModal extends StatelessWidget {
                   icon: Icons.cleaning_services_outlined, // Or Icons.shopping_bag_outlined
                   title: 'Custom cleaning',
                   onTap: () {
-                    Navigator.of(context).pop(); // Close the modal
+                    // Close the options modal then open the detailed cleaning request modal (bottom sheet)
+                    Navigator.of(context).pop(); // Close the AddRequestOptionsModal
                     showModalBottomSheet(
                       context: context,
                       backgroundColor: Colors.transparent,
@@ -534,8 +557,13 @@ class AddRequestOptionsModal extends StatelessWidget {
                   title: 'Items needed',
                   onTap: () {
                     Navigator.of(context).pop(); // Close the modal
-                    // TODO: Implement navigation to a new screen for "Items needed"
-                    print('Items needed tapped');
+                    // Open the ItemsNeededSheet bottom sheet
+                    showModalBottomSheet(
+                      context: context,
+                      backgroundColor: Colors.transparent,
+                      isScrollControlled: true,
+                      builder: (context) => const ItemsNeededSheet(serviceTitle: 'Housekeeping'),
+                    );
                   },
                 ),
               ),
@@ -606,8 +634,9 @@ class CleaningRequestModal extends StatelessWidget {
     ];
 
     void submitCleaningRequest() {
-      const uuid = Uuid();
-      final String requestId = uuid.v4();
+      // Generate a short 5-digit numeric ID to match UI (e.g., 15654)
+      final random = Random();
+      final String requestId = (random.nextInt(90000) + 10000).toString();
 
       final newRequest = HousekeepingRequest(
         id: requestId,
@@ -616,8 +645,10 @@ class CleaningRequestModal extends StatelessWidget {
         notes: 'Requested for ${selectedTime.value}',
       );
 
-      Provider.of<HousekeepingProvider>(context, listen: false).addRequest(newRequest);
-      Navigator.of(context).pop(); // Close the modal
+  Provider.of<HousekeepingProvider>(context, listen: false).addRequest(newRequest);
+  Navigator.of(context).pop(); // Close the modal
+  // After creating a request, navigate to the Housekeeping screen so the user sees the request list
+  Navigator.of(context).pushNamed(AppRoutes.housekeeping);
 
       // Show confirmation SnackBar
       ScaffoldMessenger.of(context).showSnackBar(

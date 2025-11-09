@@ -1,0 +1,23 @@
+import 'package:flutter/material.dart';
+import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
+
+class HousekeepingProvider with ChangeNotifier {
+  final List<HousekeepingRequest> _requests = [];
+
+  List<HousekeepingRequest> get requests => [..._requests];
+
+  void addRequest(HousekeepingRequest request) {
+    _requests.add(request);
+    notifyListeners();
+  }
+
+  void updateRequestStatus(String requestId, String newStatus) {
+    final index = _requests.indexWhere((req) => req.id == requestId);
+    if (index != -1) {
+      _requests[index] = _requests[index].copyWith(status: newStatus);
+      notifyListeners();
+    }
+  }
+
+  // You can add more methods here for filtering, deleting, etc.
+}

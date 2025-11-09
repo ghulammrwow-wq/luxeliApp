@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:luxeli_app/core/constants/app_images.dart';
+import 'package:luxeli_app/core/routes/app_routes.dart';
 
 class ContentHeader extends StatelessWidget {
   const ContentHeader({super.key});
@@ -47,7 +48,9 @@ class ContentHeader extends StatelessWidget {
                     ),
                   ],
                 ),
-                onTap: () {},
+                onTap: () {
+                  Navigator.pushNamed(context, AppRoutes.notifications);
+                },
               ),
             ],
           ),

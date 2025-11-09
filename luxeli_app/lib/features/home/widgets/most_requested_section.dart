@@ -51,34 +51,47 @@ class MostRequestedSection extends StatelessWidget {
   Widget _buildCategoryTabs() {
     return Consumer<HomeProvider>(
       builder: (context, provider, child) {
-        return Row(
-          children: [
-            _buildCategoryTab(
-              context,
-              label: 'Bookings',
-              isSelected: provider.selectedCategory == ServiceCategory.bookings,
-              onTap: () =>
-                  provider.setSelectedCategory(ServiceCategory.bookings),
-            ),
-            SizedBox(width: 8),
-            _buildCategoryTab(
-              context,
-              label: 'Housekeeping',
-              isSelected:
-                  provider.selectedCategory == ServiceCategory.housekeeping,
-              onTap: () =>
-                  provider.setSelectedCategory(ServiceCategory.housekeeping),
-            ),
-            SizedBox(width: 8),
-            _buildCategoryTab(
-              context,
-              label: 'Activities',
-              isSelected:
-                  provider.selectedCategory == ServiceCategory.activities,
-              onTap: () =>
-                  provider.setSelectedCategory(ServiceCategory.activities),
-            ),
-          ],
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              _buildCategoryTab(
+                context,
+                label: 'Bookings',
+                isSelected: provider.selectedCategory == ServiceCategory.bookings,
+                onTap: () =>
+                    provider.setSelectedCategory(ServiceCategory.bookings),
+              ),
+              SizedBox(width: 8),
+              _buildCategoryTab(
+                context,
+                label: 'Housekeeping',
+                isSelected:
+                    provider.selectedCategory == ServiceCategory.housekeeping,
+                onTap: () =>
+                    provider.setSelectedCategory(ServiceCategory.housekeeping),
+              ),
+              SizedBox(width: 8),
+              _buildCategoryTab(
+                context,
+                label: 'Activities',
+                isSelected:
+                    provider.selectedCategory == ServiceCategory.activities,
+                onTap: () =>
+                    provider.setSelectedCategory(ServiceCategory.activities),
+              ),
+              SizedBox(width: 8),
+              _buildCategoryTab(
+                context,
+                label: 'On',
+                isSelected: false,
+                onTap: () {
+                  // Do nothing when 'On' tab is tapped
+                  // This is intentionally left empty
+                },
+              ),
+            ],
+          ),
         );
       },
     );

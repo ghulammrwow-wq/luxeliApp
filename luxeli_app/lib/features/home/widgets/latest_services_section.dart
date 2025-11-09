@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:luxeli_app/core/routes/app_routes.dart';
+import 'package:luxeli_app/features/delivery/views/delivery_screen.dart';
+import 'package:luxeli_app/features/housekeeping/views/housekeeping_screen.dart';
 
 class LatestServicesSection extends StatelessWidget {
   const LatestServicesSection({super.key});
@@ -28,9 +30,14 @@ class LatestServicesSection extends StatelessWidget {
               children: [
                 _buildServiceChip(
                   icon: Icons.cleaning_services_outlined,
-                  label: 'Cleaning',
+                  label: 'Housekeeping',
                   onTap: () {
-                    Navigator.pushNamed(context, AppRoutes.cleaningServices);
+                    showModalBottomSheet(
+                      context: context,
+                      backgroundColor: Colors.transparent,
+                      isScrollControlled: true,
+                      builder: (_) => const AddRequestOptionsModal(),
+                    );
                   },
                 ),
                 SizedBox(width: 12),
@@ -38,7 +45,12 @@ class LatestServicesSection extends StatelessWidget {
                   icon: Icons.delivery_dining_outlined,
                   label: 'Delivery',
                   onTap: () {
-                    Navigator.pushNamed(context, AppRoutes.requests);
+                    showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (_) => const ItemsNeededSheet(),
+                    );
                   },
                 ),
                 SizedBox(width: 12),
@@ -46,7 +58,12 @@ class LatestServicesSection extends StatelessWidget {
                   icon: Icons.local_laundry_service_outlined,
                   label: 'Laundry',
                   onTap: () {
-                    Navigator.pushNamed(context, AppRoutes.requests);
+                    showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (_) => const ItemsNeededSheet(),
+                    );
                   },
                 ),
               ],

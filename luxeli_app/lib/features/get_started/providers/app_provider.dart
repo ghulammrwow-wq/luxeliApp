@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:luxeli_app/core/utils/app_logger.dart';
 import 'package:luxeli_app/features/get_started/model/app_state_model.dart';
 
 class GetStartedScreenProvider extends ChangeNotifier {

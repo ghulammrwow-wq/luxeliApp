@@ -36,6 +36,8 @@ class ActivityCardsSection extends StatelessWidget {
                                   fontWeight: FontWeight.w700,
                                   color: Colors.black,
                                 ),
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
                               ),
                               SizedBox(height: 2),
                               Text(
@@ -46,6 +48,8 @@ class ActivityCardsSection extends StatelessWidget {
                                   fontWeight: FontWeight.w500,
                                   color: Colors.black,
                                 ),
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
                               ),
                             ],
                           ),
@@ -69,13 +73,16 @@ class ActivityCardsSection extends StatelessWidget {
                         ? null
                         : Row(
                             children: [
-                              Text(
-                                provider.nextCleaning.time ?? '',
-                                style: TextStyle(
-                                  fontFamily: 'Fustat',
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w700,
-                                  color: Colors.black,
+                              Flexible(
+                                child: Text(
+                                  provider.nextCleaning.time ?? '',
+                                  style: TextStyle(
+                                    fontFamily: 'Fustat',
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.black,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                               SizedBox(width: 4),
@@ -116,6 +123,8 @@ class ActivityCardsSection extends StatelessWidget {
                                   fontWeight: FontWeight.w700,
                                   color: Colors.black,
                                 ),
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
                               ),
                               SizedBox(height: 2),
                               Text(
@@ -126,6 +135,8 @@ class ActivityCardsSection extends StatelessWidget {
                                   fontWeight: FontWeight.w500,
                                   color: Colors.black,
                                 ),
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
                               ),
                             ],
                           ),

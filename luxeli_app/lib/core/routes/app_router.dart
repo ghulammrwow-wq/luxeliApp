@@ -9,12 +9,13 @@ import '../../features/housekeeping/views/housekeeping_screen.dart';
 import '../../features/requests/screens/request_screen.dart';
 import '../../features/profile/views/profile_screen.dart';
 import '../../features/cleaning_services/views/cleaning_services_screen.dart';
+import '../../features/notifications/views/notification_screen.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case '/':
-        return MaterialPageRoute(builder: (_) => SplashScreen());
+        return MaterialPageRoute(builder: (_) => HomeScreen());
       case '/language-selection':
         return MaterialPageRoute(builder: (_) => LanguageSelectionScreen());
       case '/onboarding':
@@ -33,6 +34,8 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => ProfileScreen());
       case '/cleaning-services':
         return MaterialPageRoute(builder: (_) => CleaningServicesScreen());
+      case '/notifications':
+        return MaterialPageRoute(builder: (_) => NotificationsScreen());
       default:
         return MaterialPageRoute(builder: (_) => SplashScreen());
     }

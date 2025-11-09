@@ -9,4 +9,5 @@ class AppRoutes {
   static const String cleaningServices = '/cleaning-services';
   static const String requests = '/requests';
   static const String profile = '/profile';
+  static const String notifications = '/notifications';
 }

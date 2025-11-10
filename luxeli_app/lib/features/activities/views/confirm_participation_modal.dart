@@ -13,7 +13,8 @@ class ConfirmParticipationModal extends StatefulWidget {
   });
 
   @override
-  State<ConfirmParticipationModal> createState() => _ConfirmParticipationModalState();
+  State<ConfirmParticipationModal> createState() =>
+      _ConfirmParticipationModalState();
 }
 
 class _ConfirmParticipationModalState extends State<ConfirmParticipationModal> {
@@ -45,7 +46,10 @@ class _ConfirmParticipationModalState extends State<ConfirmParticipationModal> {
                     const SizedBox(width: 40),
                     const Text(
                       'Confirm your participation',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     IconButton(
                       icon: const Icon(Icons.close),
@@ -62,9 +66,18 @@ class _ConfirmParticipationModalState extends State<ConfirmParticipationModal> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Confirm your request details', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                        const Text(
+                          'Confirm your request details',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
                         const SizedBox(height: 4),
-                        const Text('Review the activity details and add any special notes before sending your request.', style: TextStyle(color: Colors.grey)),
+                        const Text(
+                          'Review the activity details and add any special notes before sending your request.',
+                          style: TextStyle(color: Colors.grey),
+                        ),
                       ],
                     ),
                     const Spacer(),
@@ -78,10 +91,18 @@ class _ConfirmParticipationModalState extends State<ConfirmParticipationModal> {
                             value: 1.0,
                             strokeWidth: 4,
                             backgroundColor: const Color(0xFFEAF1FB),
-                            valueColor: AlwaysStoppedAnimation(Color(0xFF0A3B78)),
+                            valueColor: AlwaysStoppedAnimation(
+                              Color(0xFF0A3B78),
+                            ),
                           ),
                         ),
-                        const Text('2/2', style: TextStyle(color: Color(0xFF0A3B78), fontWeight: FontWeight.bold)),
+                        const Text(
+                          '2/2',
+                          style: TextStyle(
+                            color: Color(0xFF0A3B78),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -90,7 +111,10 @@ class _ConfirmParticipationModalState extends State<ConfirmParticipationModal> {
               const SizedBox(height: 16),
               const Divider(),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
                 child: Row(
                   children: [
                     ClipRRect(
@@ -107,9 +131,20 @@ class _ConfirmParticipationModalState extends State<ConfirmParticipationModal> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(widget.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                          Text(
+                            widget.name,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                            ),
+                          ),
                           const SizedBox(height: 4),
-                          Text(widget.description, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.grey)),
+                          Text(
+                            widget.description,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(color: Colors.grey),
+                          ),
                         ],
                       ),
                     ),
@@ -118,11 +153,20 @@ class _ConfirmParticipationModalState extends State<ConfirmParticipationModal> {
               ),
               const Divider(),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 8,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Additional notes', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    const Text(
+                      'Additional notes',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     const Text('Note', style: TextStyle(color: Colors.grey)),
                     const SizedBox(height: 4),
@@ -138,7 +182,8 @@ class _ConfirmParticipationModalState extends State<ConfirmParticipationModal> {
                         decoration: const InputDecoration(
                           contentPadding: EdgeInsets.all(12),
                           border: InputBorder.none,
-                          hintText: 'Qorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit int',
+                          hintText:
+                              'Qorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit int',
                         ),
                       ),
                     ),
@@ -152,15 +197,23 @@ class _ConfirmParticipationModalState extends State<ConfirmParticipationModal> {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
-                      // TODO: Handle send request action
                       Navigator.of(context).pop();
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF0A3B78),
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
-                    child: const Text('Send request', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 16)),
+                    child: const Text(
+                      'Send request',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        fontSize: 16,
+                      ),
+                    ),
                   ),
                 ),
               ),

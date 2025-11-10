@@ -107,10 +107,19 @@ class HousekeepingScreen extends StatelessWidget {
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(12),
                                     boxShadow: [
-                                      BoxShadow(color: Colors.grey.withAlpha(25), blurRadius: 6),
+                                      BoxShadow(
+                                        color: Colors.grey.withAlpha(25),
+                                        blurRadius: 6,
+                                      ),
                                     ],
                                   ),
-                                  child: Center(child: Icon(icon, size: 44, color: const Color(0xFF0A3B78))),
+                                  child: Center(
+                                    child: Icon(
+                                      icon,
+                                      size: 44,
+                                      color: const Color(0xFF0A3B78),
+                                    ),
+                                  ),
                                 )
                               : Image.asset(
                                   'assets/images/logo.png',
@@ -194,8 +203,10 @@ class HousekeepingScreen extends StatelessWidget {
             // Show the new request options modal
             showModalBottomSheet(
               context: context,
-              backgroundColor: Colors.transparent, // Make background transparent to show custom shape
-              isScrollControlled: true, // Allows the modal to take up more height
+              backgroundColor: Colors
+                  .transparent, // Make background transparent to show custom shape
+              isScrollControlled:
+                  true, // Allows the modal to take up more height
               builder: (context) => const AddRequestOptionsModal(),
             );
           },
@@ -232,7 +243,8 @@ class HousekeepingScreen extends StatelessWidget {
               border: Border.all(color: const Color(0xFFBBDEFB), width: 2),
             ),
             child: const Icon(
-              Icons.shopping_bag_outlined, // Or a more specific housekeeping icon
+              Icons
+                  .shopping_bag_outlined, // Or a more specific housekeeping icon
               size: 40,
               color: Color(0xFF2196F3), // Blue icon
             ),
@@ -240,10 +252,7 @@ class HousekeepingScreen extends StatelessWidget {
           const SizedBox(height: 16),
           const Text(
             'No requests available',
-            style: TextStyle(
-              fontSize: 16,
-              color: Color(0xFF9E9E9E),
-            ),
+            style: TextStyle(fontSize: 16, color: Color(0xFF9E9E9E)),
           ),
         ],
       ),
@@ -263,7 +272,11 @@ class HousekeepingScreen extends StatelessWidget {
     final yesterday = DateTime(now.year, now.month, now.day - 1);
 
     for (var request in requests) {
-      final requestDate = DateTime(request.requestTime.year, request.requestTime.month, request.requestTime.day);
+      final requestDate = DateTime(
+        request.requestTime.year,
+        request.requestTime.month,
+        request.requestTime.day,
+      );
       String dateKey;
       if (requestDate.isAtSameMomentAs(today)) {
         dateKey = 'Today';
@@ -311,7 +324,9 @@ class HousekeepingScreen extends StatelessWidget {
                 ),
               ),
             ),
-            ...requestsForDate.map((request) => _buildRequestCard(context, request)).toList(),
+            ...requestsForDate.map(
+              (request) => _buildRequestCard(context, request),
+            ),
           ],
         );
       },
@@ -320,7 +335,8 @@ class HousekeepingScreen extends StatelessWidget {
 
   Widget _buildRequestCard(BuildContext context, HousekeepingRequest request) {
     final isPending = request.status == 'Pending';
-    final isItemsNeeded = request.serviceType == 'Items needed'; // Placeholder for future logic
+    final isItemsNeeded =
+        request.serviceType == 'Items needed'; // Placeholder for future logic
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
@@ -348,10 +364,7 @@ class HousekeepingScreen extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               DateFormat('dd/MM/yyyy hh:mm a').format(request.requestTime),
-              style: const TextStyle(
-                fontSize: 14,
-                color: Color(0xFF666666),
-              ),
+              style: const TextStyle(fontSize: 14, color: Color(0xFF666666)),
             ),
             const SizedBox(height: 12),
             Row(
@@ -359,10 +372,7 @@ class HousekeepingScreen extends StatelessWidget {
               children: [
                 const Text(
                   'Request type',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Color(0xFF666666),
-                  ),
+                  style: TextStyle(fontSize: 14, color: Color(0xFF666666)),
                 ),
                 Text(
                   request.serviceType,
@@ -381,10 +391,7 @@ class HousekeepingScreen extends StatelessWidget {
                 children: const [
                   Text(
                     'Items',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Color(0xFF666666),
-                    ),
+                    style: TextStyle(fontSize: 14, color: Color(0xFF666666)),
                   ),
                   Text(
                     'x2', // Placeholder for item count
@@ -415,7 +422,10 @@ class HousekeepingScreen extends StatelessWidget {
                     ),
                     child: const Text(
                       'View details',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ),
@@ -435,7 +445,11 @@ class HousekeepingScreen extends StatelessWidget {
                       ),
                       child: const Text(
                         'Cancel request',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
@@ -501,7 +515,12 @@ class AddRequestOptionsModal extends StatelessWidget {
           topRight: Radius.circular(24),
         ),
       ),
-      padding: const EdgeInsets.fromLTRB(24, 24, 24, 32), // Adjusted padding for bottom
+      padding: const EdgeInsets.fromLTRB(
+        24,
+        24,
+        24,
+        32,
+      ), // Adjusted padding for bottom
       child: Column(
         mainAxisSize: MainAxisSize.min, // Make the column take minimum space
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -526,21 +545,21 @@ class AddRequestOptionsModal extends StatelessWidget {
           const SizedBox(height: 8),
           const Text(
             'Tell us what kind of request you want to make.',
-            style: TextStyle(
-              fontSize: 15,
-              color: Color(0xFF757575),
-            ),
+            style: TextStyle(fontSize: 15, color: Color(0xFF757575)),
           ),
           const SizedBox(height: 24),
           Row(
             children: [
               Expanded(
                 child: RequestOptionCard(
-                  icon: Icons.cleaning_services_outlined, // Or Icons.shopping_bag_outlined
+                  icon: Icons
+                      .cleaning_services_outlined, // Or Icons.shopping_bag_outlined
                   title: 'Custom cleaning',
                   onTap: () {
                     // Close the options modal then open the detailed cleaning request modal (bottom sheet)
-                    Navigator.of(context).pop(); // Close the AddRequestOptionsModal
+                    Navigator.of(
+                      context,
+                    ).pop(); // Close the AddRequestOptionsModal
                     showModalBottomSheet(
                       context: context,
                       backgroundColor: Colors.transparent,
@@ -562,7 +581,8 @@ class AddRequestOptionsModal extends StatelessWidget {
                       context: context,
                       backgroundColor: Colors.transparent,
                       isScrollControlled: true,
-                      builder: (context) => const ItemsNeededSheet(serviceTitle: 'Housekeeping'),
+                      builder: (context) =>
+                          const ItemsNeededSheet(serviceTitle: 'Housekeeping'),
                     );
                   },
                 ),
@@ -596,12 +616,19 @@ class RequestOptionCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: const Color(0xFFF5F5F5), // Light grey background
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFE0E0E0), width: 1), // Subtle border
+          border: Border.all(
+            color: const Color(0xFFE0E0E0),
+            width: 1,
+          ), // Subtle border
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 36, color: const Color(0xFF333333)), // Dark grey icon
+            Icon(
+              icon,
+              size: 36,
+              color: const Color(0xFF333333),
+            ), // Dark grey icon
             const SizedBox(height: 12),
             Text(
               title,
@@ -625,12 +652,24 @@ class CleaningRequestModal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ValueNotifier<String> selectedCleaningType = ValueNotifier('Full room');
+    final ValueNotifier<String> selectedCleaningType = ValueNotifier(
+      'Full room',
+    );
     final ValueNotifier<String> selectedTime = ValueNotifier('09:00 AM');
 
     final List<String> availableTimes = [
-      '07:00 AM', '08:00 AM', '09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
-      '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM', '05:00 PM', '06:00 PM',
+      '07:00 AM',
+      '08:00 AM',
+      '09:00 AM',
+      '10:00 AM',
+      '11:00 AM',
+      '12:00 PM',
+      '01:00 PM',
+      '02:00 PM',
+      '03:00 PM',
+      '04:00 PM',
+      '05:00 PM',
+      '06:00 PM',
     ];
 
     void submitCleaningRequest() {
@@ -645,10 +684,13 @@ class CleaningRequestModal extends StatelessWidget {
         notes: 'Requested for ${selectedTime.value}',
       );
 
-  Provider.of<HousekeepingProvider>(context, listen: false).addRequest(newRequest);
-  Navigator.of(context).pop(); // Close the modal
-  // After creating a request, navigate to the Housekeeping screen so the user sees the request list
-  Navigator.of(context).pushNamed(AppRoutes.housekeeping);
+      Provider.of<HousekeepingProvider>(
+        context,
+        listen: false,
+      ).addRequest(newRequest);
+      Navigator.of(context).pop(); // Close the modal
+      // After creating a request, navigate to the Housekeeping screen so the user sees the request list
+      Navigator.of(context).pushNamed(AppRoutes.housekeeping);
 
       // Show confirmation SnackBar
       ScaffoldMessenger.of(context).showSnackBar(
@@ -657,7 +699,9 @@ class CleaningRequestModal extends StatelessWidget {
           duration: const Duration(seconds: 2),
           backgroundColor: Colors.green,
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
           margin: const EdgeInsets.all(16),
         ),
       );
@@ -748,7 +792,10 @@ class CleaningRequestModal extends StatelessWidget {
                 valueListenable: selectedTime,
                 builder: (context, currentTime, child) {
                   return Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFF5F5F5),
                       borderRadius: BorderRadius.circular(12),
@@ -769,7 +816,10 @@ class CleaningRequestModal extends StatelessWidget {
               const Icon(Icons.arrow_forward, color: Color(0xFF757575)),
               const SizedBox(width: 12),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF5F5F5),
                   borderRadius: BorderRadius.circular(12),
@@ -809,15 +859,21 @@ class CleaningRequestModal extends StatelessWidget {
                         alignment: Alignment.center,
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         decoration: BoxDecoration(
-                          color: isSelected ? const Color(0xFFE3F2FD) : Colors.transparent,
+                          color: isSelected
+                              ? const Color(0xFFE3F2FD)
+                              : Colors.transparent,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           time,
                           style: TextStyle(
                             fontSize: 16,
-                            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                            color: isSelected ? const Color(0xFF2196F3) : const Color(0xFF333333),
+                            fontWeight: isSelected
+                                ? FontWeight.bold
+                                : FontWeight.normal,
+                            color: isSelected
+                                ? const Color(0xFF2196F3)
+                                : const Color(0xFF333333),
                           ),
                         ),
                       ),
@@ -836,7 +892,10 @@ class CleaningRequestModal extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 40,
+                  vertical: 16,
+                ),
               ),
               child: const Text(
                 'Confirm',
@@ -879,7 +938,9 @@ class CleaningTypeCard extends StatelessWidget {
           color: isSelected ? const Color(0xFFE3F2FD) : const Color(0xFFF5F5F5),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? const Color(0xFF2196F3) : const Color(0xFFE0E0E0),
+            color: isSelected
+                ? const Color(0xFF2196F3)
+                : const Color(0xFFE0E0E0),
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -889,7 +950,13 @@ class CleaningTypeCard extends StatelessWidget {
             Stack(
               alignment: Alignment.topRight,
               children: [
-                Icon(icon, size: 32, color: isSelected ? const Color(0xFF2196F3) : const Color(0xFF333333)),
+                Icon(
+                  icon,
+                  size: 32,
+                  color: isSelected
+                      ? const Color(0xFF2196F3)
+                      : const Color(0xFF333333),
+                ),
                 if (isSelected)
                   Positioned(
                     right: 0,
@@ -917,7 +984,9 @@ class CleaningTypeCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                color: isSelected ? const Color(0xFF2196F3) : const Color(0xFF333333),
+                color: isSelected
+                    ? const Color(0xFF2196F3)
+                    : const Color(0xFF333333),
               ),
             ),
           ],

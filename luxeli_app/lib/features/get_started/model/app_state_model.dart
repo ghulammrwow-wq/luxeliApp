@@ -1,10 +1,4 @@
-enum AppScreen {
-  getStarted,
-  connection,
-  scanner,
-  confirmation,
-  home, // Added home screen
-}
+enum AppScreen { getStarted, connection, scanner, confirmation, home }
 
 class AppStateModel {
   final AppScreen currentScreen;

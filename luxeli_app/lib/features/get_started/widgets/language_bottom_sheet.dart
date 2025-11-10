@@ -56,58 +56,47 @@ class LanguageBottomSheet extends StatelessWidget {
       builder: (context, provider, child) {
         return Column(
           children: provider.languages.map((language) {
-            return Container(
-              margin: const EdgeInsets.symmetric(vertical: 4),
-              child: Material(
-                color: language.isSelected 
-                  ? const Color(0xFF003366).withAlpha(25) 
+            return Material(
+              color: language.isSelected
+                  ? const Color(0xFF003366).withAlpha(25)
                   : Colors.transparent,
+              borderRadius: BorderRadius.circular(12),
+              child: InkWell(
+                onTap: () {
+                  provider.selectLanguage(language.code);
+                },
                 borderRadius: BorderRadius.circular(12),
-                child: InkWell(
-                  onTap: () {
-                    provider.selectLanguage(language.code);
-                  },
-                  borderRadius: BorderRadius.circular(12),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    child: Row(
-                      children: [
-                        // Flag in circle
-                        Container(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ClipOval(
+                        child: SizedBox(
                           width: 40,
                           height: 40,
-                          decoration: BoxDecoration(
-                            color: Colors.grey[200],
-                            shape: BoxShape.circle,
-                          ),
                           child: Center(
                             child: Text(
                               language.flagEmoji,
-                              style: const TextStyle(fontSize: 20),
+                              style: const TextStyle(fontSize: 28),
                             ),
                           ),
                         ),
-                        // Title (language name) - expanded to take available space
-                        Expanded(
-                          child: Center(
-                            child: Text(
-                              language.name,
-                              style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
+                      ),
+                      const SizedBox(width: 12),
+                      Center(
+                        child: Text(
+                          language.name,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-                        // Trailing icon
-                        Container(
-                          width: 24,
-                          child: language.isSelected 
-                            ? const Icon(Icons.check, color: Color(0xFF003366)) 
-                            : null,
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),

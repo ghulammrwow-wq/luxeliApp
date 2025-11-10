@@ -6,11 +6,11 @@ class ConfirmationWidget extends StatelessWidget {
   final String confirmButtonText;
 
   const ConfirmationWidget({
-    Key? key,
+    super.key,
     this.onConfirm,
     this.message = 'Your account has been successfully created!',
     this.confirmButtonText = 'Start using the app',
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -40,33 +40,13 @@ class ConfirmationWidget extends StatelessWidget {
               ),
 
               // Check icon
-              const Icon(
-                Icons.check,
-                color: Colors.white,
-                size: 64,
-              ),
+              const Icon(Icons.check, color: Colors.white, size: 64),
 
               // Decorative dots and stars
-              Positioned(
-                top: 10,
-                left: 20,
-                child: _DecorativeDot(),
-              ),
-              Positioned(
-                top: 15,
-                right: 25,
-                child: _DecorativeStar(),
-              ),
-              Positioned(
-                bottom: 20,
-                left: 40,
-                child: _DecorativeStar(),
-              ),
-              Positioned(
-                bottom: 15,
-                right: 40,
-                child: _DecorativeDot(),
-              ),
+              Positioned(top: 10, left: 20, child: _DecorativeDot()),
+              Positioned(top: 15, right: 25, child: _DecorativeStar()),
+              Positioned(bottom: 20, left: 40, child: _DecorativeStar()),
+              Positioned(bottom: 15, right: 40, child: _DecorativeDot()),
             ],
           ),
           const SizedBox(height: 24),
@@ -122,7 +102,7 @@ class _DecorativeDot extends StatelessWidget {
       width: 8,
       height: 8,
       decoration: BoxDecoration(
-  color: Colors.white.withAlpha(204),
+        color: Colors.white.withAlpha(204),
         shape: BoxShape.circle,
         boxShadow: [
           BoxShadow(
@@ -142,13 +122,8 @@ class _DecorativeStar extends StatelessWidget {
     return Icon(
       Icons.star,
       size: 12,
-  color: Colors.white.withAlpha(216),
-      shadows: [
-        Shadow(
-          color: Colors.white.withAlpha(153),
-          blurRadius: 4,
-        ),
-      ],
+      color: Colors.white.withAlpha(216),
+      shadows: [Shadow(color: Colors.white.withAlpha(153), blurRadius: 4)],
     );
   }
 }

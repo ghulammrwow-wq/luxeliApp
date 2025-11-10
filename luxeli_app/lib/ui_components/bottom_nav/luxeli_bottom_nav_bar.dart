@@ -28,7 +28,7 @@ class LuxeliBottomNavBar extends StatelessWidget {
             blurRadius: 30,
             offset: Offset(0, 4),
             spreadRadius: 0,
-          )
+          ),
         ],
       ),
       child: Column(
@@ -87,7 +87,7 @@ class LuxeliBottomNavBar extends StatelessWidget {
     // Get the current selected index from HomeProvider
     final homeProvider = context.watch<HomeProvider?>();
     final int selectedIndex = homeProvider?.selectedBottomNavIndex ?? 0;
-    
+
     final bool isActive = selectedIndex == index;
 
     return GestureDetector(
@@ -122,7 +122,7 @@ class LuxeliBottomNavBar extends StatelessWidget {
             }
         }
       },
-      child: Container(
+      child: SizedBox(
         width: 55,
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -138,14 +138,18 @@ class LuxeliBottomNavBar extends StatelessWidget {
               child: Icon(
                 iconData,
                 size: 18.33,
-                color: isActive ? Color(0xFF4195BF) : Color(0xFF212121).withValues(alpha: 0.6),
+                color: isActive
+                    ? Color(0xFF4195BF)
+                    : Color(0xFF212121).withValues(alpha: 0.6),
               ),
             ),
             const SizedBox(height: 6),
             Text(
               label,
               style: TextStyle(
-                color: isActive ? Color(0xFF4195BF) : Color(0xFF212121).withValues(alpha: 0.6),
+                color: isActive
+                    ? Color(0xFF4195BF)
+                    : Color(0xFF212121).withValues(alpha: 0.6),
                 fontSize: 11,
                 fontFamily: 'Poppins',
                 height: 0.13,
@@ -176,7 +180,7 @@ class LuxeliBottomNavBar extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Container(
+            SizedBox(
               height: 52,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -202,7 +206,7 @@ class LuxeliBottomNavBar extends StatelessWidget {
                           blurRadius: 64,
                           offset: Offset(0, 0),
                           spreadRadius: 4,
-                        )
+                        ),
                       ],
                     ),
                     child: Icon(

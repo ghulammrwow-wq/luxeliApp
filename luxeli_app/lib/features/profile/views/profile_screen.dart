@@ -8,7 +8,9 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F8F8), // Light grey background for the whole screen
+      backgroundColor: const Color(
+        0xFFF8F8F8,
+      ), // Light grey background for the whole screen
       body: Stack(
         children: [
           // Dark blue background with curved shapes
@@ -31,7 +33,9 @@ class ProfileScreen extends StatelessWidget {
                       width: 300,
                       height: 300,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF2A3E5C).withAlpha(128), // Slightly lighter blue for curve
+                        color: const Color(
+                          0xFF2A3E5C,
+                        ).withAlpha(128), // Slightly lighter blue for curve
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -61,7 +65,10 @@ class ProfileScreen extends StatelessWidget {
               children: [
                 // Header: Profile text and Logout button
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24.0,
+                    vertical: 20.0,
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -78,7 +85,11 @@ class ProfileScreen extends StatelessWidget {
                           // Handle logout
                           print('Logout pressed');
                         },
-                        icon: const Icon(Icons.logout, color: Color(0xFFE53935), size: 20), // Red icon
+                        icon: const Icon(
+                          Icons.logout,
+                          color: Color(0xFFE53935),
+                          size: 20,
+                        ), // Red icon
                         label: const Text(
                           'Log out',
                           style: TextStyle(
@@ -92,15 +103,19 @@ class ProfileScreen extends StatelessWidget {
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(30),
                           ),
-                          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 18,
+                            vertical: 10,
+                          ),
                           elevation: 2,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 20), // Space between header and white card
-
+                const SizedBox(
+                  height: 20,
+                ), // Space between header and white card
                 // White card section
                 Expanded(
                   child: Container(
@@ -126,65 +141,126 @@ class ProfileScreen extends StatelessWidget {
                             title: 'Name',
                             value: 'Yassine ZABIR',
                           ),
-                          const Divider(indent: 24, endIndent: 24, height: 0, thickness: 0.8, color: Color(0xFFE0E0E0)),
+                          const Divider(
+                            indent: 24,
+                            endIndent: 24,
+                            height: 0,
+                            thickness: 0.8,
+                            color: Color(0xFFE0E0E0),
+                          ),
                           ProfileListItem(
                             icon: Icons.phone_outlined,
                             title: 'Phone Number',
                             value: '+212/56486234',
                           ),
-                          const Divider(indent: 24, endIndent: 24, height: 0, thickness: 0.8, color: Color(0xFFE0E0E0)),
+                          const Divider(
+                            indent: 24,
+                            endIndent: 24,
+                            height: 0,
+                            thickness: 0.8,
+                            color: Color(0xFFE0E0E0),
+                          ),
                           ProfileListItem(
                             icon: Icons.email_outlined,
                             title: 'Email Address',
                             value: 'Email@gmail.com',
                           ),
-                          const Divider(indent: 24, endIndent: 24, height: 0, thickness: 0.8, color: Color(0xFFE0E0E0)),
+                          const Divider(
+                            indent: 24,
+                            endIndent: 24,
+                            height: 0,
+                            thickness: 0.8,
+                            color: Color(0xFFE0E0E0),
+                          ),
                           ProfileListItem(
                             icon: Icons.apartment_outlined,
                             title: 'Hotel',
                             value: 'Hotel name',
                           ),
-                          const Divider(indent: 24, endIndent: 24, height: 0, thickness: 0.8, color: Color(0xFFE0E0E0)),
+                          const Divider(
+                            indent: 24,
+                            endIndent: 24,
+                            height: 0,
+                            thickness: 0.8,
+                            color: Color(0xFFE0E0E0),
+                          ),
                           ProfileListItem(
                             icon: Icons.bed_outlined,
                             title: 'Room Number',
                             value: '304',
                           ),
-                          const Divider(indent: 24, endIndent: 24, height: 0, thickness: 0.8, color: Color(0xFFE0E0E0)),
+                          const Divider(
+                            indent: 24,
+                            endIndent: 24,
+                            height: 0,
+                            thickness: 0.8,
+                            color: Color(0xFFE0E0E0),
+                          ),
                           ProfileListItem(
                             icon: Icons.access_time,
                             title: 'Check-in',
                             value: 'Jan 15, 10:30 AM',
                           ),
-                          const Divider(indent: 24, endIndent: 24, height: 0, thickness: 0.8, color: Color(0xFFE0E0E0)),
+                          const Divider(
+                            indent: 24,
+                            endIndent: 24,
+                            height: 0,
+                            thickness: 0.8,
+                            color: Color(0xFFE0E0E0),
+                          ),
                           ProfileListItem(
                             icon: Icons.access_time,
                             title: 'Check-out',
                             value: 'Jan 15, 10:30 AM',
                           ),
-                          const Divider(indent: 24, endIndent: 24, height: 0, thickness: 0.8, color: Color(0xFFE0E0E0)),
+                          const Divider(
+                            indent: 24,
+                            endIndent: 24,
+                            height: 0,
+                            thickness: 0.8,
+                            color: Color(0xFFE0E0E0),
+                          ),
                           ProfileLanguageItem(
                             icon: Icons.language,
                             title: 'Language',
-                            selectedValue: 'English', // Default selected language
+                            selectedValue:
+                                'English', // Default selected language
                             onChanged: (String? newValue) {
                               // Handle language change
                               print('Language changed to: $newValue');
                             },
                           ),
-                          const Divider(indent: 24, endIndent: 24, height: 0, thickness: 0.8, color: Color(0xFFE0E0E0)),
+                          const Divider(
+                            indent: 24,
+                            endIndent: 24,
+                            height: 0,
+                            thickness: 0.8,
+                            color: Color(0xFFE0E0E0),
+                          ),
                           ProfileNotificationItem(
                             icon: Icons.notifications_none,
                             title: 'Notifications',
                           ),
-                          const Divider(indent: 24, endIndent: 24, height: 0, thickness: 0.8, color: Color(0xFFE0E0E0)),
+                          const Divider(
+                            indent: 24,
+                            endIndent: 24,
+                            height: 0,
+                            thickness: 0.8,
+                            color: Color(0xFFE0E0E0),
+                          ),
                           ProfileListItem(
                             icon: Icons.description_outlined,
                             title: 'Terms & Conditions',
                             showArrow: true,
                             onTap: () => print('Terms & Conditions tapped'),
                           ),
-                          const Divider(indent: 24, endIndent: 24, height: 0, thickness: 0.8, color: Color(0xFFE0E0E0)),
+                          const Divider(
+                            indent: 24,
+                            endIndent: 24,
+                            height: 0,
+                            thickness: 0.8,
+                            color: Color(0xFFE0E0E0),
+                          ),
                           ProfileListItem(
                             icon: Icons.privacy_tip_outlined,
                             title: 'Privacy Policy',
@@ -229,7 +305,11 @@ class ProfileListItem extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Row(
           children: [
-            Icon(icon, color: const Color(0xFF424242), size: 24), // Dark grey icon
+            Icon(
+              icon,
+              color: const Color(0xFF424242),
+              size: 24,
+            ), // Dark grey icon
             const SizedBox(width: 16),
             Expanded(
               child: Text(
@@ -254,7 +334,11 @@ class ProfileListItem extends StatelessWidget {
               ),
             if (showArrow) ...[
               const SizedBox(width: 8),
-              Icon(Icons.arrow_forward_ios, color: const Color(0xFFBDBDBD), size: 16), // Light grey arrow
+              Icon(
+                Icons.arrow_forward_ios,
+                color: const Color(0xFFBDBDBD),
+                size: 16,
+              ), // Light grey arrow
             ],
           ],
         ),
@@ -280,7 +364,10 @@ class ProfileLanguageItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 10.0), // Adjusted vertical padding
+      padding: const EdgeInsets.symmetric(
+        horizontal: 24.0,
+        vertical: 10.0,
+      ), // Adjusted vertical padding
       child: Row(
         children: [
           Icon(icon, color: const Color(0xFF424242), size: 24),
@@ -299,7 +386,10 @@ class ProfileLanguageItem extends StatelessWidget {
           DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: selectedValue,
-              icon: const Icon(Icons.keyboard_arrow_down, color: Color(0xFF757575)),
+              icon: const Icon(
+                Icons.keyboard_arrow_down,
+                color: Color(0xFF757575),
+              ),
               style: const TextStyle(
                 fontSize: 16,
                 color: Color(0xFF757575),
@@ -308,11 +398,12 @@ class ProfileLanguageItem extends StatelessWidget {
               onChanged: onChanged,
               items: <String>['English', 'Spanish', 'French', 'German']
                   .map<DropdownMenuItem<String>>((String value) {
-                return DropdownMenuItem<String>(
-                  value: value,
-                  child: Text(value),
-                );
-              }).toList(),
+                    return DropdownMenuItem<String>(
+                      value: value,
+                      child: Text(value),
+                    );
+                  })
+                  .toList(),
             ),
           ),
         ],
@@ -354,15 +445,24 @@ class ProfileNotificationItem extends StatelessWidget {
             builder: (BuildContext context) {
               try {
                 // Try to access the provider
-                final profileProvider = Provider.of<ProfileProvider>(context, listen: false);
+                final profileProvider = Provider.of<ProfileProvider>(
+                  context,
+                  listen: false,
+                );
                 return Switch(
                   value: profileProvider.notificationsEnabled,
                   onChanged: (newValue) {
                     profileProvider.toggleNotifications(newValue);
                   },
-                  activeColor: const Color(0xFF66BB6A), // Green color for active switch
-                  inactiveThumbColor: const Color(0xFFE0E0E0), // Light grey for inactive thumb
-                  inactiveTrackColor: const Color(0xFFF5F5F5), // Very light grey for inactive track
+                  activeThumbColor: const Color(
+                    0xFF66BB6A,
+                  ), // Green color for active switch
+                  inactiveThumbColor: const Color(
+                    0xFFE0E0E0,
+                  ), // Light grey for inactive thumb
+                  inactiveTrackColor: const Color(
+                    0xFFF5F5F5,
+                  ), // Very light grey for inactive track
                 );
               } catch (e) {
                 // Fallback if provider is not available
@@ -371,7 +471,7 @@ class ProfileNotificationItem extends StatelessWidget {
                   onChanged: (newValue) {
                     print('ProfileProvider not available: $e');
                   },
-                  activeColor: const Color(0xFF66BB6A),
+                  activeThumbColor: const Color(0xFF66BB6A),
                   inactiveThumbColor: const Color(0xFFE0E0E0),
                   inactiveTrackColor: const Color(0xFFF5F5F5),
                 );

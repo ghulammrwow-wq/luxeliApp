@@ -18,34 +18,16 @@ class GetStartedScreen extends StatelessWidget {
           children: [
             Column(
               children: [
-                // Hotel images grid at top
                 HotelImagesGrid(),
-                
                 SizedBox(height: 65),
-                
-                // Logo
                 HotelLogo(),
-                
                 SizedBox(height: 20),
-                
-                // Title and subtitle
                 _buildContent(),
-                
                 Spacer(),
-                
-                // Privacy policy text
                 _buildPrivacyText(),
-                
                 SizedBox(height: 20),
-                
-                // Get Started button
                 _buildGetStartedButton(context),
-                
                 SizedBox(height: 20),
-                
-                // Home indicator
-                _buildHomeIndicator(),
-                
                 SizedBox(height: 8),
               ],
             ),
@@ -61,7 +43,7 @@ class GetStartedScreen extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            'Manage Your Stay in One Tap',
+            'Manage Your\nStay in One Tap',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Fustat',
@@ -133,17 +115,6 @@ class GetStartedScreen extends StatelessWidget {
         onPressed: () {
           context.read<GetStartedScreenProvider>().navigateToConnection();
         },
-      ),
-    );
-  }
-
-  Widget _buildHomeIndicator() {
-    return Container(
-      width: 134,
-      height: 5,
-      decoration: BoxDecoration(
-        color: Colors.black,
-        borderRadius: BorderRadius.circular(100),
       ),
     );
   }

@@ -1,20 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/core/constants/app_icons.dart';
 
 class HotelLogo extends StatelessWidget {
   const HotelLogo({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 55,
-      height: 78,
-      decoration: BoxDecoration(
-        color: Color(0xFF56C6FF).withValues(alpha: 0.2),
-        shape: BoxShape.circle,
-      ),
-      child: Center(
-        child: Icon(Icons.home_rounded, size: 40, color: Color(0xFF56C6FF)),
-      ),
+    return Center(
+      child: Image.asset(AppIcons.iconLuxeli, width: 55, height: 78),
     );
   }
 }

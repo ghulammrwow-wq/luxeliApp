@@ -27,9 +27,7 @@ class ConnectionScreen extends StatelessWidget {
               ],
             ),
             Positioned.fill(
-              child: Container(
-                color: Color(0xFF1F2A44).withValues(alpha: 0.6),
-              ),
+              child: Container(color: Color(0xFF1F2A44).withValues(alpha: 0.6)),
             ),
             Positioned(
               left: 20,
@@ -90,6 +88,7 @@ class ConnectionScreen extends StatelessWidget {
       ),
     );
   }
+
   Widget _buildModal(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
@@ -125,44 +124,13 @@ class ConnectionScreen extends StatelessWidget {
               height: 1.4,
             ),
           ),
-          
           SizedBox(height: 28),
-          
-          // Scan button
           PrimaryButton(
             text: 'Scan',
             onPressed: () {
               context.read<GetStartedScreenProvider>().navigateToScanner();
             },
             width: 318,
-          ),
-          
-          // Close button
-          Positioned(
-            top: 20,
-            right: 16,
-            child: GestureDetector(
-              onTap: () {
-                context.read<GetStartedScreenProvider>().closeModal();
-              },
-              child: Container(
-                width: 28,
-                height: 28,
-                decoration: BoxDecoration(
-                  color: Color(0xFFFBFAFA),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: Color(0xFFF6F3F2),
-                    width: 0.636,
-                  ),
-                ),
-                child: Icon(
-                  Icons.close,
-                  size: 16,
-                  color: Colors.black54,
-                ),
-              ),
-            ),
           ),
         ],
       ),

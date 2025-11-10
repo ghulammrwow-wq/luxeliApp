@@ -16,7 +16,6 @@ class ConfirmationScreen extends StatelessWidget {
         bottom: false,
         child: Stack(
           children: [
-            // Background with images
             Column(
               children: [
                 HotelImagesGrid(),
@@ -39,8 +38,6 @@ class ConfirmationScreen extends StatelessWidget {
               top: 406,
               child: _buildModal(context),
             ),
-
-          
           ],
         ),
       ),

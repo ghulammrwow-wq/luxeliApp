@@ -74,8 +74,9 @@ class _BookingScreenState extends State<BookingScreen> {
                     icon: const Icon(Icons.arrow_back),
                     onPressed: () => Navigator.pop(context),
                   ),
-                  const Text('Request service', 
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)
+                  const Text(
+                    'Request service',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                   ),
                   IconButton(
                     icon: const Icon(Icons.close),
@@ -109,21 +110,33 @@ class _BookingScreenState extends State<BookingScreen> {
                       color: const Color(0xFFEAF1FB),
                     ),
                     child: Center(
-                      child: Text('2/2', style: TextStyle(color: Color(0xFF0A3B78), fontWeight: FontWeight.bold)),
+                      child: Text(
+                        '2/2',
+                        style: TextStyle(
+                          color: Color(0xFF0A3B78),
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Text('Confirm your request details', style: TextStyle(fontWeight: FontWeight.bold)),
+                  const Text(
+                    'Confirm your request details',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
                 ],
               ),
             ),
             const SizedBox(height: 8),
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 20),
-              child: Text('Check your service details and complete your request.', style: TextStyle(color: Colors.grey)),
+              child: Text(
+                'Check your service details and complete your request.',
+                style: TextStyle(color: Colors.grey),
+              ),
             ),
             const SizedBox(height: 16),
-            
+
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -136,33 +149,59 @@ class _BookingScreenState extends State<BookingScreen> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(12),
-                          boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4)],
+                          boxShadow: [
+                            BoxShadow(color: Colors.black12, blurRadius: 4),
+                          ],
                         ),
                         padding: const EdgeInsets.all(16),
                         child: Row(
                           children: [
                             ClipRRect(
                               borderRadius: BorderRadius.circular(12),
-                              child: Image.asset(widget.image, width: 60, height: 60, fit: BoxFit.cover),
+                              child: Image.asset(
+                                widget.image,
+                                width: 60,
+                                height: 60,
+                                fit: BoxFit.cover,
+                              ),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(widget.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-                                  Text(widget.description, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.grey)),
+                                  Text(
+                                    widget.name,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Text(
+                                    widget.description,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(color: Colors.grey),
+                                  ),
                                 ],
                               ),
                             ),
-                            Text('\$${widget.price}', style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF0A3B78))),
+                            Text(
+                              '\$${widget.price}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF0A3B78),
+                              ),
+                            ),
                           ],
                         ),
                       ),
                       const SizedBox(height: 24),
-                      
+
                       // Schedule section
-                      const Text('Schedule section', style: TextStyle(fontWeight: FontWeight.bold)),
+                      const Text(
+                        'Schedule section',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
                       const SizedBox(height: 8),
                       Row(
                         children: [
@@ -172,9 +211,14 @@ class _BookingScreenState extends State<BookingScreen> {
                               decoration: InputDecoration(
                                 labelText: 'Date',
                                 suffixIcon: Icon(Icons.calendar_today),
-                                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
                               ),
-                              controller: TextEditingController(text: '${selectedDate.day.toString().padLeft(2, '0')}/${selectedDate.month.toString().padLeft(2, '0')}/${selectedDate.year}'),
+                              controller: TextEditingController(
+                                text:
+                                    '${selectedDate.day.toString().padLeft(2, '0')}/${selectedDate.month.toString().padLeft(2, '0')}/${selectedDate.year}',
+                              ),
                               onTap: _pickDate,
                             ),
                           ),
@@ -185,29 +229,38 @@ class _BookingScreenState extends State<BookingScreen> {
                               decoration: InputDecoration(
                                 labelText: 'Time',
                                 suffixIcon: Icon(Icons.access_time),
-                                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
                               ),
-                              controller: TextEditingController(text: selectedTime.format(context)),
+                              controller: TextEditingController(
+                                text: selectedTime.format(context),
+                              ),
                               onTap: _pickTime,
                             ),
                           ),
                         ],
                       ),
                       const SizedBox(height: 24),
-                      
+
                       // Additional notes
-                      const Text('Additional notes', style: TextStyle(fontWeight: FontWeight.bold)),
+                      const Text(
+                        'Additional notes',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
                       const SizedBox(height: 8),
                       TextFormField(
                         controller: _notesController,
                         maxLines: 3,
                         decoration: InputDecoration(
                           labelText: 'Note',
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 24),
-                      
+
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
@@ -218,16 +271,26 @@ class _BookingScreenState extends State<BookingScreen> {
                               builder: (_) => _RequestDetailsModal(
                                 service: 'Booking',
                                 id: '15654',
-                                requestDate: '${selectedDate.day.toString().padLeft(2, '0')}/${selectedDate.month.toString().padLeft(2, '0')}/${selectedDate.year} ${selectedTime.format(context)}',
+                                requestDate:
+                                    '${selectedDate.day.toString().padLeft(2, '0')}/${selectedDate.month.toString().padLeft(2, '0')}/${selectedDate.year} ${selectedTime.format(context)}',
                                 statusList: [
-                                  {'date': '${selectedDate.day.toString().padLeft(2, '0')}/${selectedDate.month.toString().padLeft(2, '0')}/${selectedDate.year} ${selectedTime.format(context)}', 'status': 'Pending'},
-                                  {'date': '${selectedDate.day.toString().padLeft(2, '0')}/${selectedDate.month.toString().padLeft(2, '0')}/${selectedDate.year} ${selectedTime.format(context)}', 'status': 'Accepted'},
+                                  {
+                                    'date':
+                                        '${selectedDate.day.toString().padLeft(2, '0')}/${selectedDate.month.toString().padLeft(2, '0')}/${selectedDate.year} ${selectedTime.format(context)}',
+                                    'status': 'Pending',
+                                  },
+                                  {
+                                    'date':
+                                        '${selectedDate.day.toString().padLeft(2, '0')}/${selectedDate.month.toString().padLeft(2, '0')}/${selectedDate.year} ${selectedTime.format(context)}',
+                                    'status': 'Accepted',
+                                  },
                                 ],
                                 image: widget.image,
                                 name: widget.name,
                                 description: widget.description,
                                 price: widget.price,
-                                scheduleDate: '${selectedDate.day.toString().padLeft(2, '0')}/${selectedDate.month.toString().padLeft(2, '0')}/${selectedDate.year}',
+                                scheduleDate:
+                                    '${selectedDate.day.toString().padLeft(2, '0')}/${selectedDate.month.toString().padLeft(2, '0')}/${selectedDate.year}',
                                 scheduleTime: selectedTime.format(context),
                                 notes: _notesController.text,
                               ),
@@ -236,9 +299,18 @@ class _BookingScreenState extends State<BookingScreen> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFF0A3B78),
                             padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
                           ),
-                          child: const Text('Send request', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+                          child: const Text(
+                            'Send request',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -295,7 +367,10 @@ class _RequestDetailsModal extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Request details', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+                  const Text(
+                    'Request details',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                  ),
                   IconButton(
                     icon: const Icon(Icons.close),
                     onPressed: () => Navigator.of(context).pop(),
@@ -303,7 +378,7 @@ class _RequestDetailsModal extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 16),
-              
+
               // Request info
               Container(
                 decoration: BoxDecoration(
@@ -318,7 +393,10 @@ class _RequestDetailsModal extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Request info', style: TextStyle(fontWeight: FontWeight.bold)),
+                        const Text(
+                          'Request info',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
                         Icon(Icons.expand_more, color: Colors.grey),
                       ],
                     ),
@@ -327,7 +405,10 @@ class _RequestDetailsModal extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('Service', style: TextStyle(color: Colors.grey)),
-                        Text(service, style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text(
+                          service,
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ],
                     ),
                     Row(
@@ -340,40 +421,58 @@ class _RequestDetailsModal extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Request Date', style: TextStyle(color: Colors.grey)),
-                        Text(requestDate, style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text(
+                          'Request Date',
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                        Text(
+                          requestDate,
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
                     const Text('Status', style: TextStyle(color: Colors.grey)),
-                    ...statusList.map((status) => Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 2),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(status['date'] ?? '', style: TextStyle(color: Colors.grey)),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: status['status'] == 'Pending' ? Color(0xFFF8F1E6) : Color(0xFFEAF1FB),
-                              borderRadius: BorderRadius.circular(16),
+                    ...statusList.map(
+                      (status) => Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 2),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              status['date'] ?? '',
+                              style: TextStyle(color: Colors.grey),
                             ),
-                            child: Text(
-                              status['status'] ?? '',
-                              style: TextStyle(
-                                color: status['status'] == 'Pending' ? Color(0xFFB98B5A) : Color(0xFF0A3B78),
-                                fontWeight: FontWeight.bold,
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: status['status'] == 'Pending'
+                                    ? Color(0xFFF8F1E6)
+                                    : Color(0xFFEAF1FB),
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Text(
+                                status['status'] ?? '',
+                                style: TextStyle(
+                                  color: status['status'] == 'Pending'
+                                      ? Color(0xFFB98B5A)
+                                      : Color(0xFF0A3B78),
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    )),
+                    ),
                   ],
                 ),
               ),
               const SizedBox(height: 16),
-              
+
               // Service details
               Container(
                 decoration: BoxDecoration(
@@ -388,7 +487,10 @@ class _RequestDetailsModal extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Service details', style: TextStyle(fontWeight: FontWeight.bold)),
+                        const Text(
+                          'Service details',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
                         Icon(Icons.expand_more, color: Colors.grey),
                       ],
                     ),
@@ -397,38 +499,74 @@ class _RequestDetailsModal extends StatelessWidget {
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.circular(12),
-                          child: Image.asset(image, width: 60, height: 60, fit: BoxFit.cover),
+                          child: Image.asset(
+                            image,
+                            width: 60,
+                            height: 60,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(name, style: const TextStyle(fontWeight: FontWeight.bold)),
-                              Text(description, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.grey)),
+                              Text(
+                                name,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Text(
+                                description,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(color: Colors.grey),
+                              ),
                             ],
                           ),
                         ),
-                        Text('\$${price}', style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF0A3B78))),
+                        Text(
+                          '\$$price',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF0A3B78),
+                          ),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 12),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Schedule Date', style: TextStyle(color: Colors.grey)),
-                        Text(scheduleDate, style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text(
+                          'Schedule Date',
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                        Text(
+                          scheduleDate,
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ],
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Schedule Time', style: TextStyle(color: Colors.grey)),
-                        Text(scheduleTime, style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text(
+                          'Schedule Time',
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                        Text(
+                          scheduleTime,
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 12),
-                    const Text('Additional Notes', style: TextStyle(color: Colors.grey)),
+                    const Text(
+                      'Additional Notes',
+                      style: TextStyle(color: Colors.grey),
+                    ),
                     Container(
                       width: double.infinity,
                       margin: const EdgeInsets.only(top: 4),
@@ -437,7 +575,10 @@ class _RequestDetailsModal extends StatelessWidget {
                         color: Color(0xFFF8F8F8),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: Text(notes, style: TextStyle(color: Colors.black87)),
+                      child: Text(
+                        notes,
+                        style: TextStyle(color: Colors.black87),
+                      ),
                     ),
                   ],
                 ),

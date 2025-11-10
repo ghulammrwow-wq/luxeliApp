@@ -60,7 +60,6 @@ class LanguageSelectionScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Blurred title
           Container(
             width: 150,
             height: 40,

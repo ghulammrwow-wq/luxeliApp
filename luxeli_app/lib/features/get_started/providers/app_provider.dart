@@ -49,10 +49,8 @@ class GetStartedScreenProvider extends ChangeNotifier {
     );
     notifyListeners();
 
-    // Show success message
     await Future.delayed(Duration(milliseconds: 500));
 
-    // Navigate to confirmation screen after successful scan
     _state = _state.copyWith(currentScreen: AppScreen.confirmation);
     notifyListeners();
   }

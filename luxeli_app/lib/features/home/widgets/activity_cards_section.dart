@@ -58,7 +58,6 @@ class ActivityCardsSection extends StatelessWidget {
 
                 SizedBox(width: 12),
 
-                // Next Cleaning
                 SizedBox(
                   width: 120,
                   child: ActivityCard(

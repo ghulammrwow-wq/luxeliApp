@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/features/get_started/providers/app_provider.dart';
+import 'package:luxeli_app/features/get_started/widgets/primary_button.dart';
+import 'package:luxeli_app/ui_components/widgets/custom_confirmation_dialog.dart';
+import 'package:provider/provider.dart';
 
 class ConfirmInfoScreen extends StatelessWidget {
   const ConfirmInfoScreen({super.key});
@@ -11,7 +15,6 @@ class ConfirmInfoScreen extends StatelessWidget {
   static const Color subtitleGray = Color(0xFF9EA3A8);
   static const Color cardBorder = Color(0xFFE9EAEC);
   static const Color iconBg = Color(0xFFF6F7F8);
-  static const Color navy = Color(0xFF06336A);
 
   Widget _topBar(BuildContext c) {
     return Padding(
@@ -140,27 +143,38 @@ class ConfirmInfoScreen extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(
+          PrimaryButton(
+            text: "It's me",
+            onPressed: () {
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: Colors.transparent,
+                builder: (BuildContext context) {
+                  return Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    padding: const EdgeInsets.all(12),
+                    margin: const EdgeInsets.only(top: 50),
+                    child: CustomConfirmationDialog(
+                      icon: Icons.check_circle,
+                      title: 'Verification successful',
+                      message:
+                          'Your identity has been confirmed. You can now start using the hotel app and access all services.',
+                      confirmButtonText: 'Start using the app',
+                      onConfirm: () {
+                        Navigator.of(context).pop(); // Close the bottom sheet
+                        // Navigate to the home screen where OnboardingOverlay is displayed
+                        Navigator.pushReplacementNamed(context, '/home');
+                      },
+                    ),
+                  );
+                },
+              );
+            },
             width: double.infinity,
-            height: 56,
-            child: ElevatedButton(
-              onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: navy,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                elevation: 0,
-              ),
-              child: const Text(
-                "It's me",
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
-            ),
           ),
         ],
       ),

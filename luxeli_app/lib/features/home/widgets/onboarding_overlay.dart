@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/core/constants/app_icons.dart';
 import 'package:provider/provider.dart';
 import '../providers/home_provider.dart';
 import 'dart:ui';
@@ -14,14 +15,15 @@ class OnboardingOverlay extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Stack(
           children: [
-            // Content
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 40),
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: Container(
+                padding: const EdgeInsets.all(20),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Title with emoji
                     Text(
                       'Hi there 👋',
                       style: TextStyle(
@@ -32,10 +34,8 @@ class OnboardingOverlay extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 16),
-
-                    // Description
                     Text(
-                      'All your hotel services are now right here — easy to reach anytime.',
+                      'All your hotel services are now\nright here — easy to reach\nanytime.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'Fustat',
@@ -46,8 +46,6 @@ class OnboardingOverlay extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 32),
-
-                    // Button
                     GestureDetector(
                       onTap: () {
                         context.read<HomeProvider>().dismissOnboarding();
@@ -72,28 +70,19 @@ class OnboardingOverlay extends StatelessWidget {
                         ),
                       ),
                     ),
-                    SizedBox(height: 40),
-
-                    // Arrow pointing down
-                    CustomPaint(size: Size(60, 80), painter: ArrowPainter()),
+                    SizedBox(height: 20),
+                    Image.asset(AppIcons.frame),
+                    SizedBox(height: 20),
+                    Container(
+                      width: 55,
+                      height: 62,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Colors.white, width: 3),
+                      ),
+                      child: Image.asset(AppIcons.menuSquare),
+                    ),
                   ],
-                ),
-              ),
-            ),
-
-            // Highlight circle at bottom
-            Positioned(
-              bottom: 80,
-              left: 0,
-              right: 0,
-              child: Center(
-                child: Container(
-                  width: 80,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white, width: 3),
-                  ),
                 ),
               ),
             ),
@@ -102,49 +91,4 @@ class OnboardingOverlay extends StatelessWidget {
       ),
     );
   }
-}
-
-class ArrowPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Color(0xFF56C6FF)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round;
-
-    final path = Path();
-
-    // Start from top
-    path.moveTo(size.width * 0.3, 0);
-
-    // Curve down and to the right
-    path.quadraticBezierTo(
-      size.width * 0.2,
-      size.height * 0.3,
-      size.width * 0.5,
-      size.height * 0.6,
-    );
-
-    // Curve more to point down
-    path.quadraticBezierTo(
-      size.width * 0.7,
-      size.height * 0.8,
-      size.width * 0.5,
-      size.height,
-    );
-
-    canvas.drawPath(path, paint);
-
-    // Arrow head
-    final arrowPath = Path();
-    arrowPath.moveTo(size.width * 0.4, size.height - 10);
-    arrowPath.lineTo(size.width * 0.5, size.height);
-    arrowPath.lineTo(size.width * 0.6, size.height - 10);
-
-    canvas.drawPath(arrowPath, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

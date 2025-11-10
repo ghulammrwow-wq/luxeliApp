@@ -37,10 +37,7 @@ class ConfirmationWidget extends StatelessWidget {
                 ),
               ),
 
-              // Check icon
               const Icon(Icons.check, color: Colors.white, size: 64),
-
-              // Decorative dots and stars
               Positioned(top: 10, left: 20, child: _DecorativeDot()),
               Positioned(top: 15, right: 25, child: _DecorativeStar()),
               Positioned(bottom: 20, left: 40, child: _DecorativeStar()),
@@ -48,8 +45,6 @@ class ConfirmationWidget extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 24),
-
-          // Confirmation message text
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 32),
             child: Text(

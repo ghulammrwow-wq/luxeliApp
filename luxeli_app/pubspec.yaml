@@ -86,6 +86,7 @@ flutter:
     - assets/images/icons/Frame.png
     - assets/images/icons/Group.png
     - assets/images/icons/menu-square.png
+    - assets/images/homeAppbar.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

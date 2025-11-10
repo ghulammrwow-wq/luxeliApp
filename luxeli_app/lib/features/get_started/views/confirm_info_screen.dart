@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:luxeli_app/features/get_started/providers/app_provider.dart';
 import 'package:luxeli_app/features/get_started/widgets/primary_button.dart';
 import 'package:luxeli_app/ui_components/widgets/custom_confirmation_dialog.dart';
-import 'package:provider/provider.dart';
 
 class ConfirmInfoScreen extends StatelessWidget {
   const ConfirmInfoScreen({super.key});

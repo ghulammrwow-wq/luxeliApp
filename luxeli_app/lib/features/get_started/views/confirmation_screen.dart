@@ -36,26 +36,11 @@ class ConfirmationScreen extends StatelessWidget {
             Positioned(
               left: 20,
               right: 20,
-              top: 506,
+              top: 406,
               child: _buildModal(context),
             ),
 
-            // Home indicator
-            Positioned(
-              bottom: 8,
-              left: 0,
-              right: 0,
-              child: Center(
-                child: Container(
-                  width: 134,
-                  height: 5,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(100),
-                  ),
-                ),
-              ),
-            ),
+          
           ],
         ),
       ),
@@ -154,7 +139,6 @@ class ConfirmationScreen extends StatelessWidget {
             onPressed: () {
               context.read<GetStartedScreenProvider>().navigateToHome();
             },
-            width: 318,
           ),
         ],
       ),

@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:luxeli_app/features/services/service_screen.dart';
 import 'package:luxeli_app/features/housekeeping/views/housekeeping_screen.dart';
+import 'package:luxeli_app/features/specials/views/specials_screen.dart';
+import 'package:luxeli_app/features/bookings/views/booking_screen.dart';
+import 'package:luxeli_app/features/activities/views/activities_screen.dart';
+import 'package:luxeli_app/features/laundry/views/request_laundry_modal.dart';
 
 class LatestServicesSection extends StatelessWidget {
   const LatestServicesSection({super.key});
@@ -57,14 +61,9 @@ class LatestServicesSection extends StatelessWidget {
                   icon: Icons.local_laundry_service_outlined,
                   label: 'Laundry',
                   onTap: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const ServiceScreen(
-                          title: 'Laundry',
-                          subtitle: 'Get your clothes cleaned and returned.',
-                          icon: Icons.local_laundry_service_outlined,
-                        ),
-                      ),
+                    showDialog(
+                      context: context,
+                      builder: (ctx) => const RequestLaundryModal(),
                     );
                   },
                 ),
@@ -74,11 +73,7 @@ class LatestServicesSection extends StatelessWidget {
                   onTap: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) => const ServiceScreen(
-                          title: 'Activities',
-                          subtitle: 'Explore hotel activities and events.',
-                          icon: Icons.event_available_outlined,
-                        ),
+                        builder: (_) => const ActivitiesScreen(),
                       ),
                     );
                   },
@@ -89,10 +84,11 @@ class LatestServicesSection extends StatelessWidget {
                   onTap: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) => const ServiceScreen(
-                          title: 'Booking',
-                          subtitle: 'Reserve services and amenities.',
-                          icon: Icons.event_note_outlined,
+                        builder: (_) => const BookingScreen(
+                          image: 'assets/images/default_service.png',
+                          name: 'Booking Service',
+                          description: 'Book a service for your stay',
+                          price: '0',
                         ),
                       ),
                     );
@@ -104,11 +100,7 @@ class LatestServicesSection extends StatelessWidget {
                   onTap: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) => const ServiceScreen(
-                          title: 'Special',
-                          subtitle: 'Special services and offers.',
-                          icon: Icons.star_border,
-                        ),
+                        builder: (_) => const SpecialsScreen(),
                       ),
                     );
                   },

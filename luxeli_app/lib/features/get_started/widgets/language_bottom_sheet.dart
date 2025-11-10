@@ -60,7 +60,7 @@ class LanguageBottomSheet extends StatelessWidget {
               margin: const EdgeInsets.symmetric(vertical: 4),
               child: Material(
                 color: language.isSelected 
-                  ? const Color(0xFF003366).withOpacity(0.1) 
+                  ? const Color(0xFF003366).withAlpha(25) 
                   : Colors.transparent,
                 borderRadius: BorderRadius.circular(12),
                 child: InkWell(

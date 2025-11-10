@@ -31,7 +31,7 @@ class ConfirmationWidget extends StatelessWidget {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.green.withOpacity(0.4),
+                      color: Colors.green.withAlpha(102),
                       blurRadius: 12,
                       spreadRadius: 2,
                     ),
@@ -122,11 +122,11 @@ class _DecorativeDot extends StatelessWidget {
       width: 8,
       height: 8,
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.8),
+  color: Colors.white.withAlpha(204),
         shape: BoxShape.circle,
         boxShadow: [
           BoxShadow(
-            color: Colors.white.withOpacity(0.6),
+            color: Colors.white.withAlpha(153),
             blurRadius: 4,
             spreadRadius: 1,
           ),
@@ -142,10 +142,10 @@ class _DecorativeStar extends StatelessWidget {
     return Icon(
       Icons.star,
       size: 12,
-      color: Colors.white.withOpacity(0.85),
+  color: Colors.white.withAlpha(216),
       shadows: [
         Shadow(
-          color: Colors.white.withOpacity(0.6),
+          color: Colors.white.withAlpha(153),
           blurRadius: 4,
         ),
       ],

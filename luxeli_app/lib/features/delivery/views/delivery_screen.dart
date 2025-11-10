@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 
 import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
-import 'package:luxeli_app/core/routes/app_routes.dart';
 import 'package:luxeli_app/features/services/service_screen.dart';
 
 class ItemsNeededSheet extends StatefulWidget {
@@ -137,7 +136,7 @@ class _ItemsNeededSheetState extends State<ItemsNeededSheet> {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: Colors.grey.shade200),
-                      boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 8)],
+                      boxShadow: [BoxShadow(color: Colors.black.withAlpha(8), blurRadius: 8)],
                     ),
                     child: Stack(
                       children: [

@@ -38,7 +38,7 @@ class HousekeepingScreen extends StatelessWidget {
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.grey.withOpacity(0.1),
+                              color: Colors.grey.withAlpha(25),
                               spreadRadius: 1,
                               blurRadius: 5,
                               offset: const Offset(0, 3),
@@ -107,7 +107,7 @@ class HousekeepingScreen extends StatelessWidget {
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(12),
                                     boxShadow: [
-                                      BoxShadow(color: Colors.grey.withOpacity(0.1), blurRadius: 6),
+                                      BoxShadow(color: Colors.grey.withAlpha(25), blurRadius: 6),
                                     ],
                                   ),
                                   child: Center(child: Icon(icon, size: 44, color: const Color(0xFF0A3B78))),
@@ -158,7 +158,7 @@ class HousekeepingScreen extends StatelessWidget {
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.grey.withOpacity(0.1),
+                                  color: Colors.grey.withAlpha(25),
                                   spreadRadius: 1,
                                   blurRadius: 5,
                                   offset: const Offset(0, 3),

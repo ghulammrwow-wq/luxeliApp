@@ -10,4 +10,5 @@ class AppRoutes {
   static const String requests = '/requests';
   static const String profile = '/profile';
   static const String notifications = '/notifications';
+  static const String booking = '/booking';
 }

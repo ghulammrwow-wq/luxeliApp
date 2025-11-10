@@ -10,12 +10,13 @@ import '../../features/requests/screens/request_screen.dart';
 import '../../features/profile/views/profile_screen.dart';
 import '../../features/cleaning_services/views/cleaning_services_screen.dart';
 import '../../features/notifications/views/notification_screen.dart';
+import '../../features/bookings/views/booking_screen.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case '/':
-        return MaterialPageRoute(builder: (_) => HomeScreen());
+        return MaterialPageRoute(builder: (_) => SplashScreen());
       case '/language-selection':
         return MaterialPageRoute(builder: (_) => LanguageSelectionScreen());
       case '/onboarding':
@@ -36,6 +37,17 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => CleaningServicesScreen());
       case '/notifications':
         return MaterialPageRoute(builder: (_) => NotificationsScreen());
+      case '/booking':
+        // Extract arguments if passed
+        final args = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder: (_) => BookingScreen(
+            image: args?['image'] ?? 'assets/images/default_service.png',
+            name: args?['name'] ?? 'Service',
+            description: args?['description'] ?? 'Service description',
+            price: args?['price'] ?? '0',
+          ),
+        );
       default:
         return MaterialPageRoute(builder: (_) => SplashScreen());
     }

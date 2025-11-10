@@ -3,7 +3,7 @@ import '../../features/splash/views/splash_screen.dart';
 import '../../features/get_started/views/language_selection.dart';
 import '../../features/onboarding/views/onboarding_screen.dart';
 import '../../features/get_started/views/get_started_main_screen.dart';
-import '../../features/get_started/views/confirmation_screen.dart';
+import '../../features/get_started/views/confirm_info_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/housekeeping/views/housekeeping_screen.dart';
 import '../../features/requests/screens/request_screen.dart';
@@ -24,7 +24,7 @@ class AppRouter {
       case '/get-started':
         return MaterialPageRoute(builder: (_) => GetStartedMainScreen());
       case '/confirmation':
-        return MaterialPageRoute(builder: (_) => ConfirmationScreen());
+        return MaterialPageRoute(builder: (_) => ConfirmInfoScreen());
       case '/home':
         return MaterialPageRoute(builder: (_) => HomeScreen());
       case '/housekeeping':

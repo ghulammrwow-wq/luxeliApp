@@ -13,45 +13,32 @@ class ConnectionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        bottom: false,
-        child: Stack(
-          children: [
-            Column(
+      body: Stack(
+        children: [
+          HotelImagesGrid(),
+          SafeArea(
+            bottom: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                HotelImagesGrid(),
-                SizedBox(height: 65),
+                SizedBox(height: 218),
+                SizedBox(height: 35),
                 HotelLogo(),
                 SizedBox(height: 20),
                 _buildBackgroundContent(),
               ],
             ),
-            Positioned.fill(
-              child: Container(color: Color(0xFF1F2A44).withValues(alpha: 0.6)),
-            ),
-            Positioned(
-              left: 20,
-              right: 20,
-              top: 406,
-              child: _buildModal(context),
-            ),
-            Positioned(
-              bottom: 2,
-              left: 0,
-              right: 0,
-              child: Center(
-                child: Container(
-                  width: 134,
-                  height: 5,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(100),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+          Positioned.fill(
+            child: Container(color: Color(0xFF1F2A44).withValues(alpha: 0.6)),
+          ),
+          Positioned(
+            left: 20,
+            right: 20,
+            top: 450,
+            child: _buildModal(context),
+          ),
+        ],
       ),
     );
   }
@@ -98,6 +85,7 @@ class ConnectionScreen extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           SizedBox(height: 8),
           QrIcon(),

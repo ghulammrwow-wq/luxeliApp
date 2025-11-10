@@ -18,16 +18,14 @@ class ConfirmationWidget extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Green circular checkmark with decorative dots and stars
           Stack(
             alignment: Alignment.center,
             children: [
-              // Green circle
               Container(
                 width: 120,
                 height: 120,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF22C55E), // Tailwind green-500
+                  color: const Color(0xFF22C55E),
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(

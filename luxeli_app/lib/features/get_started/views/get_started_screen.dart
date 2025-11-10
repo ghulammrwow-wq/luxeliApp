@@ -12,13 +12,15 @@ class GetStartedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        bottom: false,
-        child: Stack(
-          children: [
-            Column(
+      body: Stack(
+        children: [
+          HotelImagesGrid(),
+          SafeArea(
+            bottom: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                HotelImagesGrid(),
+                SizedBox(height: 218), // Height of HotelImagesGrid
                 SizedBox(height: 65),
                 HotelLogo(),
                 SizedBox(height: 20),
@@ -31,8 +33,8 @@ class GetStartedScreen extends StatelessWidget {
                 SizedBox(height: 8),
               ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

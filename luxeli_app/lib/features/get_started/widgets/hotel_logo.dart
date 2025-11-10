@@ -7,7 +7,11 @@ class HotelLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Image.asset(AppIcons.iconLuxeli, width: 55, height: 78),
+      child: Container(
+        width: 55,
+        height: 78,
+        child: Image.asset(AppIcons.iconLuxeli, fit: BoxFit.contain),
+      ),
     );
   }
 }

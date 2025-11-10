@@ -12,34 +12,32 @@ class ConfirmationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        bottom: false,
-        child: Stack(
-          children: [
-            Column(
+      body: Stack(
+        children: [
+          HotelImagesGrid(),
+          SafeArea(
+            bottom: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                HotelImagesGrid(),
+                SizedBox(height: 218), // Height of HotelImagesGrid
                 SizedBox(height: 65),
                 HotelLogo(),
                 SizedBox(height: 20),
                 _buildBackgroundContent(),
               ],
             ),
-
-            // Blur overlay
-            Positioned.fill(
-              child: Container(color: Color(0xFF1F2A44).withValues(alpha: 0.6)),
-            ),
-
-            // Modal card
-            Positioned(
-              left: 20,
-              right: 20,
-              top: 406,
-              child: _buildModal(context),
-            ),
-          ],
-        ),
+          ),
+          Positioned.fill(
+            child: Container(color: Color(0xFF1F2A44).withValues(alpha: 0.6)),
+          ),
+          Positioned(
+            left: 20,
+            right: 20,
+            top: 406,
+            child: _buildModal(context),
+          ),
+        ],
       ),
     );
   }
@@ -88,8 +86,6 @@ class ConfirmationScreen extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(height: 8),
-
-          // Success Icon
           Container(
             width: 80,
             height: 80,
@@ -101,8 +97,6 @@ class ConfirmationScreen extends StatelessWidget {
           ),
 
           SizedBox(height: 20),
-
-          // Title
           Text(
             'Check-in Successful!',
             style: TextStyle(
@@ -113,10 +107,7 @@ class ConfirmationScreen extends StatelessWidget {
               height: 1.39,
             ),
           ),
-
           SizedBox(height: 16),
-
-          // Description
           Text(
             'You have been successfully checked in to your room. Enjoy your stay!',
             textAlign: TextAlign.center,
@@ -128,9 +119,7 @@ class ConfirmationScreen extends StatelessWidget {
               height: 1.4,
             ),
           ),
-
           SizedBox(height: 28),
-
           PrimaryButton(
             text: 'Continue to Home',
             onPressed: () {

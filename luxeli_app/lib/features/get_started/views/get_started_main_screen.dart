@@ -5,7 +5,7 @@ import '../providers/app_provider.dart';
 import 'get_started_screen.dart';
 import 'connection_screen.dart';
 import 'scanner_screen.dart';
-import 'confirmation_screen.dart';
+import 'confirm_info_screen.dart';
 
 class GetStartedMainScreen extends StatelessWidget {
   const GetStartedMainScreen({super.key});
@@ -20,7 +20,7 @@ class GetStartedMainScreen extends StatelessWidget {
           case AppScreen.scanner:
             return const ScannerScreen();
           case AppScreen.confirmation:
-            return const ConfirmationScreen();
+            return const ConfirmInfoScreen();
           case AppScreen.home:
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.of(context).pushReplacementNamed('/home');

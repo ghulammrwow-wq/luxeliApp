@@ -5,14 +5,10 @@ import '../../features/get_started/views/language_selection.dart';
 import '../../features/onboarding/views/onboarding_screen.dart';
 import '../../features/get_started/views/get_started_main_screen.dart';
 import '../../features/get_started/views/confirm_info_screen.dart';
-import '../../features/home/screens/home_screen.dart';
 import '../../features/housekeeping/views/housekeeping_screen.dart';
-import '../../features/requests/screens/request_screen.dart';
-import '../../features/profile/views/profile_screen.dart';
 import '../../features/cleaning_services/views/cleaning_services_screen.dart';
 import '../../features/notifications/views/notification_screen.dart';
 import '../../features/bookings/views/booking_screen.dart';
-import '../../features/support/support_screen.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -42,7 +38,6 @@ class AppRouter {
       case '/support':
         return MaterialPageRoute(builder: (_) => const MainScreen());
       case '/booking':
-        // Extract arguments if passed
         final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
           builder: (_) => BookingScreen(

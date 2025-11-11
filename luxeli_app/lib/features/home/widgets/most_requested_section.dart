@@ -25,7 +25,7 @@ class MostRequestedSection extends StatelessWidget {
                 color: Colors.black,
               ),
             ),
-            SizedBox(height: 4),
+            SizedBox(height: 2),
             Text(
               'See what guests request the most.',
               style: TextStyle(
@@ -35,14 +35,9 @@ class MostRequestedSection extends StatelessWidget {
                 color: Colors.black.withValues(alpha: 0.6),
               ),
             ),
-            SizedBox(height: 16),
-
-            // Category Tabs
+            SizedBox(height: 6),
             _buildCategoryTabs(),
-
-            SizedBox(height: 16),
-
-            // Service Items
+            SizedBox(height: 6),
             _buildServiceItems(),
           ],
         ),
@@ -54,9 +49,9 @@ class MostRequestedSection extends StatelessWidget {
     return Consumer<HomeProvider>(
       builder: (context, provider, child) {
         return Container(
-          padding: EdgeInsets.all(8), // Add padding around the tabs
+          padding: EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: Color(0xFFFBFAFA), // Background color #FBFAFA
+            color: Color(0xFFFBFAFA), 
             borderRadius: BorderRadius.circular(16), // Rounded corners
           ),
           child: SingleChildScrollView(
@@ -71,7 +66,7 @@ class MostRequestedSection extends StatelessWidget {
                   onTap: () =>
                       provider.setSelectedCategory(ServiceCategory.bookings),
                 ),
-                SizedBox(width: 8),
+                SizedBox(width: 6),
                 _buildCategoryTab(
                   context,
                   label: 'Housekeeping',
@@ -81,7 +76,7 @@ class MostRequestedSection extends StatelessWidget {
                     ServiceCategory.housekeeping,
                   ),
                 ),
-                SizedBox(width: 8),
+                SizedBox(width: 6),
                 _buildCategoryTab(
                   context,
                   label: 'Activities',
@@ -90,7 +85,7 @@ class MostRequestedSection extends StatelessWidget {
                   onTap: () =>
                       provider.setSelectedCategory(ServiceCategory.activities),
                 ),
-                SizedBox(width: 8),
+                SizedBox(width: 6),
                 _buildCategoryTab(
                   context,
                   label: 'On',

@@ -16,23 +16,21 @@ class MainScreen extends StatelessWidget {
     return Consumer<HomeProvider>(
       builder: (context, homeProvider, child) {
         final int selectedIndex = homeProvider.selectedBottomNavIndex;
-
-        // Define the screens for each tab
         Widget screen;
         switch (selectedIndex) {
-          case 0: // Home
+          case 0:
             screen = HomeScreen();
             break;
-          case 1: // Requests
+          case 1:
             screen = RequestScreen();
             break;
-          case 2: // Center button (placeholder, we'll handle it in the onTap)
+          case 2:
             screen = HomeScreen();
             break;
-          case 3: // Support
-            screen = HomeScreen(); // We'll show a snackbar for support
+          case 3:
+            screen = SupportScreen();
             break;
-          case 4: // Profile
+          case 4:
             screen = ProfileScreen();
             break;
           default:
@@ -42,12 +40,12 @@ class MainScreen extends StatelessWidget {
         return Scaffold(
           body: screen,
           bottomNavigationBar: Container(
-            height: 80,
+            height: 60,
             decoration: BoxDecoration(
               color: Colors.white,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.3),
+                  color: Colors.grey,
                   spreadRadius: 1,
                   blurRadius: 5,
                   offset: Offset(0, 3),
@@ -105,17 +103,7 @@ class MainScreen extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        if (index == 3) {
-          // Handle support tab with snackbar
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Support feature coming soon!'),
-              duration: Duration(seconds: 2),
-            ),
-          );
-        } else {
-          homeProvider.setBottomNavIndex(index);
-        }
+        homeProvider.setBottomNavIndex(index);
       },
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 8),
@@ -160,9 +148,8 @@ class MainScreen extends StatelessWidget {
         );
       },
       child: Container(
-        width: 53,
+        width: 53.73,
         height: 52,
-        margin: EdgeInsets.only(top: 2),
         decoration: BoxDecoration(
           color: Color(0xFF1F2A44), // Dark blue color as requested
           shape: BoxShape.circle,

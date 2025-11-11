@@ -151,6 +151,7 @@ class MainScreen extends StatelessWidget {
   Widget _buildCenterButton(BuildContext context, HomeProvider homeProvider) {
     return GestureDetector(
       onTap: () {
+        // Open the Add Request options modal for housekeeping (bottom sheet)
         showModalBottomSheet(
           context: context,
           backgroundColor: Colors.transparent,
@@ -159,28 +160,18 @@ class MainScreen extends StatelessWidget {
         );
       },
       child: Container(
-        width: 60,
-        height: 60,
-        margin: EdgeInsets.only(top: 8),
+        width: 53,
+        height: 52,
+        margin: EdgeInsets.only(top: 2),
         decoration: BoxDecoration(
-          color: Color(0xFF1F2A44),
+          color: Color(0xFF1F2A44), // Dark blue color as requested
           shape: BoxShape.circle,
-          border: Border.all(color: Colors.white, width: 3),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.2),
-              spreadRadius: 2,
-              blurRadius: 8,
-              offset: Offset(0, 4),
-            ),
-          ],
         ),
-        child: Container(
-          width: 24,
-          height: 24,
+        child: Center(
           child: SvgIcon(
             assetName: 'assets/images/svgicons/menu-square.svg',
             color: Colors.white,
+            size: 24,
           ),
         ),
       ),

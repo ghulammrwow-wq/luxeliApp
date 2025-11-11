@@ -12,44 +12,25 @@ class ServiceItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: BoxConstraints(
-        minWidth: 112, // Figma width
-        minHeight: 98, // Figma height
-      ),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(0xFF56C6FF), Color(0xFF56C6FF)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.grey, width: 1),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Container(
-        margin: EdgeInsets.all(2), // Inner margin to show the gradient border
+        padding: EdgeInsets.all(4),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(14), // Slightly smaller radius
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
-              blurRadius: 12,
-              offset: Offset(0, 4),
-            ),
-          ],
+          borderRadius: BorderRadius.circular(14),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Image with Price Badge
             Stack(
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(14),
-                    topRight: Radius.circular(14),
-                  ),
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
                   child: Container(
-                    height: 135,
+                    height: 120,
                     width: double.infinity,
                     decoration: BoxDecoration(
                       image: DecorationImage(
@@ -61,38 +42,29 @@ class ServiceItemCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Positioned(
-                  top: 8,
-                  left: 8,
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: item.isFree
-                          ? Color(0xFF00B087)
-                          : Color(0xFFEC1C2C),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Text(
-                      item.isFree ? '0\$' : '${item.price}\$',
-                      style: TextStyle(
-                        fontFamily: 'Fustat',
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
-                      ),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: item.isFree ? Color(0xFFEC1C2C) : Color(0xFFEC1C2C),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    item.isFree ? '0\$' : '${item.price}\$',
+                    style: TextStyle(
+                      fontFamily: 'Fustat',
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
                     ),
                   ),
                 ),
               ],
             ),
-
-            // Content
             Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(6),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Title
                   Text(
                     item.title,
                     style: TextStyle(
@@ -104,9 +76,7 @@ class ServiceItemCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: 4),
-
-                  // Description
+                  SizedBox(height: 2),
                   Text(
                     item.description,
                     style: TextStyle(
@@ -118,9 +88,7 @@ class ServiceItemCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: 12),
-
-                  // Request Button
+                  SizedBox(height: 8),
                   GestureDetector(
                     onTap: () {
                       context.read<HomeProvider>().requestService(item.id);

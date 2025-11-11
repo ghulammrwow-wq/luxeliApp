@@ -123,7 +123,8 @@ class ConfirmationScreen extends StatelessWidget {
           PrimaryButton(
             text: 'Continue to Home',
             onPressed: () {
-              context.read<GetStartedScreenProvider>().navigateToHome();
+              // Directly navigate to the home route instead of using the provider
+              Navigator.of(context).pushReplacementNamed('/home');
             },
           ),
         ],

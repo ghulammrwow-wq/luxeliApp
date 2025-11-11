@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/get_started/widgets/primary_button.dart';
 import 'package:luxeli_app/ui_components/widgets/custom_confirmation_dialog.dart';
+import 'package:luxeli_app/features/get_started/providers/scanner_provider.dart';
 
 class ConfirmInfoScreen extends StatelessWidget {
   const ConfirmInfoScreen({super.key});
@@ -104,7 +106,7 @@ class ConfirmInfoScreen extends StatelessWidget {
     );
   }
 
-  Widget _infoCard() {
+  Widget _infoCard(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: hp),
       child: Container(
@@ -115,16 +117,77 @@ class ConfirmInfoScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: cardBorder),
         ),
-        child: Column(
-          children: [
-            _infoLine(Icons.person_outline, 'Full Name', 'Mohamed SABIRI'),
-            const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
-            _infoLine(Icons.phone, 'Phone Number', '+212/ 600000021'),
-            const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
-            _infoLine(Icons.calendar_today, 'Check In', 'Jan 15, 10:30 AM'),
-            const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
-            _infoLine(Icons.calendar_today, 'Check Out', 'Jan 15, 10:30 AM'),
-          ],
+        child: Consumer<ScannerProvider>(
+          builder: (context, scannerProvider, child) {
+            final scanResult = scannerProvider.scanResult;
+            if (scanResult == null) {
+              return Column(
+                children: [
+                  _infoLine(Icons.person_outline, 'Full Name', 'Unknown Guest'),
+                  const Divider(
+                    height: 8,
+                    thickness: 1,
+                    color: Color(0xFFF1F2F3),
+                  ),
+                  _infoLine(Icons.phone, 'Phone Number', 'Unknown'),
+                  const Divider(
+                    height: 8,
+                    thickness: 1,
+                    color: Color(0xFFF1F2F3),
+                  ),
+                  _infoLine(Icons.calendar_today, 'Check In', 'Unknown'),
+                  const Divider(
+                    height: 8,
+                    thickness: 1,
+                    color: Color(0xFFF1F2F3),
+                  ),
+                  _infoLine(Icons.calendar_today, 'Check Out', 'Unknown'),
+                ],
+              );
+            }
+
+            return Column(
+              children: [
+                _infoLine(
+                  Icons.person_outline,
+                  'Full Name',
+                  scanResult.userName,
+                ),
+                const Divider(
+                  height: 8,
+                  thickness: 1,
+                  color: Color(0xFFF1F2F3),
+                ),
+                _infoLine(
+                  Icons.meeting_room,
+                  'Room Number',
+                  scanResult.roomNumber,
+                ),
+                const Divider(
+                  height: 8,
+                  thickness: 1,
+                  color: Color(0xFFF1F2F3),
+                ),
+                _infoLine(Icons.calendar_today, 'Check In', scanResult.checkIn),
+                const Divider(
+                  height: 8,
+                  thickness: 1,
+                  color: Color(0xFFF1F2F3),
+                ),
+                _infoLine(
+                  Icons.calendar_today,
+                  'Check Out',
+                  scanResult.checkOut,
+                ),
+                const Divider(
+                  height: 8,
+                  thickness: 1,
+                  color: Color(0xFFF1F2F3),
+                ),
+                _infoLine(Icons.info, 'Status', scanResult.status),
+              ],
+            );
+          },
         ),
       ),
     );
@@ -198,7 +261,7 @@ class ConfirmInfoScreen extends StatelessWidget {
                         _topBar(context),
                         const SizedBox(height: 8),
                         _headingSection(),
-                        _infoCard(),
+                        _infoCard(context),
                         SizedBox(height: height * 0.22),
                       ],
                     ),

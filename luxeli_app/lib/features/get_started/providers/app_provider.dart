@@ -66,4 +66,20 @@ class GetStartedScreenProvider extends ChangeNotifier {
     _state = _state.copyWith(currentScreen: AppScreen.home);
     notifyListeners();
   }
+
+  // Scanner-related methods
+  void setScanning(bool isScanning) {
+    _state = _state.copyWith(isScanning: isScanning);
+    notifyListeners();
+  }
+
+  void setScannedData(String? data) {
+    _state = _state.copyWith(scannedData: data);
+    notifyListeners();
+  }
+
+  void triggerScanCompletion() {
+    _state = _state.copyWith(currentScreen: AppScreen.confirmation);
+    notifyListeners();
+  }
 }

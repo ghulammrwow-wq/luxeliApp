@@ -50,6 +50,9 @@ dependencies:
   
   # SVG rendering package
   flutter_svg: ^2.0.10+1
+  
+  # Camera package for QR scanning
+  camera: ^0.10.6
 
 dev_dependencies:
   flutter_test:

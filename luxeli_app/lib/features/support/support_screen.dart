@@ -127,7 +127,7 @@ class SupportScreen extends StatelessWidget {
                           onTap: () {
                             Navigator.pop(context);
                           },
-                          child: Container(
+                          child: SizedBox(
                             width: 36,
                             height: 36,
 

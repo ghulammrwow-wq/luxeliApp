@@ -18,7 +18,7 @@ class GetStartedMainScreen extends StatelessWidget {
           case AppScreen.connection:
             return const ConnectionScreen();
           case AppScreen.scanner:
-            return const ScannerScreen();
+            return ScannerScreen();
           case AppScreen.confirmation:
             return const ConfirmInfoScreen();
           case AppScreen.home:

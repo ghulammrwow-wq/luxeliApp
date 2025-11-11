@@ -8,12 +8,12 @@ class SvgIcon extends StatelessWidget {
   final BoxFit fit;
 
   const SvgIcon({
-    Key? key,
+    super.key,
     required this.assetName,
     this.size,
     this.color,
     this.fit = BoxFit.contain,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

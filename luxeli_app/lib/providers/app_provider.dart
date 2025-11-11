@@ -1,5 +1,6 @@
 import 'package:luxeli_app/features/get_started/providers/app_provider.dart';
 import 'package:luxeli_app/features/get_started/providers/language_provider.dart';
+import 'package:luxeli_app/features/get_started/providers/scanner_provider.dart';
 import 'package:luxeli_app/features/home/providers/home_provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
 import 'package:luxeli_app/features/notifications/providers/notification_provider.dart';
@@ -21,6 +22,7 @@ class AppMultiProvider {
       ChangeNotifierProvider(create: (_) => LanguageProvider()),
       ChangeNotifierProvider(create: (_) => OnboardingProvider()),
       ChangeNotifierProvider(create: (_) => GetStartedScreenProvider()),
+      ChangeNotifierProvider(create: (_) => ScannerProvider()),
       ChangeNotifierProvider(create: (_) => HomeProvider()),
       ChangeNotifierProvider(create: (_) => CleaningServiceProvider()),
       ChangeNotifierProvider(create: (_) => RequestProvider()),

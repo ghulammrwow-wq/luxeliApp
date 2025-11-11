@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:luxeli_app/features/get_started/model/app_state_model.dart';
 import 'package:provider/provider.dart';
+import 'package:camera/camera.dart';
 import '../providers/app_provider.dart';
+import '../providers/scanner_provider.dart';
 import '../widgets/scanner_frame.dart';
 
 class ScannerScreen extends StatefulWidget {
@@ -12,25 +13,70 @@ class ScannerScreen extends StatefulWidget {
 }
 
 class _ScannerScreenState extends State<ScannerScreen> {
-  bool _hasStartedScanning = false;
+  CameraController? _controller;
+  List<CameraDescription>? _cameras;
+  bool _cameraInitialized = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeCamera();
+  }
+
+  Future<void> _initializeCamera() async {
+    try {
+      _cameras = await availableCameras();
+      if (_cameras != null && _cameras!.isNotEmpty) {
+        _controller = CameraController(
+          _cameras![0], // Use the first camera (usually back camera)
+          ResolutionPreset.medium,
+        );
+
+        await _controller!.initialize();
+        setState(() {
+          _cameraInitialized = true;
+        });
+      }
+    } catch (e) {
+      print('Error initializing camera: $e');
+      setState(() {
+        _cameraInitialized = true;
+      });
+    }
+  }
+
+  Future<void> _startQRScanning() async {
+    if (_controller == null) return;
+    final scannerProvider = context.read<ScannerProvider>();
+    scannerProvider.setScanning(true);
+    Future.delayed(Duration(seconds: 2), () {
+      if (mounted) {
+        scannerProvider.setScannedData(
+          '{"roomNumber":"#03","checkIn":"13 nov. 2025, 12:12","checkOut":"20 nov. 2025, 00:12"}',
+        );
+        // Simulate processing delay
+        Future.delayed(Duration(milliseconds: 500), () {
+          scannerProvider.triggerScanCompletion();
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    // Start scanning when the screen is first displayed
-    if (!_hasStartedScanning) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        context.read<GetStartedScreenProvider>().startScanning();
-      });
-      _hasStartedScanning = true;
-    }
-
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
-        child: Consumer<GetStartedScreenProvider>(
-          builder: (context, appProvider, child) {
-            // Check if we should navigate to confirmation screen after scanning
-            if (appProvider.currentScreen == AppScreen.confirmation) {
+        child: Consumer2<GetStartedScreenProvider, ScannerProvider>(
+          builder: (context, appProvider, scannerProvider, child) {
+            if (scannerProvider.shouldNavigateToConfirmation) {
+              scannerProvider.clearNavigationFlag();
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 Navigator.of(context).pushReplacementNamed('/confirmation');
               });
@@ -38,16 +84,22 @@ class _ScannerScreenState extends State<ScannerScreen> {
 
             return Stack(
               children: [
-                // Camera view (mock)
-                _buildCameraView(),
+                _cameraInitialized
+                    ? (_controller != null && _controller!.value.isInitialized
+                          ? CameraPreview(_controller!)
+                          : _buildMockCameraView())
+                    : _buildMockCameraView(),
 
-                // Top bar
-                _buildTopBar(context),
-
-                // Scanner frame with corners
                 Center(child: ScannerFrame()),
+                _buildTopBar(context),
+                if (scannerProvider.scanResult != null &&
+                    !scannerProvider.isScanning)
+                  _buildStatusOverlay(scannerProvider),
 
-                // Bottom section
+                if (scannerProvider.errorMessage != null)
+                  _buildErrorOverlay(scannerProvider),
+                if (!scannerProvider.isScanning)
+                  _buildScanButton(scannerProvider),
                 _buildBottomSection(),
               ],
             );
@@ -57,15 +109,178 @@ class _ScannerScreenState extends State<ScannerScreen> {
     );
   }
 
-  Widget _buildCameraView() {
+  Widget _buildScanButton(ScannerProvider scannerProvider) {
+    return Positioned(
+      bottom: 100,
+      left: 0,
+      right: 0,
+      child: Center(
+        child: Container(
+          width: 60,
+          height: 60,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.circle,
+            border: Border.all(color: Colors.white, width: 2),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black26,
+                blurRadius: 8,
+                offset: Offset(0, 2),
+              ),
+            ],
+          ),
+          child: IconButton(
+            icon: Icon(Icons.crop_free, color: Colors.black),
+            onPressed: () {
+              _startQRScanning();
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStatusOverlay(ScannerProvider scannerProvider) {
+    final scanResult = scannerProvider.scanResult!;
+    return Positioned(
+      top: 100,
+      left: 20,
+      right: 20,
+      child: Container(
+        padding: EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white70,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Scan Result',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'ID: ${scanResult.id}',
+              style: TextStyle(fontSize: 16, color: Colors.black87),
+            ),
+            Text(
+              'Status: ${scanResult.status}',
+              style: TextStyle(
+                fontSize: 16,
+                color: scanResult.isAssigned ? Colors.green : Colors.red,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            if (scanResult.isAssigned) ...[
+              Text(
+                'Name: ${scanResult.userName}',
+                style: TextStyle(fontSize: 16, color: Colors.black87),
+              ),
+              Text(
+                'Room: ${scanResult.roomNumber}',
+                style: TextStyle(fontSize: 16, color: Colors.black87),
+              ),
+              Text(
+                'Check-in: ${scanResult.checkIn}',
+                style: TextStyle(fontSize: 16, color: Colors.black87),
+              ),
+              Text(
+                'Check-out: ${scanResult.checkOut}',
+                style: TextStyle(fontSize: 16, color: Colors.black87),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildErrorOverlay(ScannerProvider scannerProvider) {
+    return Positioned(
+      top: 100,
+      left: 20,
+      right: 20,
+      child: Container(
+        padding: EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.red.withOpacity(0.9),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.error, color: Colors.white, size: 24),
+                SizedBox(width: 8),
+                Text(
+                  'Scan Error',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 8),
+            Text(
+              scannerProvider.errorMessage!,
+              style: TextStyle(fontSize: 16, color: Colors.white),
+            ),
+            SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  onPressed: () {
+                    context.read<ScannerProvider>().retryScan();
+                  },
+                  child: Text(
+                    'Try Again',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMockCameraView() {
     return Container(
       width: double.infinity,
       height: double.infinity,
-      color: Colors.black,
+      color: Colors.brown,
       child: Center(
-        child: Text(
-          'Camera View',
-          style: TextStyle(color: Colors.white, fontSize: 24),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.camera_alt, size: 100, color: Colors.white38),
+            SizedBox(height: 20),
+            Text(
+              'Camera Initializing...',
+              style: TextStyle(color: Colors.white70, fontSize: 24),
+            ),
+            SizedBox(height: 10),
+            Text(
+              'Please wait while we access your camera',
+              style: TextStyle(color: Colors.white54, fontSize: 16),
+            ),
+          ],
         ),
       ),
     );
@@ -85,25 +300,6 @@ class _ScannerScreenState extends State<ScannerScreen> {
         ),
         child: Column(
           children: [
-            // Notch indicator
-            SizedBox(
-              height: 15,
-              child: Center(
-                child: Container(
-                  width: 50,
-                  height: 10.4,
-                  decoration: BoxDecoration(
-                    color: Color(0xFF545454),
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(10.4),
-                      topRight: Radius.circular(10.4),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-
-            // White rounded top
             Container(
               height: 14.56,
               decoration: BoxDecoration(
@@ -114,8 +310,6 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 ),
               ),
             ),
-
-            // Header with title and close button
             Container(
               height: 45.76,
               padding: EdgeInsets.symmetric(horizontal: 24.96),
@@ -129,32 +323,6 @@ class _ScannerScreenState extends State<ScannerScreen> {
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: Colors.black,
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    right: 0,
-                    top: 9.12,
-                    child: GestureDetector(
-                      onTap: () {
-                        context.read<GetStartedScreenProvider>().closeModal();
-                      },
-                      child: Container(
-                        width: 28,
-                        height: 28,
-                        decoration: BoxDecoration(
-                          color: Color(0xFFFBFAFA),
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: Color(0xFFF6F3F2),
-                            width: 0.636,
-                          ),
-                        ),
-                        child: Icon(
-                          Icons.close,
-                          size: 16,
-                          color: Colors.black54,
-                        ),
                       ),
                     ),
                   ),
@@ -191,14 +359,6 @@ class _ScannerScreenState extends State<ScannerScreen> {
               ),
             ),
             SizedBox(height: 16),
-            Container(
-              width: 139.36,
-              height: 5.2,
-              decoration: BoxDecoration(
-                color: Colors.black,
-                borderRadius: BorderRadius.circular(104),
-              ),
-            ),
           ],
         ),
       ),

@@ -1,23 +1,66 @@
 import 'package:flutter/material.dart';
 
-class ScannerFrame extends StatelessWidget {
+class ScannerFrame extends StatefulWidget {
   const ScannerFrame({super.key});
+
+  @override
+  State<ScannerFrame> createState() => _ScannerFrameState();
+}
+
+class _ScannerFrameState extends State<ScannerFrame>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(seconds: 2),
+      vsync: this,
+    )..repeat(reverse: true);
+
+    _animation = Tween<double>(begin: 80, end: 370).animate(_controller);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 350,
-      height: 350,
+      width: 450,
+      height: 450,
       child: Stack(
         children: [
-          // Overlay with hole
           CustomPaint(size: Size(350, 350), painter: ScannerOverlayPainter()),
 
-          // Corner indicators
           _buildCorners(),
-
-          // Scanning line animation
-          _buildScanLine(),
+          AnimatedBuilder(
+            animation: _animation,
+            builder: (context, child) {
+              return Positioned(
+                left: 20,
+                right: 20,
+                top: _animation.value,
+                child: Container(
+                  height: 2,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        Colors.transparent,
+                        Color(0xFFCD3C14),
+                        Colors.transparent,
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
         ],
       ),
     );
@@ -26,19 +69,12 @@ class ScannerFrame extends StatelessWidget {
   Widget _buildCorners() {
     return Stack(
       children: [
-        // Top-left corner
-        Positioned(left: 20, top: 80, child: _buildCorner(topLeft: true)),
-
-        // Top-right corner
-        Positioned(right: 20, top: 80, child: _buildCorner(topRight: true)),
-
-        // Bottom-left corner
-        Positioned(left: 20, bottom: 80, child: _buildCorner(bottomLeft: true)),
-
-        // Bottom-right corner
+        Positioned(left: 20, top: 20, child: _buildCorner(topLeft: true)),
+        Positioned(right: 20, top: 20, child: _buildCorner(topRight: true)),
+        Positioned(left: 20, bottom: 20, child: _buildCorner(bottomLeft: true)),
         Positioned(
           right: 20,
-          bottom: 80,
+          bottom: 20,
           child: _buildCorner(bottomRight: true),
         ),
       ],
@@ -64,30 +100,12 @@ class ScannerFrame extends StatelessWidget {
       ),
     );
   }
-
-  Widget _buildScanLine() {
-    return Positioned(
-      left: 20,
-      right: 20,
-      top: 175,
-      child: Container(
-        height: 2,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Colors.transparent, Color(0xFFCD3C14), Colors.transparent],
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 class ScannerOverlayPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()..color = Color(0xFFDADADA).withValues(alpha: 0.25);
-
-    // Draw the full overlay
     canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), paint);
   }
 

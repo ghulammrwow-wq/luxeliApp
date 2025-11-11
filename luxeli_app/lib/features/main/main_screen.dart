@@ -110,7 +110,7 @@ class MainScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
+            SizedBox(
               width: 24,
               height: 24,
               child: SvgIcon(

@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../providers/app_provider.dart';
 import '../widgets/hotel_images_grid.dart';
 import '../widgets/hotel_logo.dart';
 import '../widgets/primary_button.dart';

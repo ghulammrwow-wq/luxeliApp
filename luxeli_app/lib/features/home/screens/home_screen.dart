@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:luxeli_app/core/constants/app_images.dart';
 import 'package:luxeli_app/features/home/widgets/content_header.dart';
 import 'package:luxeli_app/features/home/widgets/latest_services_section.dart';
-import 'package:luxeli_app/ui_components/bottom_nav/luxeli_bottom_nav_bar.dart'; // Add this import back
 import 'package:provider/provider.dart';
 import '../providers/home_provider.dart';
 import '../widgets/activity_cards_section.dart';
@@ -87,7 +86,6 @@ class HomeScreen extends StatelessWidget {
               ),
             ],
           ),
-          Positioned(left: 0, right: 0, bottom: 0, child: LuxeliBottomNavBar()), // Add this back
           Consumer<HomeProvider>(
             builder: (context, provider, child) {
               if (provider.showOnboarding) {

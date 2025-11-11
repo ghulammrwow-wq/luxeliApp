@@ -47,6 +47,9 @@ dependencies:
   
   # Dotted border package
   dotted_border: ^2.1.0
+  
+  # SVG rendering package
+  flutter_svg: ^2.0.10+1
 
 dev_dependencies:
   flutter_test:
@@ -89,6 +92,13 @@ flutter:
     - assets/images/icons/Frame.png
     - assets/images/icons/Group.png
     - assets/images/icons/menu-square.png
+    # Include SVG icons
+    - assets/images/svgicons/
+    - assets/images/svgicons/home-04.svg
+    - assets/images/svgicons/file-02.svg
+    - assets/images/svgicons/menu-square.svg
+    - assets/images/svgicons/status_error.svg
+    - assets/images/svgicons/user-circle.svg
     - assets/images/homeAppbar.png
 
   # An image asset can refer to one or more resolution-specific "variants", see

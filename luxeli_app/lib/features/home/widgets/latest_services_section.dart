@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dotted_border/dotted_border.dart';
 import 'package:luxeli_app/features/services/service_screen.dart';
 import 'package:luxeli_app/features/housekeeping/views/housekeeping_screen.dart';
 import 'package:luxeli_app/features/specials/views/specials_screen.dart';
@@ -34,9 +35,15 @@ class LatestServicesSection extends StatelessWidget {
                 _buildServiceChip(
                   icon: Icons.cleaning_services_outlined,
                   label: 'Housekeeping',
+                  isSelected: true,
+                  isFullBorder: true, // First chip has full border
                   onTap: () {
                     Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const HousekeepingScreen(icon: Icons.cleaning_services_outlined)),
+                      MaterialPageRoute(
+                        builder: (_) => const HousekeepingScreen(
+                          icon: Icons.cleaning_services_outlined,
+                        ),
+                      ),
                     );
                   },
                 ),
@@ -44,6 +51,8 @@ class LatestServicesSection extends StatelessWidget {
                 _buildServiceChip(
                   icon: Icons.delivery_dining_outlined,
                   label: 'Delivery',
+                  isSelected: false, // Not selected
+                  isDottedBorder: true, // Dotted border
                   onTap: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
@@ -60,6 +69,8 @@ class LatestServicesSection extends StatelessWidget {
                 _buildServiceChip(
                   icon: Icons.local_laundry_service_outlined,
                   label: 'Laundry',
+                  isSelected: false, // Not selected
+                  isDottedBorder: true, // Dotted border
                   onTap: () {
                     showDialog(
                       context: context,
@@ -70,6 +81,8 @@ class LatestServicesSection extends StatelessWidget {
                 _buildServiceChip(
                   icon: Icons.event_available_outlined,
                   label: 'Activities',
+                  isSelected: false, // Not selected
+                  isDottedBorder: true, // Dotted border
                   onTap: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
@@ -81,6 +94,8 @@ class LatestServicesSection extends StatelessWidget {
                 _buildServiceChip(
                   icon: Icons.event_note_outlined,
                   label: 'Booking',
+                  isSelected: false, // Not selected
+                  isDottedBorder: true, // Dotted border
                   onTap: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
@@ -97,11 +112,11 @@ class LatestServicesSection extends StatelessWidget {
                 _buildServiceChip(
                   icon: Icons.star_border,
                   label: 'Special',
+                  isSelected: false,
+                  isDottedBorder: true,
                   onTap: () {
                     Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const SpecialsScreen(),
-                      ),
+                      MaterialPageRoute(builder: (_) => const SpecialsScreen()),
                     );
                   },
                 ),
@@ -117,38 +132,58 @@ class LatestServicesSection extends StatelessWidget {
     required IconData icon,
     required String label,
     required VoidCallback onTap,
+    bool isSelected = false,
+    bool isFullBorder = false,
+    bool isDottedBorder = false,
   }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
+    Widget content = Container(
+      padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+      decoration: BoxDecoration(
+        color: isSelected ? Color(0xffe9eaec) : Color(0xffe9eaec),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: Colors.black),
+          SizedBox(width: 8),
+          Text(
+            label,
+            style: TextStyle(
+              fontFamily: 'Fustat',
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: Colors.black,
             ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Icon(icon, size: 20, color: Colors.black),
-            SizedBox(width: 8),
-            Text(
-              label,
-              style: TextStyle(
-                fontFamily: 'Fustat',
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: Colors.black,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
+
+    if (isFullBorder) {
+      return GestureDetector(
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.black, width: 0.5),
+          ),
+          child: content,
+        ),
+      );
+    } else if (isDottedBorder) {
+      return GestureDetector(
+        onTap: onTap,
+        child: DottedBorder(
+          color: Colors.black,
+          strokeWidth: 0.4,
+          dashPattern: [4, 4],
+          borderType: BorderType.RRect,
+          radius: Radius.circular(10),
+          child: content,
+        ),
+      );
+    } else {
+      return GestureDetector(onTap: onTap, child: content);
+    }
   }
 }

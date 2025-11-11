@@ -12,99 +12,112 @@ class RequestCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        gradient: LinearGradient(
+          colors: [Color.fromARGB(255, 212, 218, 221), Color(0xFF56C6FF)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Color(0xFFE8E8E8), width: 1),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Header Row
-          Row(
+      child: Container(
+        margin: EdgeInsets.all(1), // Inner margin to show the gradient border
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(10), // Slightly smaller radius
+          border: Border.all(color: Color(0xFFE8E8E8), width: 1),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Icon
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: _getIconBackgroundColor(),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(_getIcon(), size: 20, color: _getIconColor()),
-              ),
-
-              SizedBox(width: 12),
-
-              // Title and ID
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      request.typeText,
-                      style: TextStyle(
-                        fontFamily: 'Fustat',
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.black,
-                      ),
+              // Header Row
+              Row(
+                children: [
+                  // Icon
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: _getIconBackgroundColor(),
+                      shape: BoxShape.circle,
                     ),
-                    SizedBox(height: 2),
-                    Text(
-                      'ID : ${request.id}',
+                    child: Icon(_getIcon(), size: 20, color: _getIconColor()),
+                  ),
+
+                  SizedBox(width: 12),
+
+                  // Title and ID
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          request.typeText,
+                          style: TextStyle(
+                            fontFamily: 'Fustat',
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.black,
+                          ),
+                        ),
+                        SizedBox(height: 2),
+                        Text(
+                          'ID : ${request.id}',
+                          style: TextStyle(
+                            fontFamily: 'Fustat',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: Colors.black.withValues(alpha: 0.6),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // Status Badge
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: _getStatusBackgroundColor(),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Text(
+                      request.statusText,
                       style: TextStyle(
                         fontFamily: 'Fustat',
                         fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                        color: Colors.black.withValues(alpha: 0.6),
+                        fontWeight: FontWeight.w600,
+                        color: _getStatusTextColor(),
                       ),
                     ),
-                  ],
-                ),
-              ),
-
-              // Status Badge
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
-                  color: _getStatusBackgroundColor(),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Text(
-                  request.statusText,
-                  style: TextStyle(
-                    fontFamily: 'Fustat',
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: _getStatusTextColor(),
                   ),
-                ),
+                ],
               ),
+
+              SizedBox(height: 16),
+
+              // Details Grid
+              Row(
+                children: [
+                  // Date Column
+                  _buildDateColumn(),
+
+                  SizedBox(width: 40),
+
+                  // Details Column
+                  Expanded(child: _buildDetailsColumn()),
+                ],
+              ),
+
+              SizedBox(height: 16),
+
+              // Action Buttons
+              _buildActionButtons(context),
             ],
           ),
-
-          SizedBox(height: 16),
-
-          // Details Grid
-          Row(
-            children: [
-              // Date Column
-              _buildDateColumn(),
-
-              SizedBox(width: 40),
-
-              // Details Column
-              Expanded(child: _buildDetailsColumn()),
-            ],
-          ),
-
-          SizedBox(height: 16),
-
-          // Action Buttons
-          _buildActionButtons(context),
-        ],
+        ),
       ),
     );
   }

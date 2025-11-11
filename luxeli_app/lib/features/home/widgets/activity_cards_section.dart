@@ -17,7 +17,7 @@ class ActivityCardsSection extends StatelessWidget {
             child: Row(
               children: [
                 SizedBox(
-                  width: 120,
+                  width: 112,
                   child: ActivityCard(
                     label: 'Today\'s Activity',
                     isEmpty: provider.todayActivity.isEmpty,
@@ -32,7 +32,7 @@ class ActivityCardsSection extends StatelessWidget {
                                 provider.todayActivity.title ?? '',
                                 style: TextStyle(
                                   fontFamily: 'Fustat',
-                                  fontSize: 14,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: Colors.black,
                                 ),
@@ -44,8 +44,8 @@ class ActivityCardsSection extends StatelessWidget {
                                 provider.todayActivity.subtitle ?? '',
                                 style: TextStyle(
                                   fontFamily: 'Fustat',
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
                                   color: Colors.black,
                                 ),
                                 overflow: TextOverflow.ellipsis,
@@ -56,10 +56,10 @@ class ActivityCardsSection extends StatelessWidget {
                   ),
                 ),
 
-                SizedBox(width: 12),
+                SizedBox(width: 6),
 
                 SizedBox(
-                  width: 120,
+                  width: 112, // Updated to match Figma width
                   child: ActivityCard(
                     label: 'Next cleaning',
                     sublabel: provider.nextCleaning.isEmpty
@@ -99,11 +99,11 @@ class ActivityCardsSection extends StatelessWidget {
                   ),
                 ),
 
-                SizedBox(width: 12),
+                SizedBox(width: 6),
 
                 // Your Food
                 SizedBox(
-                  width: 120,
+                  width: 112, // Updated to match Figma width
                   child: ActivityCard(
                     label: 'Your Food',
                     isEmpty: provider.foodOrder.isEmpty,

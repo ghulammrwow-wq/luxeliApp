@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:dotted_border/dotted_border.dart';
 
 class PrimaryButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final String text;
   final IconData? icon;
   final bool isLoading;
+  final bool isDottedBorder; // Add parameter for dotted border
 
   const PrimaryButton({
     super.key,
@@ -12,11 +14,12 @@ class PrimaryButton extends StatelessWidget {
     required this.text,
     this.icon,
     this.isLoading = false,
+    this.isDottedBorder = false, // Default to false
   });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    Widget buttonContent = SizedBox(
       width: double.infinity,
       height: 56,
       child: ElevatedButton(
@@ -52,5 +55,19 @@ class PrimaryButton extends StatelessWidget {
               ),
       ),
     );
+
+    // Wrap with dotted border if requested
+    if (isDottedBorder) {
+      return DottedBorder(
+        color: Colors.black,
+        strokeWidth: 1,
+        dashPattern: [5, 5], // 5 pixels dash, 5 pixels gap
+        borderType: BorderType.RRect,
+        radius: Radius.circular(16),
+        child: buttonContent,
+      );
+    }
+
+    return buttonContent;
   }
 }

@@ -4,8 +4,8 @@ class AppImages {
 
   // Logo images
   static const String logo = 'assets/images/logo.png';
-  static const String logoScreenshot = 'assets/images/logo.png';
-
+  static const String appLogo = 'assets/images/app_logo.png';
+  static const String logoScreenshot = 'assets/images/homeLogo.png';
   // Onboarding images
   static const String onboarding1 = 'assets/images/onboarding/onboarding1.png';
   static const String onboarding2 = 'assets/images/onboarding/onboarding2.png';

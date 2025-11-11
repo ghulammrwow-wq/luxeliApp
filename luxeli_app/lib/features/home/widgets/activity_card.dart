@@ -21,42 +21,55 @@ class ActivityCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(10),
+      constraints: BoxConstraints(minWidth: 112, minHeight: 98),
       decoration: BoxDecoration(
-        color: Colors.white,
+        gradient: LinearGradient(
+          colors: [Color.fromARGB(255, 217, 219, 219), Color(0xFF56C6FF)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontFamily: 'Fustat',
-              fontSize: 10,
-              fontWeight: FontWeight.w400,
-              color: Colors.black.withValues(alpha: 0.6),
-            ),
-          ),
-
-          if (sublabel != null) ...[
-            SizedBox(height: 2),
-            Text(
-              sublabel!,
-              style: TextStyle(
-                fontFamily: 'Fustat',
-                fontSize: 10,
-                fontWeight: FontWeight.w600,
-                color: Colors.black,
+      child: Container(
+        margin: EdgeInsets.all(1),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: TextStyle(
+                  fontFamily: 'Fustat',
+                  fontSize: 10,
+                  fontWeight: FontWeight.w300,
+                  color: Colors.black.withValues(alpha: 0.6),
+                ),
               ),
-            ),
-          ],
 
-          SizedBox(height: 8),
+              if (sublabel != null) ...[
+                SizedBox(height: 2),
+                Text(
+                  sublabel!,
+                  style: TextStyle(
+                    fontFamily: 'Fustat',
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black,
+                  ),
+                ),
+              ],
 
-          // Content or Empty State
-          if (isEmpty) _buildEmptyState() else if (child != null) child!,
-        ],
+              SizedBox(height: 8),
+
+              if (isEmpty) _buildEmptyState() else if (child != null) child!,
+            ],
+          ),
+        ),
       ),
     );
   }

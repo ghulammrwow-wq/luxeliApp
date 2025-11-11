@@ -8,17 +8,15 @@ class ContentHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           SizedBox(
             width: 94.207,
             height: 39.634,
-            child: Image.asset(AppImages.logo, fit: BoxFit.contain),
+            child: Image.asset(AppImages.logoScreenshot, fit: BoxFit.contain),
           ),
-
-          // Search and Notification
           Row(
             children: [
               _buildGlassButton(

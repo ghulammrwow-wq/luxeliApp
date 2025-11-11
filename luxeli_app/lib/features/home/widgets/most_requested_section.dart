@@ -9,41 +9,43 @@ class MostRequestedSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Title and Subtitle
-          Text(
-            'Most Requested Items',
-            style: TextStyle(
-              fontFamily: 'Fustat',
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
-              color: Colors.black,
+    return Container(
+      decoration: BoxDecoration(color: Color(0xFFFBFAFA)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Most Requested Items',
+              style: TextStyle(
+                fontFamily: 'Fustat',
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: Colors.black,
+              ),
             ),
-          ),
-          SizedBox(height: 4),
-          Text(
-            'See what guests request the most.',
-            style: TextStyle(
-              fontFamily: 'Fustat',
-              fontSize: 12,
-              fontWeight: FontWeight.w400,
-              color: Colors.black.withValues(alpha: 0.6),
+            SizedBox(height: 4),
+            Text(
+              'See what guests request the most.',
+              style: TextStyle(
+                fontFamily: 'Fustat',
+                fontSize: 12,
+                fontWeight: FontWeight.w400,
+                color: Colors.black.withValues(alpha: 0.6),
+              ),
             ),
-          ),
-          SizedBox(height: 16),
+            SizedBox(height: 16),
 
-          // Category Tabs
-          _buildCategoryTabs(),
+            // Category Tabs
+            _buildCategoryTabs(),
 
-          SizedBox(height: 16),
+            SizedBox(height: 16),
 
-          // Service Items
-          _buildServiceItems(),
-        ],
+            // Service Items
+            _buildServiceItems(),
+          ],
+        ),
       ),
     );
   }
@@ -51,46 +53,52 @@ class MostRequestedSection extends StatelessWidget {
   Widget _buildCategoryTabs() {
     return Consumer<HomeProvider>(
       builder: (context, provider, child) {
-        return SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              _buildCategoryTab(
-                context,
-                label: 'Bookings',
-                isSelected: provider.selectedCategory == ServiceCategory.bookings,
-                onTap: () =>
-                    provider.setSelectedCategory(ServiceCategory.bookings),
-              ),
-              SizedBox(width: 8),
-              _buildCategoryTab(
-                context,
-                label: 'Housekeeping',
-                isSelected:
-                    provider.selectedCategory == ServiceCategory.housekeeping,
-                onTap: () =>
-                    provider.setSelectedCategory(ServiceCategory.housekeeping),
-              ),
-              SizedBox(width: 8),
-              _buildCategoryTab(
-                context,
-                label: 'Activities',
-                isSelected:
-                    provider.selectedCategory == ServiceCategory.activities,
-                onTap: () =>
-                    provider.setSelectedCategory(ServiceCategory.activities),
-              ),
-              SizedBox(width: 8),
-              _buildCategoryTab(
-                context,
-                label: 'On',
-                isSelected: false,
-                onTap: () {
-                  // Do nothing when 'On' tab is tapped
-                  // This is intentionally left empty
-                },
-              ),
-            ],
+        return Container(
+          padding: EdgeInsets.all(8), // Add padding around the tabs
+          decoration: BoxDecoration(
+            color: Color(0xFFFBFAFA), // Background color #FBFAFA
+            borderRadius: BorderRadius.circular(16), // Rounded corners
+          ),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                _buildCategoryTab(
+                  context,
+                  label: 'Bookings',
+                  isSelected:
+                      provider.selectedCategory == ServiceCategory.bookings,
+                  onTap: () =>
+                      provider.setSelectedCategory(ServiceCategory.bookings),
+                ),
+                SizedBox(width: 8),
+                _buildCategoryTab(
+                  context,
+                  label: 'Housekeeping',
+                  isSelected:
+                      provider.selectedCategory == ServiceCategory.housekeeping,
+                  onTap: () => provider.setSelectedCategory(
+                    ServiceCategory.housekeeping,
+                  ),
+                ),
+                SizedBox(width: 8),
+                _buildCategoryTab(
+                  context,
+                  label: 'Activities',
+                  isSelected:
+                      provider.selectedCategory == ServiceCategory.activities,
+                  onTap: () =>
+                      provider.setSelectedCategory(ServiceCategory.activities),
+                ),
+                SizedBox(width: 8),
+                _buildCategoryTab(
+                  context,
+                  label: 'On',
+                  isSelected: false,
+                  onTap: () {},
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -106,10 +114,10 @@ class MostRequestedSection extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.white : Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
+          color: isSelected ? Color(0xffe9eaec) : Colors.white,
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected
                 ? Colors.transparent

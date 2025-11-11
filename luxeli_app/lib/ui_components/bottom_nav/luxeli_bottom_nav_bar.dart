@@ -3,79 +3,103 @@ import 'package:provider/provider.dart';
 import 'package:luxeli_app/core/routes/app_routes.dart';
 import 'package:luxeli_app/features/housekeeping/views/housekeeping_screen.dart';
 import 'package:luxeli_app/features/home/providers/home_provider.dart';
+import 'package:luxeli_app/features/home/screens/home_screen.dart';
+import 'package:luxeli_app/features/requests/screens/request_screen.dart';
+import 'package:luxeli_app/features/profile/views/profile_screen.dart';
 
 class LuxeliBottomNavBar extends StatelessWidget {
   const LuxeliBottomNavBar({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 388.96,
-      height: 78.32,
-      padding: const EdgeInsets.only(bottom: 8.32),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.fromBorderSide(
-          BorderSide(
-            width: 1.04,
-            strokeAlign: BorderSide.strokeAlignOutside,
-            color: Color(0xFFF5F2F1),
-          ),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Color(0x4CD0D9E5),
-            blurRadius: 30,
-            offset: Offset(0, 4),
-            spreadRadius: 0,
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            width: 348,
-            padding: const EdgeInsets.only(top: 8),
+    // Define screens for navigation items that have screens
+    final screens = [
+      const HomeScreen(), // Index 0
+      const RequestScreen(), // Index 1
+      const HomeScreen(), // Support placeholder - Index 2
+      const ProfileScreen(), // Index 3
+    ];
+
+    return Consumer<HomeProvider>(
+      builder: (context, provider, child) {
+        return Scaffold(
+          body: _getCurrentScreen(provider.selectedBottomNavIndex),
+          bottomNavigationBar: Container(
+            width: 388,
+            height: 78,
             decoration: BoxDecoration(color: Colors.white),
-            child: Row(
+            child: Column(
               mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                _buildNavItem(
-                  context,
-                  iconData: Icons.home,
-                  label: 'Home',
-                  index: 0,
-                ),
-                _buildNavItem(
-                  context,
-                  iconData: Icons.content_paste,
-                  label: 'Requests',
-                  index: 1,
-                ),
-                _buildCenterButton(context),
-                _buildNavItem(
-                  context,
-                  iconData: Icons.support,
-                  label: 'Support',
-                  index: 3,
-                ),
-                _buildNavItem(
-                  context,
-                  iconData: Icons.person,
-                  label: 'Profile',
-                  index: 4,
+                Container(
+                  width: 350,
+                  padding: const EdgeInsets.only(top: 8),
+                  decoration: BoxDecoration(color: Colors.white),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      // Home
+                      _buildNavItem(
+                        context,
+                        iconData: Icons.home,
+                        label: 'Home',
+                        index: 0,
+                      ),
+
+                      // Requests
+                      _buildNavItem(
+                        context,
+                        iconData: Icons.content_paste,
+                        label: 'Requests',
+                        index: 1,
+                      ),
+
+                      // Center Circle Button
+                      _buildCenterButton(context),
+
+                      // Support
+                      _buildNavItem(
+                        context,
+                        iconData: Icons.support,
+                        label: 'Support',
+                        index: 3,
+                      ),
+
+                      // Profile
+                      _buildNavItem(
+                        context,
+                        iconData: Icons.person,
+                        label: 'Profile',
+                        index: 4,
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
           ),
-        ],
-      ),
+        );
+      },
     );
+  }
+
+  Widget _getCurrentScreen(int index) {
+    // Map indices to screens
+    switch (index) {
+      case 0:
+        return const HomeScreen();
+      case 1:
+        return const RequestScreen();
+      case 4:
+        return const ProfileScreen();
+      default:
+        // For support (index 3) and other cases, return HomeScreen as fallback
+        return const HomeScreen();
+    }
   }
 
   Widget _buildNavItem(
@@ -84,7 +108,6 @@ class LuxeliBottomNavBar extends StatelessWidget {
     required String label,
     required int index,
   }) {
-    // Get the current selected index from HomeProvider
     final homeProvider = context.watch<HomeProvider?>();
     final int selectedIndex = homeProvider?.selectedBottomNavIndex ?? 0;
 
@@ -95,7 +118,6 @@ class LuxeliBottomNavBar extends StatelessWidget {
         // Handle navigation based on the index
         switch (index) {
           case 0: // Home
-            // Navigate to home screen
             Navigator.pushNamedAndRemoveUntil(
               context,
               AppRoutes.home,
@@ -122,40 +144,44 @@ class LuxeliBottomNavBar extends StatelessWidget {
             }
         }
       },
-      child: SizedBox(
-        width: 55,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Container(
-              width: 22,
-              height: 22,
-              padding: const EdgeInsets.all(1.83),
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(),
-              child: Icon(
-                iconData,
-                size: 18.33,
-                color: isActive
-                    ? Color(0xFF4195BF)
-                    : Color(0xFF212121).withValues(alpha: 0.6),
+      child: Transform.translate(
+        // Move entire icon-text pair up by 8 pixels
+        offset: Offset(0, -8),
+        child: SizedBox(
+          width: 55,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 22,
+                height: 22,
+                padding: const EdgeInsets.all(1.83),
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(),
+                child: Icon(
+                  iconData,
+                  size: 22,
+                  color: isActive
+                      ? Color(0xFF4195BF)
+                      : Color(0xFF212121).withValues(alpha: 0.6),
+                ),
               ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              label,
-              style: TextStyle(
-                color: isActive
-                    ? Color(0xFF4195BF)
-                    : Color(0xFF212121).withValues(alpha: 0.6),
-                fontSize: 11,
-                fontFamily: 'Poppins',
-                height: 0.13,
+              const SizedBox(height: 6),
+              Text(
+                label,
+                style: TextStyle(
+                  color: isActive
+                      ? Color(0xFF4195BF)
+                      : Color(0xFF212121).withValues(alpha: 0.6),
+                  fontSize: 11,
+                  fontFamily: 'Poppins',
+                  height: 0.13,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -164,7 +190,6 @@ class LuxeliBottomNavBar extends StatelessWidget {
   Widget _buildCenterButton(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        // Open the Add Request options modal for housekeeping (bottom sheet)
         showModalBottomSheet(
           context: context,
           backgroundColor: Colors.transparent,

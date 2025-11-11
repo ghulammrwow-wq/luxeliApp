@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:luxeli_app/core/constants/app_images.dart';
 import '../providers/profile_provider.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -9,22 +8,62 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F8F8),
+      backgroundColor: const Color(
+        0xFFF8F8F8,
+      ), // Light grey background for the whole screen
       body: Stack(
         children: [
-          Positioned.fill(
-            child: Image.asset(
-              AppImages.homev4,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return Container(color: Color(0xFF2D3F5D));
-              },
+          // Dark blue background with curved shapes
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 280, // Height of the dark blue section
+            child: Container(
+              decoration: const BoxDecoration(
+                color: Color(0xFF1A2B47), // Dark blue color
+              ),
+              child: Stack(
+                children: [
+                  // Large curve on the right
+                  Positioned(
+                    top: -100,
+                    right: -100,
+                    child: Container(
+                      width: 300,
+                      height: 300,
+                      decoration: BoxDecoration(
+                        color: const Color(
+                          0xFF2A3E5C,
+                        ).withAlpha(128), // Slightly lighter blue for curve
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                  // Smaller curve on the left
+                  Positioned(
+                    bottom: -50,
+                    left: -50,
+                    child: Container(
+                      width: 200,
+                      height: 200,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF2A3E5C).withAlpha(128),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
+
+          // Content Layer
           SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Header: Profile text and Logout button
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 24.0,
@@ -37,22 +76,25 @@ class ProfileScreen extends StatelessWidget {
                         'Profile',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 30,
+                          fontSize: 34,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       ElevatedButton.icon(
-                        onPressed: () {},
+                        onPressed: () {
+                          // Handle logout
+                          print('Logout pressed');
+                        },
                         icon: const Icon(
                           Icons.logout,
                           color: Color(0xFFE53935),
-                          size: 18,
+                          size: 20,
                         ), // Red icon
                         label: const Text(
                           'Log out',
                           style: TextStyle(
                             color: Color(0xFFE53935), // Red text
-                            fontSize: 14,
+                            fontSize: 16,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -62,8 +104,8 @@ class ProfileScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(30),
                           ),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 8,
+                            horizontal: 18,
+                            vertical: 10,
                           ),
                           elevation: 2,
                         ),
@@ -71,17 +113,27 @@ class ProfileScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(
+                  height: 20,
+                ), // Space between header and white card
+                // White card section
                 Expanded(
                   child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 16.0),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(20),
-                      ),
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withAlpha(13),
+                          spreadRadius: 0,
+                          blurRadius: 10,
+                          offset: const Offset(0, 5),
+                        ),
+                      ],
                     ),
                     child: SingleChildScrollView(
-                      padding: EdgeInsets.all(8),
+                      padding: const EdgeInsets.symmetric(vertical: 20.0),
                       child: Column(
                         children: [
                           ProfileListItem(
@@ -90,6 +142,8 @@ class ProfileScreen extends StatelessWidget {
                             value: 'Yassine ZABIR',
                           ),
                           const Divider(
+                            indent: 24,
+                            endIndent: 24,
                             height: 0,
                             thickness: 0.8,
                             color: Color(0xFFE0E0E0),
@@ -100,6 +154,8 @@ class ProfileScreen extends StatelessWidget {
                             value: '+212/56486234',
                           ),
                           const Divider(
+                            indent: 24,
+                            endIndent: 24,
                             height: 0,
                             thickness: 0.8,
                             color: Color(0xFFE0E0E0),
@@ -110,6 +166,8 @@ class ProfileScreen extends StatelessWidget {
                             value: 'Email@gmail.com',
                           ),
                           const Divider(
+                            indent: 24,
+                            endIndent: 24,
                             height: 0,
                             thickness: 0.8,
                             color: Color(0xFFE0E0E0),
@@ -120,6 +178,8 @@ class ProfileScreen extends StatelessWidget {
                             value: 'Hotel name',
                           ),
                           const Divider(
+                            indent: 24,
+                            endIndent: 24,
                             height: 0,
                             thickness: 0.8,
                             color: Color(0xFFE0E0E0),
@@ -130,6 +190,8 @@ class ProfileScreen extends StatelessWidget {
                             value: '304',
                           ),
                           const Divider(
+                            indent: 24,
+                            endIndent: 24,
                             height: 0,
                             thickness: 0.8,
                             color: Color(0xFFE0E0E0),
@@ -140,6 +202,8 @@ class ProfileScreen extends StatelessWidget {
                             value: 'Jan 15, 10:30 AM',
                           ),
                           const Divider(
+                            indent: 24,
+                            endIndent: 24,
                             height: 0,
                             thickness: 0.8,
                             color: Color(0xFFE0E0E0),
@@ -150,6 +214,8 @@ class ProfileScreen extends StatelessWidget {
                             value: 'Jan 15, 10:30 AM',
                           ),
                           const Divider(
+                            indent: 24,
+                            endIndent: 24,
                             height: 0,
                             thickness: 0.8,
                             color: Color(0xFFE0E0E0),
@@ -161,9 +227,12 @@ class ProfileScreen extends StatelessWidget {
                                 'English', // Default selected language
                             onChanged: (String? newValue) {
                               // Handle language change
+                              print('Language changed to: $newValue');
                             },
                           ),
                           const Divider(
+                            indent: 24,
+                            endIndent: 24,
                             height: 0,
                             thickness: 0.8,
                             color: Color(0xFFE0E0E0),
@@ -173,6 +242,8 @@ class ProfileScreen extends StatelessWidget {
                             title: 'Notifications',
                           ),
                           const Divider(
+                            indent: 24,
+                            endIndent: 24,
                             height: 0,
                             thickness: 0.8,
                             color: Color(0xFFE0E0E0),
@@ -184,6 +255,8 @@ class ProfileScreen extends StatelessWidget {
                             onTap: () => print('Terms & Conditions tapped'),
                           ),
                           const Divider(
+                            indent: 24,
+                            endIndent: 24,
                             height: 0,
                             thickness: 0.8,
                             color: Color(0xFFE0E0E0),
@@ -229,21 +302,21 @@ class ProfileListItem extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Row(
           children: [
-            SizedBox(
-              width: 16,
-              height: 16,
-              child: Icon(icon, color: const Color(0xFF424242), size: 16),
-            ),
+            Icon(
+              icon,
+              color: const Color(0xFF424242),
+              size: 24,
+            ), // Dark grey icon
             const SizedBox(width: 16),
             Expanded(
               child: Text(
                 title,
                 style: const TextStyle(
-                  fontSize: 13,
-                  color: Color(0xFF424242),
+                  fontSize: 16,
+                  color: Color(0xFF424242), // Dark grey text
                   fontWeight: FontWeight.w500,
                 ),
                 overflow: TextOverflow.ellipsis,
@@ -253,8 +326,8 @@ class ProfileListItem extends StatelessWidget {
               Text(
                 value!,
                 style: const TextStyle(
-                  fontSize: 13,
-                  color: Color(0xFF757575),
+                  fontSize: 16,
+                  color: Color(0xFF757575), // Medium grey value text
                   fontWeight: FontWeight.w400,
                 ),
                 overflow: TextOverflow.ellipsis,
@@ -264,8 +337,8 @@ class ProfileListItem extends StatelessWidget {
               Icon(
                 Icons.arrow_forward_ios,
                 color: const Color(0xFFBDBDBD),
-                size: 14,
-              ),
+                size: 16,
+              ), // Light grey arrow
             ],
           ],
         ),
@@ -291,20 +364,19 @@ class ProfileLanguageItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 0.0),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 24.0,
+        vertical: 10.0,
+      ), // Adjusted vertical padding
       child: Row(
         children: [
-          SizedBox(
-            width: 16,
-            height: 16,
-            child: Icon(icon, color: const Color(0xFF424242), size: 16),
-          ),
+          Icon(icon, color: const Color(0xFF424242), size: 24),
           const SizedBox(width: 16),
           Expanded(
             child: Text(
               title,
               style: const TextStyle(
-                fontSize: 14,
+                fontSize: 16,
                 color: Color(0xFF424242),
                 fontWeight: FontWeight.w500,
               ),
@@ -317,10 +389,9 @@ class ProfileLanguageItem extends StatelessWidget {
               icon: const Icon(
                 Icons.keyboard_arrow_down,
                 color: Color(0xFF757575),
-                size: 18,
               ),
               style: const TextStyle(
-                fontSize: 14,
+                fontSize: 16,
                 color: Color(0xFF757575),
                 fontWeight: FontWeight.w400,
               ),
@@ -354,20 +425,16 @@ class ProfileNotificationItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 0.0),
+      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
       child: Row(
         children: [
-          Container(
-            width: 16,
-            height: 16,
-            child: Icon(icon, color: const Color(0xFF424242), size: 16),
-          ),
+          Icon(icon, color: const Color(0xFF424242), size: 24),
           const SizedBox(width: 16),
           Expanded(
             child: Text(
               title,
               style: const TextStyle(
-                fontSize: 14,
+                fontSize: 16,
                 color: Color(0xFF424242),
                 fontWeight: FontWeight.w500,
               ),
@@ -377,6 +444,7 @@ class ProfileNotificationItem extends StatelessWidget {
           Builder(
             builder: (BuildContext context) {
               try {
+                // Try to access the provider
                 final profileProvider = Provider.of<ProfileProvider>(
                   context,
                   listen: false,
@@ -386,14 +454,23 @@ class ProfileNotificationItem extends StatelessWidget {
                   onChanged: (newValue) {
                     profileProvider.toggleNotifications(newValue);
                   },
-                  activeThumbColor: const Color(0xFF66BB6A),
-                  inactiveThumbColor: const Color(0xFFE0E0E0),
-                  inactiveTrackColor: const Color(0xFFF5F5F5),
+                  activeThumbColor: const Color(
+                    0xFF66BB6A,
+                  ), // Green color for active switch
+                  inactiveThumbColor: const Color(
+                    0xFFE0E0E0,
+                  ), // Light grey for inactive thumb
+                  inactiveTrackColor: const Color(
+                    0xFFF5F5F5,
+                  ), // Very light grey for inactive track
                 );
               } catch (e) {
+                // Fallback if provider is not available
                 return Switch(
                   value: true,
-                  onChanged: (newValue) {},
+                  onChanged: (newValue) {
+                    print('ProfileProvider not available: $e');
+                  },
                   activeThumbColor: const Color(0xFF66BB6A),
                   inactiveThumbColor: const Color(0xFFE0E0E0),
                   inactiveTrackColor: const Color(0xFFF5F5F5),

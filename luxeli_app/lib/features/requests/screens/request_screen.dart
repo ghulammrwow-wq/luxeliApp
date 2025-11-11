@@ -39,9 +39,14 @@ class RequestScreen extends StatelessWidget {
                       ),
                       child: Consumer<RequestProvider>(
                         builder: (context, provider, child) {
+                          if (provider.errorMessage != null) {
+                            return _buildErrorState(provider);
+                          }
+
                           if (!provider.hasRequests) {
                             return RequestEmptyState();
                           }
+
                           return RequestList();
                         },
                       ),
@@ -51,8 +56,6 @@ class RequestScreen extends StatelessWidget {
               ],
             ),
           ),
-
-          // Filter Modal
           Consumer<RequestProvider>(
             builder: (context, provider, child) {
               if (provider.showFilterModal) {
@@ -60,6 +63,46 @@ class RequestScreen extends StatelessWidget {
               }
               return SizedBox.shrink();
             },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildErrorState(RequestProvider provider) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            provider.errorMessage!,
+            style: TextStyle(
+              fontFamily: 'Fustat',
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              color: Color(0xFF212121).withValues(alpha: 0.6),
+            ),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 16),
+          GestureDetector(
+            onTap: provider.loadRequestsFromAPI,
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              decoration: BoxDecoration(
+                color: Color(0xFF01286B),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                'Retry',
+                style: TextStyle(
+                  fontFamily: 'Fustat',
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
+                ),
+              ),
+            ),
           ),
         ],
       ),

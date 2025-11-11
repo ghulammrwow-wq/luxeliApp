@@ -9,8 +9,9 @@ class SupportScreen extends StatelessWidget {
   static const double horizontalPadding = 22.0;
   static const double sheetRadius = 28.0;
   static const Color sheetBorder = Color(0xFFF0F1F3);
+  static const Color iconBg = Color(0xFFF6F7F8);
   static const Color labelGray = Color(0xFF6B6F73);
-  static const double cardHeight = 56.0;
+  static const double cardHeight = 64.0;
   static const Color navyOverlay = Color.fromRGBO(6, 51, 106, 0.25);
   void _copyAndShow(BuildContext context, String text) async {
     await Clipboard.setData(ClipboardData(text: text));
@@ -30,17 +31,21 @@ class SupportScreen extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 40,
-            height: 40,
+            width: 52,
+            height: 52,
             margin: const EdgeInsets.only(right: 12),
+            decoration: BoxDecoration(
+              color: iconBg,
+              borderRadius: BorderRadius.circular(12),
+            ),
             alignment: Alignment.center,
-            child: Icon(icon, size: 16, color: const Color(0xFF4C5054)),
+            child: Icon(icon, size: 20, color: const Color(0xFF4C5054)),
           ),
           Expanded(
             child: Text(
               text,
               style: const TextStyle(
-                fontSize: 14,
+                fontSize: 16,
                 fontWeight: FontWeight.w600,
                 color: Colors.black87,
               ),
@@ -55,7 +60,7 @@ class SupportScreen extends StatelessWidget {
             ),
             child: const Text(
               'Copy',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
             ),
           ),
         ],
@@ -111,7 +116,7 @@ class SupportScreen extends StatelessWidget {
                             child: Text(
                               'Support',
                               style: TextStyle(
-                                fontSize: 18,
+                                fontSize: 20,
                                 fontWeight: FontWeight.w800,
                                 color: Colors.black,
                               ),
@@ -128,7 +133,7 @@ class SupportScreen extends StatelessWidget {
 
                             child: const Icon(
                               Icons.close,
-                              size: 16,
+                              size: 18,
                               color: Color(0xFF8A9096),
                             ),
                           ),
@@ -148,7 +153,7 @@ class SupportScreen extends StatelessWidget {
                             _infoRow(ctx, Icons.phone, '+212/56486234'),
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 8),
                     Container(
                       width: double.infinity,
                       decoration: BoxDecoration(

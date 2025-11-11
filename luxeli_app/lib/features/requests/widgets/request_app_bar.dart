@@ -11,9 +11,7 @@ class RequestAppBar extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       child: Column(
         children: [
-          SizedBox(height: 8),
-
-          // Title and Filter Row
+          SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -26,8 +24,6 @@ class RequestAppBar extends StatelessWidget {
                   color: Colors.white,
                 ),
               ),
-
-              // Filter Button
               GestureDetector(
                 onTap: () {
                   context.read<RequestProvider>().toggleFilterModal();

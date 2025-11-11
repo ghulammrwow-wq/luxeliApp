@@ -17,7 +17,6 @@ class RequestList extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Today Section
                 if (provider.todayRequests.isNotEmpty) ...[
                   Text(
                     'Today',
@@ -32,13 +31,14 @@ class RequestList extends StatelessWidget {
                   ...provider.todayRequests.map((request) {
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 12),
-                      child: RequestCard(request: request),
+                      child: RequestCard(
+                        key: ValueKey(request.id),
+                        request: request,
+                      ),
                     );
                   }),
                   SizedBox(height: 20),
                 ],
-
-                // Yesterday Section
                 if (provider.yesterdayRequests.isNotEmpty) ...[
                   Text(
                     'Yesterday',
@@ -53,7 +53,10 @@ class RequestList extends StatelessWidget {
                   ...provider.yesterdayRequests.map((request) {
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 12),
-                      child: RequestCard(request: request),
+                      child: RequestCard(
+                        key: ValueKey(request.id),
+                        request: request,
+                      ),
                     );
                   }),
                 ],

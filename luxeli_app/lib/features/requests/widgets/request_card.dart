@@ -11,60 +11,83 @@ class RequestCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final details = request.getDetailsMap();
+    final firstDetailKey = details.isNotEmpty ? details.keys.first : 'Date';
+    final firstDetailValue = details.isNotEmpty ? details.values.first : '';
+
     return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color.fromARGB(255, 212, 218, 221), Color(0xFF56C6FF)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Container(
-        margin: EdgeInsets.all(1), // Inner margin to show the gradient border
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(10), // Slightly smaller radius
-          border: Border.all(color: Color(0xFFE8E8E8), width: 1),
-        ),
-        child: Padding(
-          padding: EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Header Row
-              Row(
-                children: [
-                  // Icon
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: _getIconBackgroundColor(),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(_getIcon(), size: 20, color: _getIconColor()),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
+      child: Padding(
+        padding: EdgeInsets.all(8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: _getIconBackgroundColor(),
+                    shape: BoxShape.circle,
                   ),
-
-                  SizedBox(width: 12),
-
-                  // Title and ID
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Icon(_getIcon(), size: 20, color: _getIconColor()),
+                ),
+                SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        request.typeText,
+                        style: TextStyle(
+                          fontFamily: 'Fustat',
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black,
+                        ),
+                      ),
+                      SizedBox(height: 2),
+                      Text(
+                        'ID : ${request.id}',
+                        style: TextStyle(
+                          fontFamily: 'Fustat',
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                          color: Colors.black.withValues(alpha: 0.6),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: _getStatusBackgroundColor(),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(
+                    request.statusText,
+                    style: TextStyle(
+                      fontFamily: 'Fustat',
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: _getStatusTextColor(),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 16),
+            Row(
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
                       children: [
                         Text(
-                          request.typeText,
-                          style: TextStyle(
-                            fontFamily: 'Fustat',
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.black,
-                          ),
-                        ),
-                        SizedBox(height: 2),
-                        Text(
-                          'ID : ${request.id}',
+                          DateFormat('MMM').format(request.date),
                           style: TextStyle(
                             fontFamily: 'Fustat',
                             fontSize: 12,
@@ -72,145 +95,85 @@ class RequestCard extends StatelessWidget {
                             color: Colors.black.withValues(alpha: 0.6),
                           ),
                         ),
+                        SizedBox(width: 25),
+                        Text(
+                          firstDetailKey,
+                          style: TextStyle(
+                            fontFamily: 'Fustat',
+                            fontSize: 10,
+                            fontWeight: FontWeight.w400,
+                            color: Colors.black.withValues(alpha: 0.6),
+                          ),
+                        ),
                       ],
                     ),
-                  ),
-
-                  // Status Badge
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: _getStatusBackgroundColor(),
-                      borderRadius: BorderRadius.circular(4),
+                    SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Text(
+                          DateFormat('dd').format(request.date),
+                          style: TextStyle(
+                            fontFamily: 'Fustat',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black,
+                          ),
+                        ),
+                        SizedBox(width: 30),
+                        Text(
+                          'Request type',
+                          style: TextStyle(
+                            fontFamily: 'Fustat',
+                            fontSize: 10,
+                            fontWeight: FontWeight.w400,
+                            color: Colors.black.withValues(alpha: 0.6),
+                          ),
+                        ),
+                      ],
                     ),
-                    child: Text(
-                      request.statusText,
-                      style: TextStyle(
-                        fontFamily: 'Fustat',
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: _getStatusTextColor(),
+                  ],
+                ),
+                SizedBox(width: 40),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        DateFormat('dd/MM/yyyy HH:mm a').format(request.date),
+                        style: TextStyle(
+                          fontFamily: 'Fustat',
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                          color: Colors.black.withValues(alpha: 0.6),
+                        ),
                       ),
-                    ),
+                      SizedBox(height: 4),
+                      Text(
+                        firstDetailValue,
+                        style: TextStyle(
+                          fontFamily: 'Fustat',
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-
-              SizedBox(height: 16),
-
-              // Details Grid
-              Row(
-                children: [
-                  // Date Column
-                  _buildDateColumn(),
-
-                  SizedBox(width: 40),
-
-                  // Details Column
-                  Expanded(child: _buildDetailsColumn()),
-                ],
-              ),
-
-              SizedBox(height: 16),
-
-              // Action Buttons
-              _buildActionButtons(context),
-            ],
-          ),
+                ),
+              ],
+            ),
+            SizedBox(height: 16),
+            _buildActionButtons(context),
+            Divider(height: 16, thickness: 1, color: Color(0xFFE0E0E0)),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildDateColumn() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Date',
-          style: TextStyle(
-            fontFamily: 'Fustat',
-            fontSize: 12,
-            fontWeight: FontWeight.w400,
-            color: Colors.black.withValues(alpha: 0.6),
-          ),
-        ),
-        SizedBox(height: 4),
-        Text(
-          DateFormat('dd/MM/yyyy HH:mm a').format(request.date),
-          style: TextStyle(
-            fontFamily: 'Fustat',
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: Colors.black,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildDetailsColumn() {
-    final details = _getRequestDetails();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: details.entries.map((entry) {
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Text(
-                entry.key,
-                style: TextStyle(
-                  fontFamily: 'Fustat',
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
-                  color: Colors.black.withValues(alpha: 0.6),
-                ),
-              ),
-              SizedBox(width: 40),
-              Text(
-                entry.value,
-                style: TextStyle(
-                  fontFamily: 'Fustat',
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black,
-                ),
-              ),
-            ],
-          ),
-        );
-      }).toList(),
-    );
-  }
-
-  Map<String, String> _getRequestDetails() {
-    switch (request.type) {
-      case RequestType.housekeeping:
-        return {
-          'Request type': request.requestTypeDetail ?? 'Standard cleaning',
-        };
-      case RequestType.laundry:
-        return {
-          'Service': request.service ?? 'Standard wash',
-          'Items': 'x${request.itemCount ?? 0}',
-        };
-      case RequestType.delivery:
-        return {
-          'Pick up': request.pickupLocation ?? 'Room',
-          'Items': 'x${request.itemCount ?? 0}',
-        };
-      default:
-        return {};
-    }
-  }
-
   Widget _buildActionButtons(BuildContext context) {
     return Row(
       children: [
-        // View Details Button
         Expanded(
           child: GestureDetector(
             onTap: () {
@@ -237,8 +200,6 @@ class RequestCard extends StatelessWidget {
             ),
           ),
         ),
-
-        // Cancel Button (only for pending requests)
         if (request.status == RequestStatus.pending) ...[
           SizedBox(width: 12),
           Expanded(

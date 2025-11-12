@@ -25,11 +25,8 @@ class ScanResult {
         final cleanData = qrData.trim();
         final dataMap = _parseJsonString(cleanData);
         
-        // Check for required fields
+        // Check for required fields (removed roomNumber requirement)
         final missingFields = <String>[];
-        if (!dataMap.containsKey('roomNumber') || dataMap['roomNumber']!.isEmpty || dataMap['roomNumber'] == 'Unknown') {
-          missingFields.add('Room Number');
-        }
         if (!dataMap.containsKey('checkIn') || dataMap['checkIn']!.isEmpty || dataMap['checkIn'] == 'Unknown') {
           missingFields.add('Check-in Date');
         }
@@ -141,11 +138,8 @@ class ScanResult {
       }
     }
     
-    // Check for required fields in key-value format
+    // Check for required fields in key-value format (removed room requirement)
     final missingFields = <String>[];
-    if (!dataMap.containsKey('room') || dataMap['room']!.isEmpty || dataMap['room'] == 'Unknown') {
-      missingFields.add('Room Number');
-    }
     if (!dataMap.containsKey('checkin') || dataMap['checkin']!.isEmpty || dataMap['checkin'] == 'Unknown') {
       missingFields.add('Check-in Date');
     }
@@ -194,13 +188,10 @@ class ScanResult {
     );
   }
   
-  // Method to get missing fields message
+  // Method to get missing fields message (removed roomNumber requirement)
   String getMissingFieldsMessage() {
     final missingFields = <String>[];
     
-    if (roomNumber == 'Unknown' || roomNumber.isEmpty) {
-      missingFields.add('Room Number');
-    }
     if (checkIn == 'Unknown' || checkIn.isEmpty) {
       missingFields.add('Check-in Date');
     }

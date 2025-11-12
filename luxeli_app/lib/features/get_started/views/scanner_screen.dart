@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:camera/camera.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import '../providers/app_provider.dart';
 import '../providers/scanner_provider.dart';
 import '../widgets/scanner_frame.dart';
@@ -13,63 +13,25 @@ class ScannerScreen extends StatefulWidget {
 }
 
 class _ScannerScreenState extends State<ScannerScreen> {
-  CameraController? _controller;
-  List<CameraDescription>? _cameras;
-  bool _cameraInitialized = false;
+  bool _isScanning = false; // Track scanning state
 
   @override
   void initState() {
     super.initState();
-    _initializeCamera();
-  }
-
-  Future<void> _initializeCamera() async {
-    try {
-      _cameras = await availableCameras();
-      if (_cameras != null && _cameras!.isNotEmpty) {
-        _controller = CameraController(
-          _cameras![0], // Use the first camera (usually back camera)
-          ResolutionPreset.medium,
-        );
-        
-        await _controller!.initialize();
-        setState(() {
-          _cameraInitialized = true;
-        });
-      }
-    } catch (e) {
-      print('Error initializing camera: $e');
-      setState(() {
-        _cameraInitialized = true;
-      });
-    }
   }
 
   Future<void> _startBarcodeScanning() async {
-    if (_controller == null) return;
+    if (_isScanning) return;
     
     final scannerProvider = context.read<ScannerProvider>();
     scannerProvider.setScanning(true);
-    
-    // In a real implementation, we would start the barcode scanner here
-    // For now, we'll keep the existing simulation
-    Future.delayed(Duration(seconds: 2), () {
-      if (mounted) {
-        // Simulate successful scan with the new data format
-        scannerProvider.setScannedData(
-          '{"roomNumber":"#02","resident":"hashmi","residentPhoneNo":"","checkIn":"12 déc. 2010, 12:33","checkOut":"12 déc. 2020, 00:11"}'
-        );
-        // Simulate processing delay
-        Future.delayed(Duration(milliseconds: 500), () {
-          scannerProvider.triggerScanCompletion();
-        });
-      }
+    setState(() {
+      _isScanning = true;
     });
   }
 
   @override
   void dispose() {
-    _controller?.dispose();
     super.dispose();
   }
 
@@ -89,12 +51,30 @@ class _ScannerScreenState extends State<ScannerScreen> {
 
             return Stack(
               children: [
-                // Camera view or mock view
-                _cameraInitialized 
-                  ? (_controller != null && _controller!.value.isInitialized
-                      ? CameraPreview(_controller!)
-                      : _buildMockCameraView())
-                  : _buildMockCameraView(),
+                // Background (camera view will be shown when scanning)
+                Container(
+                  width: double.infinity,
+                  height: double.infinity,
+                  color: Colors.black,
+                  child: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.camera_alt, size: 100, color: Colors.white38),
+                        SizedBox(height: 20),
+                        Text(
+                          'Press scan button to start',
+                          style: TextStyle(color: Colors.white70, fontSize: 24),
+                        ),
+                        SizedBox(height: 10),
+                        Text(
+                          'Camera will activate when scanning',
+                          style: TextStyle(color: Colors.white54, fontSize: 16),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
                 
                 // Scanner frame overlay (centered)
                 Center(child: ScannerFrame()),
@@ -111,8 +91,12 @@ class _ScannerScreenState extends State<ScannerScreen> {
                   _buildErrorOverlay(scannerProvider),
 
                 // Scan button (only show when not scanning)
-                if (!scannerProvider.isScanning)
+                if (!_isScanning)
                   _buildScanButton(scannerProvider),
+
+                // QR Scanner overlay (only visible when scanning)
+                if (_isScanning)
+                  _buildQRScannerOverlay(scannerProvider),
 
                 // Bottom section
                 _buildBottomSection(),
@@ -120,6 +104,35 @@ class _ScannerScreenState extends State<ScannerScreen> {
             );
           },
         ),
+      ),
+    );
+  }
+
+  Widget _buildQRScannerOverlay(ScannerProvider scannerProvider) {
+    return Positioned.fill(
+      child: MobileScanner(
+        fit: BoxFit.cover,
+        onDetect: (capture) {
+          if (!_isScanning) return; // Prevent multiple scans
+          
+          final List<Barcode> barcodes = capture.barcodes;
+          if (barcodes.isNotEmpty) {
+            final String? code = barcodes.first.rawValue;
+            if (code != null) {
+              setState(() {
+                _isScanning = false;
+              });
+              
+              // Process the scanned data
+              scannerProvider.setScannedData(code);
+              
+              // Trigger completion after a short delay
+              Future.delayed(Duration(milliseconds: 500), () {
+                scannerProvider.triggerScanCompletion();
+              });
+            }
+          }
+        },
       ),
     );
   }
@@ -216,10 +229,16 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 TextButton(
                   onPressed: () {
                     context.read<ScannerProvider>().retryScan();
+                    setState(() {
+                      _isScanning = false;
+                    });
                   },
                   child: Text(
                     'Try Again',
-                    style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ],
@@ -257,32 +276,6 @@ class _ScannerScreenState extends State<ScannerScreen> {
               _startBarcodeScanning();
             },
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildMockCameraView() {
-    return Container(
-      width: double.infinity,
-      height: double.infinity,
-      color: Colors.brown,
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.camera_alt, size: 100, color: Colors.white38),
-            SizedBox(height: 20),
-            Text(
-              'Camera Initializing...',
-              style: TextStyle(color: Colors.white70, fontSize: 24),
-            ),
-            SizedBox(height: 10),
-            Text(
-              'Please wait while we access your camera',
-              style: TextStyle(color: Colors.white54, fontSize: 16),
-            ),
-          ],
         ),
       ),
     );

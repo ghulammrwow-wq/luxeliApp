@@ -53,6 +53,10 @@ dependencies:
   
   # Camera package for QR scanning
   camera: ^0.10.6
+  
+  # Mobile scanner package for QR code scanning
+  mobile_scanner: ^5.2.3
+  
 
 dev_dependencies:
   flutter_test:

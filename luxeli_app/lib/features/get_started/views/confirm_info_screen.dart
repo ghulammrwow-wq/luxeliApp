@@ -145,37 +145,59 @@ class ConfirmInfoScreen extends StatelessWidget {
           builder: (context, scannerProvider, child) {
             // Get the parsed data from the provider
             final parsedData = scannerProvider.getParsedData();
-            
+
             if (parsedData == null || parsedData.isEmpty) {
               return Column(
                 children: [
                   _infoLine(Icons.person_outline, 'Full Name', 'Unknown Guest'),
-                  const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
+                  const Divider(
+                    height: 8,
+                    thickness: 1,
+                    color: Color(0xFFF1F2F3),
+                  ),
                   _infoLine(Icons.phone, 'Phone Number', 'Unknown'),
-                  const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
+                  const Divider(
+                    height: 8,
+                    thickness: 1,
+                    color: Color(0xFFF1F2F3),
+                  ),
                   _infoLine(Icons.meeting_room, 'Room Number', 'Unknown'),
-                  const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
+                  const Divider(
+                    height: 8,
+                    thickness: 1,
+                    color: Color(0xFFF1F2F3),
+                  ),
                   _infoLine(Icons.calendar_today, 'Check In', 'Unknown'),
-                  const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
+                  const Divider(
+                    height: 8,
+                    thickness: 1,
+                    color: Color(0xFFF1F2F3),
+                  ),
                   _infoLine(Icons.calendar_today, 'Check Out', 'Unknown'),
                 ],
               );
             }
-            
+
             // Create a list of widgets for each key-value pair
             final List<Widget> infoWidgets = [];
-            
+
             // Add each key-value pair to the list
             parsedData.forEach((key, value) {
               if (infoWidgets.isNotEmpty) {
                 // Add divider before each item except the first one
-                infoWidgets.add(const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)));
+                infoWidgets.add(
+                  const Divider(
+                    height: 8,
+                    thickness: 1,
+                    color: Color(0xFFF1F2F3),
+                  ),
+                );
               }
-              
+
               // Map common keys to appropriate labels and icons
               IconData? icon;
               String label;
-              
+
               switch (key) {
                 case 'resident':
                   icon = Icons.person_outline;
@@ -206,14 +228,14 @@ class ConfirmInfoScreen extends StatelessWidget {
                   icon = null;
                   label = key; // Use the key as label for unknown fields
               }
-              
+
               if (icon != null) {
                 infoWidgets.add(_infoLine(icon, label, value));
               } else {
                 infoWidgets.add(_infoLineNoIcon(label, value));
               }
             });
-            
+
             return Column(children: infoWidgets);
           },
         ),

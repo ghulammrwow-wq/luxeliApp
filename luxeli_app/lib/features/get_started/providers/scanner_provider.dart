@@ -24,9 +24,9 @@ class ScannerProvider extends ChangeNotifier {
     try {
       // Store the raw JSON data
       _rawScannedData = jsonData;
-      
+
       _scanResult = ScanResult.fromQrData(jsonData);
-      
+
       // Check if there are missing required fields
       final missingFieldsMessage = _scanResult!.getMissingFieldsMessage();
       if (missingFieldsMessage.isNotEmpty) {
@@ -66,30 +66,33 @@ class ScannerProvider extends ChangeNotifier {
     _rawScannedData = null; // Clear raw data too
     notifyListeners();
   }
-  
+
   // Method to get parsed data as a map
   Map<String, String>? getParsedData() {
     if (_rawScannedData == null) return null;
-    
+
     try {
       // Parse the JSON data and return as a map
       final dataMap = <String, String>{};
-      
+
       // Remove the outer braces
-      final content = _rawScannedData!.substring(1, _rawScannedData!.length - 1);
-      
+      final content = _rawScannedData!.substring(
+        1,
+        _rawScannedData!.length - 1,
+      );
+
       // Split by comma but be careful about commas in values
       final pairs = <String>[];
       var currentPair = '';
       var inQuotes = false;
-      
+
       for (var i = 0; i < content.length; i++) {
         final char = content[i];
-        
+
         if (char == '"' && (i == 0 || content[i - 1] != '\\')) {
           inQuotes = !inQuotes;
         }
-        
+
         if (char == ',' && !inQuotes) {
           pairs.add(currentPair);
           currentPair = '';
@@ -97,18 +100,18 @@ class ScannerProvider extends ChangeNotifier {
           currentPair += char;
         }
       }
-      
+
       if (currentPair.isNotEmpty) {
         pairs.add(currentPair);
       }
-      
+
       // Now parse each key-value pair
       for (final pair in pairs) {
         final colonIndex = pair.indexOf(':');
         if (colonIndex != -1) {
           var key = pair.substring(0, colonIndex).trim();
           var value = pair.substring(colonIndex + 1).trim();
-          
+
           // Remove quotes if present
           if (key.startsWith('"') && key.endsWith('"')) {
             key = key.substring(1, key.length - 1);
@@ -116,11 +119,11 @@ class ScannerProvider extends ChangeNotifier {
           if (value.startsWith('"') && value.endsWith('"')) {
             value = value.substring(1, value.length - 1);
           }
-          
+
           dataMap[key] = value;
         }
       }
-      
+
       return dataMap;
     } catch (e) {
       return null;

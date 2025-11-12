@@ -13,20 +13,13 @@ class ScannerScreen extends StatefulWidget {
 }
 
 class _ScannerScreenState extends State<ScannerScreen> {
-  bool _isScanning = false; // Track scanning state
-
   @override
   void initState() {
     super.initState();
-  }
-
-  Future<void> _startBarcodeScanning() async {
-    if (_isScanning) return;
-    
-    final scannerProvider = context.read<ScannerProvider>();
-    scannerProvider.setScanning(true);
-    setState(() {
-      _isScanning = true;
+    // Activate scanning immediately when screen loads
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final scannerProvider = context.read<ScannerProvider>();
+      scannerProvider.setScanning(true);
     });
   }
 
@@ -51,30 +44,8 @@ class _ScannerScreenState extends State<ScannerScreen> {
 
             return Stack(
               children: [
-                // Background (camera view will be shown when scanning)
-                Container(
-                  width: double.infinity,
-                  height: double.infinity,
-                  color: Colors.black,
-                  child: Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.camera_alt, size: 100, color: Colors.white38),
-                        SizedBox(height: 20),
-                        Text(
-                          'Press scan button to start',
-                          style: TextStyle(color: Colors.white70, fontSize: 24),
-                        ),
-                        SizedBox(height: 10),
-                        Text(
-                          'Camera will activate when scanning',
-                          style: TextStyle(color: Colors.white54, fontSize: 16),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                // Camera view is always active
+                _buildQRScannerOverlay(scannerProvider),
                 
                 // Scanner frame overlay (centered)
                 Center(child: ScannerFrame()),
@@ -83,20 +54,12 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 _buildTopBar(context),
 
                 // Status information overlay (positioned within the scanner frame)
-                if (scannerProvider.scanResult != null && !scannerProvider.isScanning)
+                if (scannerProvider.scanResult != null)
                   _buildStatusOverlay(scannerProvider),
 
                 // Error message overlay (positioned within the scanner frame)
                 if (scannerProvider.errorMessage != null)
                   _buildErrorOverlay(scannerProvider),
-
-                // Scan button (only show when not scanning)
-                if (!_isScanning)
-                  _buildScanButton(scannerProvider),
-
-                // QR Scanner overlay (only visible when scanning)
-                if (_isScanning)
-                  _buildQRScannerOverlay(scannerProvider),
 
                 // Bottom section
                 _buildBottomSection(),
@@ -113,23 +76,26 @@ class _ScannerScreenState extends State<ScannerScreen> {
       child: MobileScanner(
         fit: BoxFit.cover,
         onDetect: (capture) {
-          if (!_isScanning) return; // Prevent multiple scans
+          // Only process if we're in scanning mode
+          if (!scannerProvider.isScanning) return;
           
           final List<Barcode> barcodes = capture.barcodes;
           if (barcodes.isNotEmpty) {
             final String? code = barcodes.first.rawValue;
             if (code != null) {
-              setState(() {
-                _isScanning = false;
-              });
-              
               // Process the scanned data
               scannerProvider.setScannedData(code);
               
-              // Trigger completion after a short delay
-              Future.delayed(Duration(milliseconds: 500), () {
-                scannerProvider.triggerScanCompletion();
-              });
+              // Check if we have missing fields
+              if (scannerProvider.errorMessage != null) {
+                // Show error, don't navigate
+                scannerProvider.setScanning(false); // Stop scanning to show error
+              } else {
+                // Trigger completion after a short delay
+                Future.delayed(Duration(milliseconds: 500), () {
+                  scannerProvider.triggerScanCompletion();
+                });
+              }
             }
           }
         },
@@ -229,8 +195,10 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 TextButton(
                   onPressed: () {
                     context.read<ScannerProvider>().retryScan();
-                    setState(() {
-                      _isScanning = false;
+                    // Re-enable scanning
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      final scannerProvider = context.read<ScannerProvider>();
+                      scannerProvider.setScanning(true);
                     });
                   },
                   child: Text(
@@ -244,38 +212,6 @@ class _ScannerScreenState extends State<ScannerScreen> {
               ],
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildScanButton(ScannerProvider scannerProvider) {
-    return Positioned(
-      bottom: 100,
-      left: 0,
-      right: 0,
-      child: Center(
-        child: Container(
-          width: 60,
-          height: 60,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            shape: BoxShape.circle,
-            border: Border.all(color: Colors.white, width: 2),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black26,
-                blurRadius: 8,
-                offset: Offset(0, 2),
-              ),
-            ],
-          ),
-          child: IconButton(
-            icon: Icon(Icons.crop_free, color: Colors.black),
-            onPressed: () {
-              _startBarcodeScanning();
-            },
-          ),
         ),
       ),
     );

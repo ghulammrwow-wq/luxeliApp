@@ -24,13 +24,17 @@ class ScanResult {
       if (qrData.startsWith('{') && qrData.endsWith('}')) {
         final cleanData = qrData.trim();
         final dataMap = _parseJsonString(cleanData);
-        
+
         // Check for required fields (removed roomNumber requirement)
         final missingFields = <String>[];
-        if (!dataMap.containsKey('checkIn') || dataMap['checkIn']!.isEmpty || dataMap['checkIn'] == 'Unknown') {
+        if (!dataMap.containsKey('checkIn') ||
+            dataMap['checkIn']!.isEmpty ||
+            dataMap['checkIn'] == 'Unknown') {
           missingFields.add('Check-in Date');
         }
-        if (!dataMap.containsKey('checkOut') || dataMap['checkOut']!.isEmpty || dataMap['checkOut'] == 'Unknown') {
+        if (!dataMap.containsKey('checkOut') ||
+            dataMap['checkOut']!.isEmpty ||
+            dataMap['checkOut'] == 'Unknown') {
           missingFields.add('Check-out Date');
         }
 
@@ -77,23 +81,23 @@ class ScanResult {
 
   static Map<String, String> _parseJsonString(String json) {
     final result = <String, String>{};
-    
+
     // Remove the outer braces
     final content = json.substring(1, json.length - 1);
-    
+
     // Split by comma but be careful about commas in values
     // We need to handle this more carefully
     final pairs = <String>[];
     var currentPair = '';
     var inQuotes = false;
-    
+
     for (var i = 0; i < content.length; i++) {
       final char = content[i];
-      
+
       if (char == '"' && (i == 0 || content[i - 1] != '\\')) {
         inQuotes = !inQuotes;
       }
-      
+
       if (char == ',' && !inQuotes) {
         pairs.add(currentPair);
         currentPair = '';
@@ -101,18 +105,18 @@ class ScanResult {
         currentPair += char;
       }
     }
-    
+
     if (currentPair.isNotEmpty) {
       pairs.add(currentPair);
     }
-    
+
     // Now parse each key-value pair
     for (final pair in pairs) {
       final colonIndex = pair.indexOf(':');
       if (colonIndex != -1) {
         var key = pair.substring(0, colonIndex).trim();
         var value = pair.substring(colonIndex + 1).trim();
-        
+
         // Remove quotes if present
         if (key.startsWith('"') && key.endsWith('"')) {
           key = key.substring(1, key.length - 1);
@@ -120,11 +124,11 @@ class ScanResult {
         if (value.startsWith('"') && value.endsWith('"')) {
           value = value.substring(1, value.length - 1);
         }
-        
+
         result[key] = value;
       }
     }
-    
+
     return result;
   }
 
@@ -137,18 +141,23 @@ class ScanResult {
         dataMap[parts[0].trim()] = parts[1].trim();
       }
     }
-    
+
     // Check for required fields in key-value format (removed room requirement)
     final missingFields = <String>[];
-    if (!dataMap.containsKey('checkin') || dataMap['checkin']!.isEmpty || dataMap['checkin'] == 'Unknown') {
+    if (!dataMap.containsKey('checkin') ||
+        dataMap['checkin']!.isEmpty ||
+        dataMap['checkin'] == 'Unknown') {
       missingFields.add('Check-in Date');
     }
-    if (!dataMap.containsKey('checkout') || dataMap['checkout']!.isEmpty || dataMap['checkout'] == 'Unknown') {
+    if (!dataMap.containsKey('checkout') ||
+        dataMap['checkout']!.isEmpty ||
+        dataMap['checkout'] == 'Unknown') {
       missingFields.add('Check-out Date');
     }
 
     final status = dataMap['status'] ?? 'unassigned';
-    final isAssigned = status.toLowerCase() == 'assigned' && missingFields.isEmpty;
+    final isAssigned =
+        status.toLowerCase() == 'assigned' && missingFields.isEmpty;
 
     return ScanResult(
       id: dataMap['id'] ?? 'Unknown',
@@ -187,18 +196,18 @@ class ScanResult {
       isAssigned: false,
     );
   }
-  
+
   // Method to get missing fields message (removed roomNumber requirement)
   String getMissingFieldsMessage() {
     final missingFields = <String>[];
-    
+
     if (checkIn == 'Unknown' || checkIn.isEmpty) {
       missingFields.add('Check-in Date');
     }
     if (checkOut == 'Unknown' || checkOut.isEmpty) {
       missingFields.add('Check-out Date');
     }
-    
+
     if (missingFields.isEmpty) {
       return '';
     } else if (missingFields.length == 1) {

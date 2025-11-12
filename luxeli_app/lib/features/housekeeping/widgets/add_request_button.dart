@@ -23,10 +23,13 @@ class AddRequestScreen extends StatelessWidget {
           serviceType: _serviceType.value,
           requestTime: DateTime.now(),
           status: 'Pending',
-          notes: _notes.value.isEmpty ? null : _notes.value, // Pass null if empty
+          notes: _notes.value.isEmpty ? null : _notes.value,
         );
 
-        Provider.of<HousekeepingProvider>(context, listen: false).addRequest(newRequest);
+        Provider.of<HousekeepingProvider>(
+          context,
+          listen: false,
+        ).addRequest(newRequest);
         Navigator.of(context).pop();
       }
     }
@@ -85,7 +88,10 @@ class AddRequestScreen extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 40,
+                      vertical: 16,
+                    ),
                   ),
                   child: const Text(
                     'Submit Request',

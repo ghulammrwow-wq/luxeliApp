@@ -5,7 +5,7 @@ import 'package:luxeli_app/features/requests/screens/request_screen.dart';
 import 'package:luxeli_app/features/support/support_screen.dart';
 import 'package:luxeli_app/features/profile/views/profile_screen.dart';
 import 'package:luxeli_app/features/home/providers/home_provider.dart';
-import 'package:luxeli_app/features/housekeeping/views/housekeeping_screen.dart';
+import 'package:luxeli_app/features/housekeeping/widgets/add_request_options_modal.dart';
 import 'package:luxeli_app/ui_components/widgets/svg_icon.dart';
 
 class MainScreen extends StatelessWidget {

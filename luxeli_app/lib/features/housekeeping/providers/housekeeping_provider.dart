@@ -18,6 +18,4 @@ class HousekeepingProvider with ChangeNotifier {
       notifyListeners();
     }
   }
-
-  // You can add more methods here for filtering, deleting, etc.
 }

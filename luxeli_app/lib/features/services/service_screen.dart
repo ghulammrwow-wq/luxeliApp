@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
-import 'package:luxeli_app/features/housekeeping/views/housekeeping_screen.dart';
 import 'package:luxeli_app/features/delivery/views/delivery_screen.dart';
+import 'package:luxeli_app/features/housekeeping/widgets/add_request_options_modal.dart';
 
 class ServiceScreen extends StatelessWidget {
   final String title;
@@ -112,7 +112,11 @@ class ServiceScreen extends StatelessWidget {
                             ],
                           ),
                           child: Center(
-                            child: Icon(icon, size: 44, color: const Color(0xFF0A3B78)),
+                            child: Icon(
+                              icon,
+                              size: 44,
+                              color: const Color(0xFF0A3B78),
+                            ),
                           ),
                         ),
                       ),
@@ -139,9 +143,19 @@ class ServiceScreen extends StatelessWidget {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: const [
-                            Icon(Icons.shopping_bag_outlined, size: 48, color: Color(0xFF2196F3)),
+                            Icon(
+                              Icons.shopping_bag_outlined,
+                              size: 48,
+                              color: Color(0xFF2196F3),
+                            ),
                             SizedBox(height: 12),
-                            Text('No requests available', style: TextStyle(fontSize: 16, color: Color(0xFF9E9E9E))),
+                            Text(
+                              'No requests available',
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Color(0xFF9E9E9E),
+                              ),
+                            ),
                           ],
                         ),
                       )
@@ -152,24 +166,49 @@ class ServiceScreen extends StatelessWidget {
                           final request = filtered[idx];
                           return Card(
                             margin: const EdgeInsets.symmetric(vertical: 8),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
                             child: Padding(
                               padding: const EdgeInsets.all(12),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text('ID : ${request.id}', style: const TextStyle(fontWeight: FontWeight.bold)),
-                                      Text(request.status, style: const TextStyle(color: Colors.grey)),
+                                      Text(
+                                        'ID : ${request.id}',
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      Text(
+                                        request.status,
+                                        style: const TextStyle(
+                                          color: Colors.grey,
+                                        ),
+                                      ),
                                     ],
                                   ),
                                   const SizedBox(height: 8),
-                                  Text(request.serviceType, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                                  Text(
+                                    request.serviceType,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
                                   const SizedBox(height: 8),
-                                  if (request.items != null && request.items!.isNotEmpty)
-                                    Text('${request.items!.length} items requested', style: const TextStyle(color: Colors.grey)),
+                                  if (request.items != null &&
+                                      request.items!.isNotEmpty)
+                                    Text(
+                                      '${request.items!.length} items requested',
+                                      style: const TextStyle(
+                                        color: Colors.grey,
+                                      ),
+                                    ),
                                 ],
                               ),
                             ),
@@ -222,10 +261,19 @@ class ServiceScreen extends StatelessWidget {
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF0A3B78),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
             padding: const EdgeInsets.symmetric(vertical: 16),
           ),
-          child: const Text('Add new request', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
+          child: const Text(
+            'Add new request',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
         ),
       ),
     );

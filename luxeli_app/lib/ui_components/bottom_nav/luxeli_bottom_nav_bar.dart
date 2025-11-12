@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:luxeli_app/features/housekeeping/views/housekeeping_screen.dart';
 import 'package:luxeli_app/features/home/providers/home_provider.dart';
 import 'package:luxeli_app/ui_components/widgets/svg_icon.dart';
+import 'package:luxeli_app/features/housekeeping/widgets/add_request_options_modal.dart';
 
 class LuxeliBottomNavBar extends StatelessWidget {
   const LuxeliBottomNavBar({super.key});

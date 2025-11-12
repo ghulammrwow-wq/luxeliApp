@@ -124,67 +124,29 @@ class ConfirmInfoScreen extends StatelessWidget {
               return Column(
                 children: [
                   _infoLine(Icons.person_outline, 'Full Name', 'Unknown Guest'),
-                  const Divider(
-                    height: 8,
-                    thickness: 1,
-                    color: Color(0xFFF1F2F3),
-                  ),
+                  const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
                   _infoLine(Icons.phone, 'Phone Number', 'Unknown'),
-                  const Divider(
-                    height: 8,
-                    thickness: 1,
-                    color: Color(0xFFF1F2F3),
-                  ),
+                  const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
+                  _infoLine(Icons.meeting_room, 'Room Number', 'Unknown'),
+                  const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
                   _infoLine(Icons.calendar_today, 'Check In', 'Unknown'),
-                  const Divider(
-                    height: 8,
-                    thickness: 1,
-                    color: Color(0xFFF1F2F3),
-                  ),
+                  const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
                   _infoLine(Icons.calendar_today, 'Check Out', 'Unknown'),
                 ],
               );
             }
-
+            
             return Column(
               children: [
-                _infoLine(
-                  Icons.person_outline,
-                  'Full Name',
-                  scanResult.userName,
-                ),
-                const Divider(
-                  height: 8,
-                  thickness: 1,
-                  color: Color(0xFFF1F2F3),
-                ),
-                _infoLine(
-                  Icons.meeting_room,
-                  'Room Number',
-                  scanResult.roomNumber,
-                ),
-                const Divider(
-                  height: 8,
-                  thickness: 1,
-                  color: Color(0xFFF1F2F3),
-                ),
+                _infoLine(Icons.person_outline, 'Full Name', scanResult.userName),
+                const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
+                _infoLine(Icons.phone, 'Phone Number', scanResult.phoneNumber),
+                const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
+                _infoLine(Icons.meeting_room, 'Room Number', scanResult.roomNumber),
+                const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
                 _infoLine(Icons.calendar_today, 'Check In', scanResult.checkIn),
-                const Divider(
-                  height: 8,
-                  thickness: 1,
-                  color: Color(0xFFF1F2F3),
-                ),
-                _infoLine(
-                  Icons.calendar_today,
-                  'Check Out',
-                  scanResult.checkOut,
-                ),
-                const Divider(
-                  height: 8,
-                  thickness: 1,
-                  color: Color(0xFFF1F2F3),
-                ),
-                _infoLine(Icons.info, 'Status', scanResult.status),
+                const Divider(height: 8, thickness: 1, color: Color(0xFFF1F2F3)),
+                _infoLine(Icons.calendar_today, 'Check Out', scanResult.checkOut),
               ],
             );
           },

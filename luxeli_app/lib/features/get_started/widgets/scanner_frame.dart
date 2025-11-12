@@ -20,7 +20,7 @@ class _ScannerFrameState extends State<ScannerFrame>
       vsync: this,
     )..repeat(reverse: true);
 
-    _animation = Tween<double>(begin: 80, end: 370).animate(_controller);
+    _animation = Tween<double>(begin: 20, end: 270).animate(_controller);
   }
 
   @override
@@ -32,8 +32,8 @@ class _ScannerFrameState extends State<ScannerFrame>
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 450,
-      height: 450,
+      width: 350,
+      height: 350,
       child: Stack(
         children: [
           CustomPaint(size: Size(350, 350), painter: ScannerOverlayPainter()),
@@ -106,7 +106,18 @@ class ScannerOverlayPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()..color = Color(0xFFDADADA).withValues(alpha: 0.25);
-    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), paint);
+
+    // Draw the outer transparent overlay with a hole in the center
+    final rect = Rect.fromLTWH(0, 0, size.width, size.height);
+    final holeRect = Rect.fromLTWH(20, 20, size.width - 40, size.height - 40);
+
+    // Create a path for the overlay with a hole
+    final path = Path()
+      ..addRect(rect)
+      ..addRect(holeRect)
+      ..fillType = PathFillType.evenOdd;
+
+    canvas.drawPath(path, paint);
   }
 
   @override

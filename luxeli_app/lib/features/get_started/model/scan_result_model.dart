@@ -5,6 +5,7 @@ class ScanResult {
   final String roomNumber;
   final String checkIn;
   final String checkOut;
+  final String phoneNumber;
   final bool isAssigned;
 
   ScanResult({
@@ -14,25 +15,51 @@ class ScanResult {
     required this.roomNumber,
     required this.checkIn,
     required this.checkOut,
+    required this.phoneNumber,
     required this.isAssigned,
   });
+
   factory ScanResult.fromQrData(String qrData) {
     try {
       if (qrData.startsWith('{') && qrData.endsWith('}')) {
         final cleanData = qrData.trim();
         final dataMap = _parseJsonString(cleanData);
-        final hasRequiredFields =
-            dataMap.containsKey('roomNumber') &&
-            dataMap.containsKey('checkIn') &&
-            dataMap.containsKey('checkOut');
+        
+        // Check for required fields
+        final missingFields = <String>[];
+        if (!dataMap.containsKey('roomNumber') || dataMap['roomNumber']!.isEmpty || dataMap['roomNumber'] == 'Unknown') {
+          missingFields.add('Room Number');
+        }
+        if (!dataMap.containsKey('checkIn') || dataMap['checkIn']!.isEmpty || dataMap['checkIn'] == 'Unknown') {
+          missingFields.add('Check-in Date');
+        }
+        if (!dataMap.containsKey('checkOut') || dataMap['checkOut']!.isEmpty || dataMap['checkOut'] == 'Unknown') {
+          missingFields.add('Check-out Date');
+        }
+
+        // If any required fields are missing, return an error result
+        if (missingFields.isNotEmpty) {
+          return ScanResult(
+            id: 'MISSING_FIELDS',
+            status: 'incomplete',
+            userName: dataMap['resident'] ?? 'Guest',
+            roomNumber: dataMap['roomNumber'] ?? 'Unknown',
+            checkIn: dataMap['checkIn'] ?? 'Unknown',
+            checkOut: dataMap['checkOut'] ?? 'Unknown',
+            phoneNumber: dataMap['residentPhoneNo'] ?? '',
+            isAssigned: false,
+          );
+        }
+
         return ScanResult(
           id: dataMap['id'] ?? 'SCANNED_DATA',
-          status: hasRequiredFields ? 'assigned' : 'incomplete',
-          userName: dataMap['userName'] ?? 'Guest',
+          status: 'assigned',
+          userName: dataMap['resident'] ?? 'Guest',
           roomNumber: dataMap['roomNumber'] ?? 'Unknown',
           checkIn: dataMap['checkIn'] ?? 'Unknown',
           checkOut: dataMap['checkOut'] ?? 'Unknown',
-          isAssigned: hasRequiredFields,
+          phoneNumber: dataMap['residentPhoneNo'] ?? '',
+          isAssigned: true,
         );
       } else {
         return ScanResult._fromKeyValueString(qrData);
@@ -45,6 +72,7 @@ class ScanResult {
         roomNumber: 'N/A',
         checkIn: 'N/A',
         checkOut: 'N/A',
+        phoneNumber: 'N/A',
         isAssigned: false,
       );
     }
@@ -52,15 +80,54 @@ class ScanResult {
 
   static Map<String, String> _parseJsonString(String json) {
     final result = <String, String>{};
+    
+    // Remove the outer braces
     final content = json.substring(1, json.length - 1);
-    final pairs = content.split('","');
-    for (final pair in pairs) {
-      final cleanPair = pair.replaceAll('"', '');
-      final parts = cleanPair.split(':');
-      if (parts.length == 2) {
-        result[parts[0]] = parts[1];
+    
+    // Split by comma but be careful about commas in values
+    // We need to handle this more carefully
+    final pairs = <String>[];
+    var currentPair = '';
+    var inQuotes = false;
+    
+    for (var i = 0; i < content.length; i++) {
+      final char = content[i];
+      
+      if (char == '"' && (i == 0 || content[i - 1] != '\\')) {
+        inQuotes = !inQuotes;
+      }
+      
+      if (char == ',' && !inQuotes) {
+        pairs.add(currentPair);
+        currentPair = '';
+      } else {
+        currentPair += char;
       }
     }
+    
+    if (currentPair.isNotEmpty) {
+      pairs.add(currentPair);
+    }
+    
+    // Now parse each key-value pair
+    for (final pair in pairs) {
+      final colonIndex = pair.indexOf(':');
+      if (colonIndex != -1) {
+        var key = pair.substring(0, colonIndex).trim();
+        var value = pair.substring(colonIndex + 1).trim();
+        
+        // Remove quotes if present
+        if (key.startsWith('"') && key.endsWith('"')) {
+          key = key.substring(1, key.length - 1);
+        }
+        if (value.startsWith('"') && value.endsWith('"')) {
+          value = value.substring(1, value.length - 1);
+        }
+        
+        result[key] = value;
+      }
+    }
+    
     return result;
   }
 
@@ -73,19 +140,34 @@ class ScanResult {
         dataMap[parts[0].trim()] = parts[1].trim();
       }
     }
+    
+    // Check for required fields in key-value format
+    final missingFields = <String>[];
+    if (!dataMap.containsKey('room') || dataMap['room']!.isEmpty || dataMap['room'] == 'Unknown') {
+      missingFields.add('Room Number');
+    }
+    if (!dataMap.containsKey('checkin') || dataMap['checkin']!.isEmpty || dataMap['checkin'] == 'Unknown') {
+      missingFields.add('Check-in Date');
+    }
+    if (!dataMap.containsKey('checkout') || dataMap['checkout']!.isEmpty || dataMap['checkout'] == 'Unknown') {
+      missingFields.add('Check-out Date');
+    }
+
     final status = dataMap['status'] ?? 'unassigned';
-    final isAssigned = status.toLowerCase() == 'assigned';
+    final isAssigned = status.toLowerCase() == 'assigned' && missingFields.isEmpty;
 
     return ScanResult(
       id: dataMap['id'] ?? 'Unknown',
-      status: status,
-      userName: dataMap['name'] ?? 'Unknown Guest',
+      status: missingFields.isEmpty ? status : 'incomplete',
+      userName: dataMap['name'] ?? 'Guest',
       roomNumber: dataMap['room'] ?? 'Unknown',
       checkIn: dataMap['checkin'] ?? 'Unknown',
       checkOut: dataMap['checkout'] ?? 'Unknown',
+      phoneNumber: dataMap['phone'] ?? '',
       isAssigned: isAssigned,
     );
   }
+
   factory ScanResult.error(String errorMessage) {
     return ScanResult(
       id: 'ERROR',
@@ -94,6 +176,7 @@ class ScanResult {
       roomNumber: 'N/A',
       checkIn: 'N/A',
       checkOut: 'N/A',
+      phoneNumber: 'N/A',
       isAssigned: false,
     );
   }
@@ -106,7 +189,31 @@ class ScanResult {
       roomNumber: 'N/A',
       checkIn: 'N/A',
       checkOut: 'N/A',
+      phoneNumber: 'N/A',
       isAssigned: false,
     );
+  }
+  
+  // Method to get missing fields message
+  String getMissingFieldsMessage() {
+    final missingFields = <String>[];
+    
+    if (roomNumber == 'Unknown' || roomNumber.isEmpty) {
+      missingFields.add('Room Number');
+    }
+    if (checkIn == 'Unknown' || checkIn.isEmpty) {
+      missingFields.add('Check-in Date');
+    }
+    if (checkOut == 'Unknown' || checkOut.isEmpty) {
+      missingFields.add('Check-out Date');
+    }
+    
+    if (missingFields.isEmpty) {
+      return '';
+    } else if (missingFields.length == 1) {
+      return 'Missing required field: ${missingFields[0]}';
+    } else {
+      return 'Missing required fields: ${missingFields.join(', ')}';
+    }
   }
 }

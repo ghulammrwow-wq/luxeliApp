@@ -21,7 +21,7 @@ class HousekeepingTextStyles {
   );
 
   static const TextStyle cleaningTypeTitle = TextStyle(
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: FontWeight.w600,
     color: Color(0xFF333333),
   );

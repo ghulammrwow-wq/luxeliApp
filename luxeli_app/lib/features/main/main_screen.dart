@@ -7,6 +7,7 @@ import 'package:luxeli_app/features/profile/views/profile_screen.dart';
 import 'package:luxeli_app/features/home/providers/home_provider.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/add_request_options_modal.dart';
 import 'package:luxeli_app/ui_components/widgets/svg_icon.dart';
+import 'package:luxeli_app/core/constants/app_icons.dart';
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
@@ -55,16 +56,10 @@ class MainScreen extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
+                _buildNavItem(context, AppIcons.home, 'Home', 0, homeProvider),
                 _buildNavItem(
                   context,
-                  'assets/images/svgicons/home-04.svg',
-                  'Home',
-                  0,
-                  homeProvider,
-                ),
-                _buildNavItem(
-                  context,
-                  'assets/images/svgicons/file-02.svg',
+                  AppIcons.file,
                   'Requests',
                   1,
                   homeProvider,
@@ -72,14 +67,14 @@ class MainScreen extends StatelessWidget {
                 _buildCenterButton(context, homeProvider),
                 _buildNavItem(
                   context,
-                  'assets/images/svgicons/status_error.svg',
+                  AppIcons.statusError,
                   'Support',
                   3,
                   homeProvider,
                 ),
                 _buildNavItem(
                   context,
-                  'assets/images/svgicons/user-circle.svg',
+                  AppIcons.userCircle,
                   'Profile',
                   4,
                   homeProvider,
@@ -156,7 +151,7 @@ class MainScreen extends StatelessWidget {
         ),
         child: Center(
           child: SvgIcon(
-            assetName: 'assets/images/svgicons/menu-square.svg',
+            assetName: AppIcons.menuSquare,
             color: Colors.white,
             size: 24,
           ),

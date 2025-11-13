@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/core/constants/app_icons.dart';
+import 'package:luxeli_app/ui_components/widgets/svg_icon.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
@@ -16,8 +18,6 @@ class HousekeepingList extends StatelessWidget {
         if (requests.isEmpty) {
           return _buildNoRequestsState();
         }
-
-        // Group requests by date
         final Map<String, List<HousekeepingRequest>> groupedRequests = {};
         final now = DateTime.now();
         final today = DateTime(now.year, now.month, now.day);
@@ -40,20 +40,18 @@ class HousekeepingList extends StatelessWidget {
           groupedRequests.putIfAbsent(dateKey, () => []).add(request);
         }
 
-        // Sort keys to display "Today", "Yesterday" first, then chronological
         final sortedKeys = groupedRequests.keys.toList();
         sortedKeys.sort((a, b) {
           if (a == 'Today') return -1;
           if (b == 'Today') return 1;
           if (a == 'Yesterday') return -1;
           if (b == 'Yesterday') return 1;
-          // For other dates, sort descending (most recent first)
           try {
             final dateA = DateFormat('dd/MM/yyyy').parse(a);
             final dateB = DateFormat('dd/MM/yyyy').parse(b);
             return dateB.compareTo(dateA);
           } catch (e) {
-            return 0; // Should not happen if dateKey is always formatted
+            return 0;
           }
         });
 
@@ -98,16 +96,11 @@ class HousekeepingList extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: const Color(0xFFE3F2FD), // Light blue background
+              color: const Color(0xFFE3F2FD),
               shape: BoxShape.circle,
               border: Border.all(color: const Color(0xFFBBDEFB), width: 2),
             ),
-            child: const Icon(
-              Icons
-                  .shopping_bag_outlined, // Or a more specific housekeeping icon
-              size: 40,
-              color: Color(0xFF2196F3), // Blue icon
-            ),
+            child: SvgIcon(assetName: AppIcons.cleaning, size: 40),
           ),
           const SizedBox(height: 16),
           const Text(

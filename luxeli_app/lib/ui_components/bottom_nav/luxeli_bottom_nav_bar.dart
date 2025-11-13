@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/home/providers/home_provider.dart';
 import 'package:luxeli_app/ui_components/widgets/svg_icon.dart';
+import 'package:luxeli_app/core/constants/app_icons.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/add_request_options_modal.dart';
 
 class LuxeliBottomNavBar extends StatelessWidget {
@@ -47,26 +48,26 @@ class LuxeliBottomNavBar extends StatelessWidget {
               children: [
                 _buildNavItem(
                   context,
-                  svgIconAsset: 'assets/images/svgicons/home-04.svg',
+                  svgIconAsset: AppIcons.home,
                   label: 'Home',
                   index: 0,
                 ),
                 _buildNavItem(
                   context,
-                  svgIconAsset: 'assets/images/svgicons/file-02.svg',
+                  svgIconAsset: AppIcons.file,
                   label: 'Requests',
                   index: 1,
                 ),
                 _buildCenterButton(context),
                 _buildNavItem(
                   context,
-                  svgIconAsset: 'assets/images/svgicons/status_error.svg',
+                  svgIconAsset: AppIcons.statusError,
                   label: 'Support',
                   index: 3,
                 ),
                 _buildNavItem(
                   context,
-                  svgIconAsset: 'assets/images/svgicons/user-circle.svg',
+                  svgIconAsset: AppIcons.userCircle,
                   label: 'Profile',
                   index: 4,
                 ),
@@ -184,7 +185,7 @@ class LuxeliBottomNavBar extends StatelessWidget {
                       ],
                     ),
                     child: SvgIcon(
-                      assetName: 'assets/images/svgicons/menu-square.svg',
+                      assetName: AppIcons.menuSquare,
                       size: 24,
                       color: Colors.white,
                     ),

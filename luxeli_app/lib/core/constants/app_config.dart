@@ -11,30 +11,50 @@ class AppConfig {
     required this.environment,
   });
 
+  /// Development Config
   static AppConfig get dev {
     return AppConfig(
       appName: 'Luxeli App - Development',
-      apiUrl: 'https://dev-api.luxeli.com',
+      apiUrl: 'https://luxeli-superadmin.vercel.app',
       debugMode: true,
       environment: 'development',
     );
   }
 
+  /// Staging Config
   static AppConfig get staging {
     return AppConfig(
       appName: 'Luxeli App - Staging',
-      apiUrl: 'https://staging-api.luxeli.com',
+      apiUrl: 'https://luxeli-superadmin.vercel.app',
       debugMode: true,
       environment: 'staging',
     );
   }
 
+  /// Production Config
   static AppConfig get prod {
     return AppConfig(
       appName: 'Luxeli App',
-      apiUrl: 'https://api.luxeli.com',
+      apiUrl: 'https://luxeli-superadmin.vercel.app',
       debugMode: false,
       environment: 'production',
     );
   }
+
+  /// -------------------
+  /// Rooms Endpoints
+  /// -------------------
+  String get rooms => '$apiUrl/api/partner/rooms';
+  String get updateRoomByName => '$apiUrl/api/partner/rooms/update-by-name';
+  String roomById(String id) => '$apiUrl/api/partner/rooms/$id';
+  String roomHistory(String id) => '$apiUrl/api/partner/rooms/$id/history';
+  String roomQrCode(String id) => '$apiUrl/api/partner/rooms/$id/qr-code';
+  String get dailyRoomStats => '$apiUrl/api/partner/rooms/daily-stats';
+  String get weeklyRoomStats => '$apiUrl/api/partner/rooms/weekly-stats';
+
+  /// -------------------
+  /// Guests Endpoints
+  /// -------------------
+  String guestByRoomId(String id) => '$apiUrl/api/partner/guests/by-room/$id';
+  String get guests => '$apiUrl/api/partner/guests';
 }

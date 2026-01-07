@@ -71,7 +71,7 @@ class OnboardingOverlay extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 20),
-                    Image.asset(AppIcons.frame),
+                    Image.asset(AppIcons.file),
                     SizedBox(height: 20),
                     Container(
                       width: 55,

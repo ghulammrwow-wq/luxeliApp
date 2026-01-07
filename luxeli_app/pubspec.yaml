@@ -56,6 +56,9 @@ dependencies:
   
   # Mobile scanner package for QR code scanning
   mobile_scanner: ^5.2.3
+
+  # URL launcher for phone calls and emails
+  url_launcher: ^6.2.4
   
 
 dev_dependencies:

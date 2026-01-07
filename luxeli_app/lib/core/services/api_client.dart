@@ -1,0 +1,219 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import '../constants/app_config.dart';
+import '../utils/app_logger.dart';
+
+/// HTTP client service for making API requests
+class ApiClient {
+  final AppConfig config;
+  String? _authToken;
+
+  ApiClient(this.config);
+
+  /// Set authentication token for API requests
+  void setAuthToken(String token) {
+    _authToken = token;
+  }
+
+  /// Clear authentication token
+  void clearAuthToken() {
+    _authToken = null;
+  }
+
+  /// Get common headers for API requests
+  Map<String, String> _getHeaders({Map<String, String>? additionalHeaders}) {
+    final headers = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    };
+
+    if (_authToken != null) {
+      headers['Authorization'] = 'Bearer $_authToken';
+    }
+
+    if (additionalHeaders != null) {
+      headers.addAll(additionalHeaders);
+    }
+
+    return headers;
+  }
+
+  /// Build full URL from endpoint
+  String _buildUrl(String endpoint) {
+    if (endpoint.startsWith('http')) {
+      return endpoint;
+    }
+    return '${config.apiUrl}$endpoint';
+  }
+
+  /// GET request
+  Future<ApiResponse> get(
+    String endpoint, {
+    Map<String, String>? headers,
+  }) async {
+    try {
+      final url = Uri.parse(_buildUrl(endpoint));
+      AppLogger.log('GET Request: $url');
+
+      final response = await http.get(
+        url,
+        headers: _getHeaders(additionalHeaders: headers),
+      );
+
+      return _handleResponse(response);
+    } catch (e) {
+      AppLogger.logError('GET request failed: $e');
+      return ApiResponse(
+        success: false,
+        statusCode: 0,
+        error: 'Network error: ${e.toString()}',
+      );
+    }
+  }
+
+  /// POST request
+  Future<ApiResponse> post(
+    String endpoint, {
+    Map<String, dynamic>? body,
+    Map<String, String>? headers,
+  }) async {
+    try {
+      final url = Uri.parse(_buildUrl(endpoint));
+      AppLogger.log('POST Request: $url');
+
+      final response = await http.post(
+        url,
+        headers: _getHeaders(additionalHeaders: headers),
+        body: body != null ? jsonEncode(body) : null,
+      );
+
+      return _handleResponse(response);
+    } catch (e) {
+      AppLogger.logError('POST request failed: $e');
+      return ApiResponse(
+        success: false,
+        statusCode: 0,
+        error: 'Network error: ${e.toString()}',
+      );
+    }
+  }
+
+  /// PUT request
+  Future<ApiResponse> put(
+    String endpoint, {
+    Map<String, dynamic>? body,
+    Map<String, String>? headers,
+  }) async {
+    try {
+      final url = Uri.parse(_buildUrl(endpoint));
+      AppLogger.log('PUT Request: $url');
+
+      final response = await http.put(
+        url,
+        headers: _getHeaders(additionalHeaders: headers),
+        body: body != null ? jsonEncode(body) : null,
+      );
+
+      return _handleResponse(response);
+    } catch (e) {
+      AppLogger.logError('PUT request failed: $e');
+      return ApiResponse(
+        success: false,
+        statusCode: 0,
+        error: 'Network error: ${e.toString()}',
+      );
+    }
+  }
+
+  /// DELETE request
+  Future<ApiResponse> delete(
+    String endpoint, {
+    Map<String, String>? headers,
+  }) async {
+    try {
+      final url = Uri.parse(_buildUrl(endpoint));
+      AppLogger.log('DELETE Request: $url');
+
+      final response = await http.delete(
+        url,
+        headers: _getHeaders(additionalHeaders: headers),
+      );
+
+      return _handleResponse(response);
+    } catch (e) {
+      AppLogger.logError('DELETE request failed: $e');
+      return ApiResponse(
+        success: false,
+        statusCode: 0,
+        error: 'Network error: ${e.toString()}',
+      );
+    }
+  }
+
+  /// Handle HTTP response
+  ApiResponse _handleResponse(http.Response response) {
+    AppLogger.log('Response Status: ${response.statusCode}');
+    AppLogger.log('Response Body: ${response.body}');
+
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      // Success response
+      try {
+        final data = response.body.isNotEmpty
+            ? jsonDecode(response.body)
+            : null;
+        return ApiResponse(
+          success: true,
+          statusCode: response.statusCode,
+          data: data,
+        );
+      } catch (e) {
+        return ApiResponse(
+          success: false,
+          statusCode: response.statusCode,
+          error: 'Failed to parse response: ${e.toString()}',
+        );
+      }
+    } else {
+      // Error response
+      String errorMessage =
+          'Request failed with status: ${response.statusCode}';
+
+      try {
+        final errorData = jsonDecode(response.body);
+        if (errorData is Map && errorData.containsKey('message')) {
+          errorMessage = errorData['message'];
+        } else if (errorData is Map && errorData.containsKey('error')) {
+          errorMessage = errorData['error'];
+        }
+      } catch (e) {
+        // Use default error message
+      }
+
+      return ApiResponse(
+        success: false,
+        statusCode: response.statusCode,
+        error: errorMessage,
+      );
+    }
+  }
+}
+
+/// API Response wrapper
+class ApiResponse {
+  final bool success;
+  final int statusCode;
+  final dynamic data;
+  final String? error;
+
+  ApiResponse({
+    required this.success,
+    required this.statusCode,
+    this.data,
+    this.error,
+  });
+
+  @override
+  String toString() {
+    return 'ApiResponse(success: $success, statusCode: $statusCode, data: $data, error: $error)';
+  }
+}

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import '../providers/app_provider.dart';
-import '../providers/scanner_provider.dart';
+import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
+import 'package:luxeli_app/features/scanner/widgets/room_status_card.dart';
+import 'package:luxeli_app/features/scanner/widgets/guest_info_card.dart';
 import '../widgets/scanner_frame.dart';
 
 class ScannerScreen extends StatefulWidget {
@@ -13,18 +14,26 @@ class ScannerScreen extends StatefulWidget {
 }
 
 class _ScannerScreenState extends State<ScannerScreen> {
+  late MobileScannerController _controller;
+
   @override
   void initState() {
     super.initState();
+    _controller = MobileScannerController(
+      detectionSpeed: DetectionSpeed.noDuplicates,
+      facing: CameraFacing.back,
+      torchEnabled: false,
+    );
+
     // Activate scanning immediately when screen loads
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final scannerProvider = context.read<ScannerProvider>();
-      scannerProvider.setScanning(true);
+      context.read<QRScannerProvider>().startScanning();
     });
   }
 
   @override
   void dispose() {
+    _controller.dispose();
     super.dispose();
   }
 
@@ -33,36 +42,21 @@ class _ScannerScreenState extends State<ScannerScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
-        child: Consumer2<GetStartedScreenProvider, ScannerProvider>(
-          builder: (context, appProvider, scannerProvider, child) {
-            if (scannerProvider.shouldNavigateToConfirmation) {
-              scannerProvider.clearNavigationFlag();
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                Navigator.of(context).pushReplacementNamed('/confirmation');
-              });
-            }
-
+        child: Consumer<QRScannerProvider>(
+          builder: (context, provider, child) {
             return Stack(
               children: [
-                // Camera view is always active
-                _buildQRScannerOverlay(scannerProvider),
-                
-                // Scanner frame overlay (centered)
-                Center(child: ScannerFrame()),
+                // 1. Camera Layer (always visible but active mainly during scanning)
+                _buildCameraLayer(context, provider),
 
-                // Top bar
+                // 2. Overlay Layer (Scanner frame, dimming)
+                _buildOverlayLayer(context, provider),
+
+                // 3. Content Layer (Results, Errors, Loading)
+                _buildContentLayer(context, provider),
+
+                // 4. Top Bar
                 _buildTopBar(context),
-
-                // Status information overlay (positioned within the scanner frame)
-                if (scannerProvider.scanResult != null)
-                  _buildStatusOverlay(scannerProvider),
-
-                // Error message overlay (positioned within the scanner frame)
-                if (scannerProvider.errorMessage != null)
-                  _buildErrorOverlay(scannerProvider),
-
-                // Bottom section
-                _buildBottomSection(),
               ],
             );
           },
@@ -71,150 +65,228 @@ class _ScannerScreenState extends State<ScannerScreen> {
     );
   }
 
-  Widget _buildQRScannerOverlay(ScannerProvider scannerProvider) {
-    return Positioned.fill(
-      child: MobileScanner(
-        fit: BoxFit.cover,
-        onDetect: (capture) {
-          // Only process if we're in scanning mode
-          if (!scannerProvider.isScanning) return;
-          
-          final List<Barcode> barcodes = capture.barcodes;
-          if (barcodes.isNotEmpty) {
-            final String? code = barcodes.first.rawValue;
-            if (code != null) {
-              // Process the scanned data
-              scannerProvider.setScannedData(code);
-              
-              // Check if we have missing fields
-              if (scannerProvider.errorMessage != null) {
-                // Show error, don't navigate
-                scannerProvider.setScanning(false); // Stop scanning to show error
-              } else {
-                // Trigger completion after a short delay
-                Future.delayed(Duration(milliseconds: 500), () {
-                  scannerProvider.triggerScanCompletion();
-                });
-              }
-            }
+  Widget _buildCameraLayer(BuildContext context, QRScannerProvider provider) {
+    if (!provider.isScanning && provider.scanStatus != ScanStatus.processing) {
+      // Create a blurred or dimmed effect when not scanning
+      return Container(color: Colors.black);
+    }
+
+    return MobileScanner(
+      controller: _controller,
+      onDetect: (capture) {
+        if (!provider.isScanning) return;
+
+        final List<Barcode> barcodes = capture.barcodes;
+        for (final barcode in barcodes) {
+          if (barcode.rawValue != null) {
+            provider.processQRCode(barcode.rawValue!);
+            break;
           }
-        },
-      ),
+        }
+      },
+      errorBuilder: (context, error, child) {
+        return Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.error, color: Colors.white, size: 40),
+              const SizedBox(height: 16),
+              Text(
+                'Camera Error: ${error.errorCode}',
+                style: const TextStyle(color: Colors.white),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
-  Widget _buildStatusOverlay(ScannerProvider scannerProvider) {
-    final scanResult = scannerProvider.scanResult!;
-    return Positioned(
-      top: 100, // Adjusted positioning
-      left: 40, // Adjusted positioning
-      right: 40, // Adjusted positioning
-      child: Container(
-        padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white70,
-          borderRadius: BorderRadius.circular(12),
-        ),
+  Widget _buildOverlayLayer(BuildContext context, QRScannerProvider provider) {
+    if (provider.isScanning || provider.scanStatus == ScanStatus.processing) {
+      return Center(child: ScannerFrame());
+    }
+    return Container(
+      color: Colors.black54,
+    ); // Dim background when showing results
+  }
+
+  Widget _buildContentLayer(BuildContext context, QRScannerProvider provider) {
+    // Loading State
+    if (provider.isLoading) {
+      return const Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            CircularProgressIndicator(color: Colors.white),
+            SizedBox(height: 16),
             Text(
-              'Scan Result',
+              'Processing...',
               style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
               ),
             ),
-            SizedBox(height: 8),
-            Text(
-              'Name: ${scanResult.userName}',
-              style: TextStyle(fontSize: 16, color: Colors.black87),
-            ),
-            Text(
-              'Phone: ${scanResult.phoneNumber}',
-              style: TextStyle(fontSize: 16, color: Colors.black87),
-            ),
-            Text(
-              'Room: ${scanResult.roomNumber}',
-              style: TextStyle(fontSize: 16, color: Colors.black87),
-            ),
-            Text(
-              'Check-in: ${scanResult.checkIn}',
-              style: TextStyle(fontSize: 16, color: Colors.black87),
-            ),
-            Text(
-              'Check-out: ${scanResult.checkOut}',
-              style: TextStyle(fontSize: 16, color: Colors.black87),
-            ),
           ],
         ),
-      ),
-    );
-  }
+      );
+    }
 
-  Widget _buildErrorOverlay(ScannerProvider scannerProvider) {
-    return Positioned(
-      top: 100, // Adjusted positioning
-      left: 40, // Adjusted positioning
-      right: 40, // Adjusted positioning
-      child: Container(
-        padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.red.withOpacity(0.9),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.error, color: Colors.white, size: 24),
-                SizedBox(width: 8),
-                Text(
-                  'Scan Error',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
+    // Error State
+    if (provider.errorMessage != null) {
+      return Center(
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 32),
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.error_outline, color: Colors.red, size: 48),
+              const SizedBox(height: 16),
+              Text(
+                'Scan Error',
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: Colors.red,
+                  fontWeight: FontWeight.bold,
                 ),
-              ],
-            ),
-            SizedBox(height: 8),
-            Text(
-              scannerProvider.errorMessage!,
-              style: TextStyle(fontSize: 16, color: Colors.white),
-            ),
-            SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                TextButton(
-                  onPressed: () {
-                    context.read<ScannerProvider>().retryScan();
-                    // Re-enable scanning
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      final scannerProvider = context.read<ScannerProvider>();
-                      scannerProvider.setScanning(true);
-                    });
-                  },
-                  child: Text(
-                    'Try Again',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                provider.errorMessage!,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.black87),
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () => provider.startScanning(),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
+                  child: const Text('Try Again'),
                 ),
-              ],
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    }
+
+    // Success State - Room Available
+    if (provider.scanStatus == ScanStatus.success && provider.isRoomAvailable) {
+      return Center(
+        child: SingleChildScrollView(
+          child: RoomStatusCard(
+            room: provider.scannedRoom!,
+            onScanAgain: () => provider.startScanning(),
+          ),
+        ),
+      );
+    }
+
+    // Success State - Room Occupied (Show Guest Info)
+    if (provider.scanStatus == ScanStatus.success && provider.hasGuestData) {
+      return Center(
+        child: SingleChildScrollView(
+          child: GuestInfoCard(
+            guest: provider.assignedGuest!,
+            onScanAgain: () => provider.startScanning(),
+          ),
+        ),
+      );
+    }
+
+    // Success State - Room Occupied BUT No Guest Data (Edge Case)
+    if (provider.scanStatus == ScanStatus.success &&
+        provider.isRoomOccupied &&
+        !provider.hasGuestData) {
+      return Center(
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 32),
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.meeting_room, color: Colors.orange, size: 48),
+              const SizedBox(height: 16),
+              Text(
+                'Room Occupied',
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: Colors.orange,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'This room is marked as occupied, but no guest information is currently available.',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.black87),
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () => provider.startScanning(),
+                  child: const Text('Scan Another Room'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    // Default/Standby Instructions (only when scanning)
+    if (provider.isScanning) {
+      return Positioned(
+        bottom: 0,
+        left: 0,
+        right: 0,
+        child: Container(
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(24),
+              topRight: Radius.circular(24),
+            ),
+          ),
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Scan QR Code',
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Please align the QR code within the frame to scan room details.',
+                textAlign: TextAlign.center,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return const SizedBox.shrink();
   }
 
   Widget _buildTopBar(BuildContext context) {
@@ -222,75 +294,22 @@ class _ScannerScreenState extends State<ScannerScreen> {
       top: 0,
       left: 0,
       right: 0,
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border(
-            bottom: BorderSide(color: Color(0xFFE2E2E2), width: 1),
-          ),
-        ),
-        child: Column(
-          children: [
-            Container(
-              height: 14.56,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(30),
-                  topRight: Radius.circular(30),
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Row(
+            children: [
+              CircleAvatar(
+                backgroundColor: Colors.black45,
+                child: IconButton(
+                  icon: const Icon(Icons.arrow_back, color: Colors.white),
+                  onPressed: () => Navigator.of(context).pop(),
                 ),
               ),
-            ),
-            Container(
-              height: 45.76,
-              padding: EdgeInsets.symmetric(horizontal: 24.96),
-              child: Stack(
-                children: [
-                  Center(
-                    child: Text(
-                      'Scan',
-                      style: TextStyle(
-                        fontFamily: 'Poppins',
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBottomSection() {
-    return Positioned(
-      bottom: 0,
-      left: 0,
-      right: 0,
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border(top: BorderSide(color: Color(0xFFE7E7E7), width: 1)),
-        ),
-        padding: EdgeInsets.fromLTRB(20, 16, 20, 8),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'Please stand in a place with a clear light source.',
-              style: TextStyle(
-                fontFamily: 'Poppins',
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
-                color: Color(0xFF212121).withValues(alpha: 0.6),
-              ),
-            ),
-            SizedBox(height: 16),
-          ],
+              const Spacer(),
+              // Can add flash toggle here if needed
+            ],
+          ),
         ),
       ),
     );

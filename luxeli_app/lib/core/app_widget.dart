@@ -6,7 +6,6 @@ import '../core/routes/app_router.dart';
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     final appProvider = Provider.of<AppProvider>(context);
@@ -15,7 +14,6 @@ class MyApp extends StatelessWidget {
       title: appProvider.appName,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        // This is the theme of your application.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       initialRoute: '/',

@@ -1,0 +1,460 @@
+================================================================================
+                    LUXELI APP - API ENDPOINTS DOCUMENTATION
+================================================================================
+
+PROJECT: Luxeli App
+GENERATED: 2026-01-08
+STATUS: Currently using MOCK DATA - API endpoints need to be implemented
+
+================================================================================
+                              BASE URLs
+================================================================================
+
+Development:    https://dev-api.luxeli.com
+Staging:        https://staging-api.luxeli.com
+Production:     https://api.luxeli.com
+
+Configuration File: lib/core/constants/app_config.dart
+
+================================================================================
+                          CURRENT IMPLEMENTATION STATUS
+================================================================================
+
+⚠️ IMPORTANT: The app currently uses MOCK DATA with simulated API calls.
+   All service providers use Future.delayed() to simulate network latency.
+   Real HTTP integration needs to be implemented.
+
+HTTP Package: http ^1.2.0 (installed but not yet used)
+Location: pubspec.yaml line 46
+
+================================================================================
+                          API ENDPOINTS TO IMPLEMENT
+================================================================================
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 1. AUTHENTICATION & USER MANAGEMENT                                      │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Currently: No authentication endpoints implemented
+Future Implementation Needed:
+
+POST   /api/auth/login
+POST   /api/auth/register
+POST   /api/auth/logout
+POST   /api/auth/refresh-token
+GET    /api/auth/user/profile
+PUT    /api/auth/user/profile
+POST   /api/auth/forgot-password
+POST   /api/auth/reset-password
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 2. BOOKINGS                                                              │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Service File: lib/features/bookings/data/booking_service.dart
+Provider: lib/features/bookings/providers/booking_provider.dart
+
+GET    /api/bookings
+       Description: Get all bookings for a user
+       Parameters: userId (query)
+       Response: List of booking objects
+       Current: getBookings(String userId) - Returns mock data
+
+POST   /api/bookings
+       Description: Create a new booking
+       Body: Booking object (serviceId, bookingDate, timeSlot, customerNotes)
+       Response: Created booking with ID
+       Current: createBooking(Booking booking) - Returns mock data
+
+PUT    /api/bookings/{bookingId}
+       Description: Update an existing booking
+       Parameters: bookingId (path)
+       Body: Updated booking object
+       Response: Updated booking
+       Current: updateBooking(Booking booking) - Returns mock data
+
+DELETE /api/bookings/{bookingId}
+       Description: Cancel a booking
+       Parameters: bookingId (path)
+       Response: Success/failure status
+       Current: cancelBooking(String bookingId) - Simulated
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 3. CLEANING SERVICES                                                     │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Provider: lib/features/cleaning_services/providers/cleaning_service_provider.dart
+Model: lib/features/cleaning_services/models/cleaning_service_model.dart
+
+GET    /api/cleaning-services
+       Description: Get all available cleaning services
+       Response: List of cleaning service objects
+       Fields: id, title, description, imagePath, price, isFree, duration, isAvailable
+       Current: _loadServices() - Returns 4 mock services
+
+POST   /api/cleaning-services/request
+       Description: Request a cleaning service
+       Body: serviceId, scheduledTime, notes
+       Response: Request confirmation
+       Current: requestService(CleaningServiceModel service) - Simulated
+
+GET    /api/cleaning-services/{serviceId}
+       Description: Get details of a specific cleaning service
+       Parameters: serviceId (path)
+       Response: Cleaning service object
+       Current: Not implemented
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 4. HOUSEKEEPING REQUESTS                                                 │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Provider: lib/features/housekeeping/providers/housekeeping_provider.dart
+Model: lib/features/housekeeping/models/housekeeping_model.dart
+
+GET    /api/housekeeping/requests
+       Description: Get all housekeeping requests
+       Response: List of housekeeping request objects
+       Current: Local state management only
+
+POST   /api/housekeeping/requests
+       Description: Create a new housekeeping request
+       Body: Request details (type, notes, scheduledTime)
+       Response: Created request with ID
+       Current: addRequest(HousekeepingRequest request) - Local only
+
+PATCH  /api/housekeeping/requests/{requestId}/status
+       Description: Update housekeeping request status
+       Parameters: requestId (path)
+       Body: newStatus
+       Response: Updated request
+       Current: updateRequestStatus(String requestId, String newStatus) - Local only
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 5. GENERAL REQUESTS (Multi-Service)                                     │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Provider: lib/features/requests/providers/request_provider.dart
+Model: lib/features/requests/models/request_model.dart
+
+GET    /api/requests
+       Description: Get all requests (housekeeping, laundry, delivery)
+       Parameters: type (optional), status (optional), date (optional)
+       Response: List of request objects
+       Current: loadRequestsFromAPI() - Returns mock data
+
+POST   /api/requests
+       Description: Create a new request
+       Body: Request object (type, details, scheduledTime)
+       Response: Created request with ID
+       Current: addRequest(RequestModel request) - Simulated
+
+PUT    /api/requests/{requestId}
+       Description: Update a request
+       Parameters: requestId (path)
+       Body: Updated request object
+       Response: Updated request
+       Current: updateRequest(RequestModel updatedRequest) - Simulated
+
+DELETE /api/requests/{requestId}
+       Description: Cancel a request
+       Parameters: requestId (path)
+       Response: Success/failure status
+       Current: cancelRequest(String requestId) - Local only
+
+GET    /api/requests/{requestId}
+       Description: Get request details
+       Parameters: requestId (path)
+       Response: Request object
+       Current: viewRequestDetails(String requestId) - Not implemented
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 6. HOME / DASHBOARD                                                      │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Provider: lib/features/home/providers/home_provider.dart
+Models: lib/features/home/models/activity_model.dart
+
+GET    /api/dashboard/today
+       Description: Get today's activities and services
+       Response: Activity, cleaning schedule, food orders
+       Current: _initializeData() - Returns mock data
+
+GET    /api/services/featured
+       Description: Get featured/latest services
+       Response: List of service items
+       Current: _loadServiceItems() - Returns mock data
+
+POST   /api/services/{serviceId}/request
+       Description: Request a service
+       Parameters: serviceId (path)
+       Response: Request confirmation
+       Current: requestService(String serviceId) - Logs only
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 7. ACTIVITIES                                                            │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Views: lib/features/activities/views/
+
+GET    /api/activities
+       Description: Get all available activities
+       Response: List of activity objects
+       Current: Not implemented - needs API integration
+
+POST   /api/activities/{activityId}/participate
+       Description: Confirm participation in an activity
+       Parameters: activityId (path)
+       Body: Participation details
+       Response: Confirmation
+       Current: Not implemented
+
+GET    /api/activities/{activityId}
+       Description: Get activity details
+       Parameters: activityId (path)
+       Response: Activity object with details
+       Current: Not implemented
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 8. NOTIFICATIONS                                                         │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Provider: lib/features/notifications/providers/notification_provider.dart
+
+GET    /api/notifications
+       Description: Get all notifications for user
+       Response: List of notification objects
+       Current: Not implemented
+
+PATCH  /api/notifications/{notificationId}/read
+       Description: Mark notification as read
+       Parameters: notificationId (path)
+       Response: Success status
+       Current: Not implemented
+
+DELETE /api/notifications/{notificationId}
+       Description: Delete a notification
+       Parameters: notificationId (path)
+       Response: Success status
+       Current: Not implemented
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 9. PROFILE                                                               │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Views: lib/features/profile/views/
+
+GET    /api/profile
+       Description: Get user profile information
+       Response: User profile object
+       Current: Not implemented
+
+PUT    /api/profile
+       Description: Update user profile
+       Body: Updated profile data
+       Response: Updated profile object
+       Current: Not implemented
+
+POST   /api/profile/avatar
+       Description: Upload profile picture
+       Body: Image file (multipart/form-data)
+       Response: Image URL
+       Current: Not implemented
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 10. LAUNDRY SERVICES                                                     │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Views: lib/features/laundry/views/
+
+GET    /api/laundry/services
+       Description: Get available laundry services
+       Response: List of laundry service options
+       Current: Not implemented
+
+POST   /api/laundry/requests
+       Description: Create a laundry request
+       Body: Service type, item count, pickup time
+       Response: Created request with ID
+       Current: Not implemented
+
+GET    /api/laundry/requests
+       Description: Get user's laundry requests
+       Response: List of laundry request objects
+       Current: Not implemented
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 11. DELIVERY SERVICES                                                    │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Views: lib/features/delivery/views/delivery_screen.dart
+
+GET    /api/delivery/orders
+       Description: Get delivery orders
+       Response: List of delivery order objects
+       Current: Not implemented
+
+POST   /api/delivery/orders
+       Description: Create a delivery order
+       Body: Items, pickup location, delivery location
+       Response: Created order with ID
+       Current: Not implemented
+
+GET    /api/delivery/orders/{orderId}/track
+       Description: Track delivery status
+       Parameters: orderId (path)
+       Response: Delivery status and location
+       Current: Not implemented
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 12. SUPPORT / HELP                                                       │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Views: lib/features/support/views/
+
+GET    /api/support/faqs
+       Description: Get frequently asked questions
+       Response: List of FAQ objects
+       Current: Not implemented
+
+POST   /api/support/tickets
+       Description: Create a support ticket
+       Body: Subject, description, category
+       Response: Created ticket with ID
+       Current: Not implemented
+
+GET    /api/support/tickets
+       Description: Get user's support tickets
+       Response: List of support ticket objects
+       Current: Not implemented
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 13. QR CODE / HOTEL CONNECTION                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Provider: lib/features/get_started/providers/scanner_provider.dart
+
+POST   /api/hotel/connect
+       Description: Connect to hotel via QR code
+       Body: QR code data, device info
+       Response: Hotel details, room info, access token
+       Current: Scanner implemented but no API integration
+
+GET    /api/hotel/info
+       Description: Get connected hotel information
+       Response: Hotel details, amenities, services
+       Current: Not implemented
+
+
+================================================================================
+                          COMMON REQUEST/RESPONSE FORMATS
+================================================================================
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ Standard Success Response                                                │
+└──────────────────────────────────────────────────────────────────────────┘
+
+{
+  "success": true,
+  "data": { ... },
+  "message": "Operation completed successfully"
+}
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ Standard Error Response                                                  │
+└──────────────────────────────────────────────────────────────────────────┘
+
+{
+  "success": false,
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Human readable error message"
+  }
+}
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ Authentication Header                                                    │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Authorization: Bearer <access_token>
+
+
+================================================================================
+                          IMPLEMENTATION PRIORITY
+================================================================================
+
+HIGH PRIORITY (Core Features):
+  1. Authentication endpoints (login, register, profile)
+  2. QR code hotel connection
+  3. Bookings CRUD operations
+  4. Cleaning services request
+  5. Housekeeping requests
+
+MEDIUM PRIORITY:
+  6. General requests management
+  7. Dashboard/home data
+  8. Notifications
+  9. Profile management
+  10. Laundry services
+
+LOW PRIORITY:
+  11. Activities
+  12. Delivery tracking
+  13. Support tickets
+
+
+================================================================================
+                          NEXT STEPS FOR IMPLEMENTATION
+================================================================================
+
+1. Create API client service class (lib/core/services/api_client.dart)
+2. Implement authentication service with token management
+3. Create base repository pattern for API calls
+4. Update each provider to use real API calls instead of mock data
+5. Implement error handling and retry logic
+6. Add request/response interceptors for logging
+7. Implement offline support with local caching
+8. Add API response models and serialization
+
+
+================================================================================
+                          RELATED FILES
+================================================================================
+
+Configuration:
+  - lib/core/constants/app_config.dart (Base URLs)
+  - pubspec.yaml (HTTP package dependency)
+
+Service Providers:
+  - lib/features/bookings/data/booking_service.dart
+  - lib/features/bookings/providers/booking_provider.dart
+  - lib/features/cleaning_services/providers/cleaning_service_provider.dart
+  - lib/features/housekeeping/providers/housekeeping_provider.dart
+  - lib/features/requests/providers/request_provider.dart
+  - lib/features/home/providers/home_provider.dart
+  - lib/features/notifications/providers/notification_provider.dart
+
+Models:
+  - lib/features/bookings/models/booking_model.dart
+  - lib/features/cleaning_services/models/cleaning_service_model.dart
+  - lib/features/housekeeping/models/housekeeping_model.dart
+  - lib/features/requests/models/request_model.dart
+  - lib/features/home/models/activity_model.dart
+
+
+================================================================================
+                          END OF DOCUMENTATION
+================================================================================

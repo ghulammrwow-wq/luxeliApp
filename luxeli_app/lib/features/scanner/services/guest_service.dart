@@ -105,14 +105,37 @@ class GuestService {
     }
   }
 
-  /// Combined method for convenience (Chain: Find ID -> Fetch Profile)
-  Future<Guest> fetchGuestByRoomId(String roomId) async {
+  /// Fetch guest directly using Partner ID and Room ID
+  Future<Guest?> fetchGuestByRoomId({
+    required String partnerId,
+    required String roomId,
+  }) async {
     try {
-      final guestId = await fetchGuestIdByRoomId(roomId);
-      return await fetchGuestById(guestId);
+      AppLogger.log(
+        'Fetching guest for partnerId: $partnerId, roomId: $roomId',
+      );
+
+      // Use the public room endpoint which returns nested guest data
+      final endpoint = apiClient.config.publicRoomVerify(partnerId, roomId);
+      final response = await apiClient.get(endpoint);
+
+      if (response.success && response.data != null) {
+        final roomData = response.data is Map
+            ? response.data['room'] ?? response.data['data'] ?? response.data
+            : response.data;
+
+        if (roomData is Map<String, dynamic> && roomData['guest'] != null) {
+          final guest = Guest.fromJson(roomData['guest']);
+          AppLogger.log('Guest found via public room API: ${guest.guestName}');
+          return guest;
+        }
+      }
+
+      AppLogger.log('No guest data found in public API response');
+      return null;
     } catch (e) {
-      AppLogger.logError('Failed guest retrieval chain: $e');
-      rethrow;
+      AppLogger.logError('Error fetching guest by room/partner: $e');
+      return null; // Return null instead of throwing for graceful handling
     }
   }
 

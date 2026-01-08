@@ -17,7 +17,9 @@ class RoomService {
         'Fetching public room data for partnerId: $partnerId, roomId: $roomId',
       );
 
-      final endpoint = apiClient.config.publicRoomVerify(partnerId, roomId);
+      final endpoint = partnerId.isNotEmpty
+          ? apiClient.config.publicRoomVerify(partnerId, roomId)
+          : apiClient.config.roomById(roomId);
       final response = await apiClient.get(endpoint);
 
       // LOGGING RAW RESPONSE

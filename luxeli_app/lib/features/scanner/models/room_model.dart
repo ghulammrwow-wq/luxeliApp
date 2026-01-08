@@ -1,3 +1,5 @@
+import 'guest_model.dart';
+
 /// Room status enum
 enum RoomStatus {
   empty,
@@ -32,6 +34,7 @@ class Room {
   final int? capacity;
   final String? floor;
   final String? partnerId;
+  final Guest? guest;
 
   Room({
     required this.roomId,
@@ -41,6 +44,7 @@ class Room {
     this.capacity,
     this.floor,
     this.partnerId,
+    this.guest,
   });
 
   /// Create Room from JSON
@@ -58,6 +62,7 @@ class Room {
           json['partnerId'] ??
           json['partner_id'] ??
           json['partner']?.toString(),
+      guest: json['guest'] != null ? Guest.fromJson(json['guest']) : null,
     );
   }
 
@@ -71,6 +76,7 @@ class Room {
       if (capacity != null) 'capacity': capacity,
       if (floor != null) 'floor': floor,
       if (partnerId != null) 'partnerId': partnerId,
+      if (guest != null) 'guest': guest!.toJson(),
     };
   }
 
@@ -95,7 +101,7 @@ class Room {
 
   @override
   String toString() {
-    return 'Room(roomId: $roomId, roomName: $roomName, status: ${roomStatus.name})';
+    return 'Room(roomId: $roomId, roomName: $roomName, status: ${roomStatus.name}, guest: ${guest?.guestName})';
   }
 
   /// Copy with method for creating modified copies
@@ -107,6 +113,7 @@ class Room {
     int? capacity,
     String? floor,
     String? partnerId,
+    Guest? guest,
   }) {
     return Room(
       roomId: roomId ?? this.roomId,
@@ -116,6 +123,7 @@ class Room {
       capacity: capacity ?? this.capacity,
       floor: floor ?? this.floor,
       partnerId: partnerId ?? this.partnerId,
+      guest: guest ?? this.guest,
     );
   }
 }

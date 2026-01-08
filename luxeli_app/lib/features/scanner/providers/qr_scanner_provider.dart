@@ -90,6 +90,7 @@ class QRScannerProvider extends ChangeNotifier {
       AppLogger.log('🔍 SCANNED QR DATA:');
       AppLogger.log('   👉 Room ID:   ${_qrScanResult!.roomId}');
       AppLogger.log('   👉 Room Name: ${_qrScanResult!.roomName}');
+      AppLogger.log('   👉 Partner ID: ${_qrScanResult!.partnerId ?? "N/A"}');
       if (_qrScanResult!.additionalData != null) {
         AppLogger.log('   👉 Extra:     ${_qrScanResult!.additionalData}');
       }
@@ -99,8 +100,8 @@ class QRScannerProvider extends ChangeNotifier {
       final partnerId = _qrScanResult?.partnerId ?? '';
 
       if (partnerId.isEmpty) {
-        throw Exception(
-          'Incomplete QR data: partnerId is mandatory for verification.',
+        AppLogger.log(
+          '⚠️ partnerId missing in QR. Attempting to fetch by Room ID only...',
         );
       }
 
@@ -114,6 +115,7 @@ class QRScannerProvider extends ChangeNotifier {
         AppLogger.log('   👉 Room Name:   ${_scannedRoom!.roomName}');
         AppLogger.log('   👉 Status:      ${_scannedRoom!.statusText}');
         AppLogger.log('   👉 Is Occupied: ${_scannedRoom!.isOccupied}');
+        AppLogger.log('   👉 FULL DATA:   ${_scannedRoom!.toJson()}');
         AppLogger.log('--------------------------------------------------');
       }
 
@@ -173,7 +175,7 @@ class QRScannerProvider extends ChangeNotifier {
     }
   }
 
-  /// Check room status and fetch guest data if room is occupied
+  /// Check room status and fetch guest data if provided in room response
   Future<void> _checkRoomStatusAndFetchGuest() async {
     if (_scannedRoom == null) {
       throw Exception('Room data not available');
@@ -181,31 +183,54 @@ class QRScannerProvider extends ChangeNotifier {
 
     AppLogger.log('Checking room status: ${_scannedRoom!.statusText}');
 
+    // If API returned guest object directly (Optimization)
+    if (_scannedRoom!.guest != null) {
+      AppLogger.log('Guest data found in room response');
+      _assignedGuest = _scannedRoom!.guest;
+      return;
+    }
+
     if (_scannedRoom!.isAvailable) {
       // Room is empty - no guest to fetch
       AppLogger.log('Room is available - no guest assigned');
       _assignedGuest = null;
     } else if (_scannedRoom!.isOccupied) {
-      // Room is occupied or full - fetch guest data using internal ID (e.g. "07")
-      AppLogger.log('Room is occupied - fetching linked guest data');
-      // Using the roomName from the public response (e.g. "07")
-      // which is used to match in room-requests
-      await _fetchGuestData(_scannedRoom!.roomName);
+      // Room is occupied but guest not nested - fetch separately using correct IDs
+      AppLogger.log('Room is occupied - fetching linked guest data (Fallback)');
+      if (_scannedRoom!.partnerId != null && _scannedRoom!.roomId.isNotEmpty) {
+        await _fetchGuestData(
+          partnerId: _scannedRoom!.partnerId!,
+          roomId: _scannedRoom!.roomId,
+        );
+      } else {
+        AppLogger.logError(
+          'Cannot fetch guest - partnerId or roomId missing in room data',
+        );
+        _assignedGuest = null;
+      }
     }
   }
 
-  /// Fetch guest data from MongoDB API
-  Future<void> _fetchGuestData(String roomId) async {
+  /// Fetch guest data from MongoDB API (Fallback method)
+  Future<void> _fetchGuestData({
+    required String partnerId,
+    required String roomId,
+  }) async {
     try {
       AppLogger.log('Fetching guest data for roomId: $roomId');
-      _assignedGuest = await _guestService.fetchGuestByRoomId(roomId);
-      AppLogger.log('Guest data fetched: ${_assignedGuest!.guestName}');
+      _assignedGuest = await _guestService.fetchGuestByRoomId(
+        partnerId: partnerId,
+        roomId: roomId,
+      );
+      if (_assignedGuest != null) {
+        AppLogger.log('Guest data fetched: ${_assignedGuest!.guestName}');
+      } else {
+        AppLogger.log('No guest found for this room.');
+      }
     } catch (e) {
       // If guest not found, it's not a critical error
-      // Room might be marked as occupied but guest data not yet entered
       AppLogger.logError('Failed to fetch guest data: $e');
       _assignedGuest = null;
-      // Don't throw - allow the flow to continue
     }
   }
 

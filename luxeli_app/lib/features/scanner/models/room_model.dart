@@ -8,6 +8,7 @@ enum RoomStatus {
   static RoomStatus fromString(String status) {
     switch (status.toLowerCase()) {
       case 'empty':
+      case 'available':
         return RoomStatus.empty;
       case 'occupied':
         return RoomStatus.occupied;
@@ -30,6 +31,7 @@ class Room {
   final String? roomType;
   final int? capacity;
   final String? floor;
+  final String? partnerId;
 
   Room({
     required this.roomId,
@@ -38,6 +40,7 @@ class Room {
     this.roomType,
     this.capacity,
     this.floor,
+    this.partnerId,
   });
 
   /// Create Room from JSON
@@ -51,6 +54,10 @@ class Room {
       roomType: json['roomType'] ?? json['type'],
       capacity: json['capacity'],
       floor: json['floor']?.toString(),
+      partnerId:
+          json['partnerId'] ??
+          json['partner_id'] ??
+          json['partner']?.toString(),
     );
   }
 
@@ -63,6 +70,7 @@ class Room {
       if (roomType != null) 'roomType': roomType,
       if (capacity != null) 'capacity': capacity,
       if (floor != null) 'floor': floor,
+      if (partnerId != null) 'partnerId': partnerId,
     };
   }
 
@@ -98,6 +106,7 @@ class Room {
     String? roomType,
     int? capacity,
     String? floor,
+    String? partnerId,
   }) {
     return Room(
       roomId: roomId ?? this.roomId,
@@ -106,6 +115,7 @@ class Room {
       roomType: roomType ?? this.roomType,
       capacity: capacity ?? this.capacity,
       floor: floor ?? this.floor,
+      partnerId: partnerId ?? this.partnerId,
     );
   }
 }

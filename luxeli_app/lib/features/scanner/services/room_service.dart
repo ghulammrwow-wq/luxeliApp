@@ -11,11 +11,13 @@ class RoomService {
 
   /// Fetch room by room ID from MongoDB
   /// Returns Room object if found, throws exception if not found or error occurs
-  Future<Room> fetchRoomById(String roomId) async {
+  Future<Room> fetchRoomById(String partnerId, String roomId) async {
     try {
-      AppLogger.log('Fetching room data for roomId: $roomId');
+      AppLogger.log(
+        'Fetching public room data for partnerId: $partnerId, roomId: $roomId',
+      );
 
-      final endpoint = apiClient.config.roomById(roomId);
+      final endpoint = apiClient.config.publicRoomVerify(partnerId, roomId);
       final response = await apiClient.get(endpoint);
 
       // LOGGING RAW RESPONSE
@@ -42,7 +44,19 @@ class RoomService {
         throw Exception(response.error ?? 'Failed to fetch room data');
       }
     } catch (e) {
-      AppLogger.logError('Error fetching room: $e');
+      if (e.toString().contains('404')) {
+        AppLogger.log(
+          'Room not found (404). Treating as empty/available room.',
+        );
+        // Return a dummy room with empty status so the flow can continue to Case2
+        return Room(
+          roomId: roomId,
+          roomName: 'Unknown Room',
+          roomStatus: RoomStatus.empty,
+          partnerId: partnerId,
+        );
+      }
+      AppLogger.logError('Error in fetchRoomById: $e');
       rethrow;
     }
   }

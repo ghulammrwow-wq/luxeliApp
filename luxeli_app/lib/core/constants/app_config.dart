@@ -55,6 +55,10 @@ class AppConfig {
   /// -------------------
   /// Guests Endpoints
   /// -------------------
-  String guestByRoomId(String id) => '$apiUrl/api/partner/guests/by-room/$id';
+  String publicRoomVerify(String partnerId, String roomId) =>
+      '$apiUrl/api/partner/public/room?partnerId=$partnerId&roomId=$roomId';
+  String get roomRequests => '$apiUrl/api/partner/room-requests';
+  String guestById(String id) => '$apiUrl/api/partner/guests/$id';
   String get guests => '$apiUrl/api/partner/guests';
+  String get createGuestRequest => '$apiUrl/api/partner/room-requests';
 }

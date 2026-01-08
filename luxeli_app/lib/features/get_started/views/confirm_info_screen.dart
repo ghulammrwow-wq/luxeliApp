@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/get_started/widgets/primary_button.dart';
 import 'package:luxeli_app/ui_components/widgets/custom_confirmation_dialog.dart';
-import 'package:luxeli_app/features/get_started/providers/scanner_provider.dart';
+import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
 
 class ConfirmInfoScreen extends StatelessWidget {
   const ConfirmInfoScreen({super.key});
@@ -106,30 +106,6 @@ class ConfirmInfoScreen extends StatelessWidget {
     );
   }
 
-  // New method to create info line without icon
-  Widget _infoLineNoIcon(String label, String value) {
-    return Row(
-      children: [
-        Expanded(
-          child: Text(
-            label,
-            style: const TextStyle(fontSize: 13, color: Color(0xFF6B6F73)),
-          ),
-        ),
-        const SizedBox(width: 8),
-        Text(
-          value,
-          textAlign: TextAlign.right,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-            color: Colors.black87,
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget _infoCard(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: hp),
@@ -141,102 +117,45 @@ class ConfirmInfoScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: cardBorder),
         ),
-        child: Consumer<ScannerProvider>(
-          builder: (context, scannerProvider, child) {
-            // Get the parsed data from the provider
-            final parsedData = scannerProvider.getParsedData();
+        child: Consumer<QRScannerProvider>(
+          builder: (context, provider, child) {
+            final guest = provider.assignedGuest;
 
-            if (parsedData == null || parsedData.isEmpty) {
+            if (guest != null) {
               return Column(
                 children: [
-                  _infoLine(Icons.person_outline, 'Full Name', 'Unknown Guest'),
+                  _infoLine(Icons.person_outline, 'Full Name', guest.guestName),
                   const Divider(
-                    height: 8,
+                    height: 16,
                     thickness: 1,
                     color: Color(0xFFF1F2F3),
                   ),
-                  _infoLine(Icons.phone, 'Phone Number', 'Unknown'),
+                  _infoLine(Icons.phone, 'Phone Number', guest.guestPhone),
                   const Divider(
-                    height: 8,
+                    height: 16,
                     thickness: 1,
                     color: Color(0xFFF1F2F3),
                   ),
-                  _infoLine(Icons.meeting_room, 'Room Number', 'Unknown'),
+                  _infoLine(
+                    Icons.calendar_today,
+                    'Check In',
+                    guest.formattedCheckIn,
+                  ),
                   const Divider(
-                    height: 8,
+                    height: 16,
                     thickness: 1,
                     color: Color(0xFFF1F2F3),
                   ),
-                  _infoLine(Icons.calendar_today, 'Check In', 'Unknown'),
-                  const Divider(
-                    height: 8,
-                    thickness: 1,
-                    color: Color(0xFFF1F2F3),
+                  _infoLine(
+                    Icons.calendar_today,
+                    'Check Out',
+                    guest.formattedCheckOut,
                   ),
-                  _infoLine(Icons.calendar_today, 'Check Out', 'Unknown'),
                 ],
               );
             }
 
-            // Create a list of widgets for each key-value pair
-            final List<Widget> infoWidgets = [];
-
-            // Add each key-value pair to the list
-            parsedData.forEach((key, value) {
-              if (infoWidgets.isNotEmpty) {
-                // Add divider before each item except the first one
-                infoWidgets.add(
-                  const Divider(
-                    height: 8,
-                    thickness: 1,
-                    color: Color(0xFFF1F2F3),
-                  ),
-                );
-              }
-
-              // Map common keys to appropriate labels and icons
-              IconData? icon;
-              String label;
-
-              switch (key) {
-                case 'resident':
-                  icon = Icons.person_outline;
-                  label = 'Full Name';
-                  break;
-                case 'residentPhoneNo':
-                  icon = Icons.phone;
-                  label = 'Phone Number';
-                  break;
-                case 'roomNumber':
-                case 'roomName':
-                  icon = Icons.meeting_room;
-                  label = 'Room Number';
-                  break;
-                case 'checkIn':
-                  icon = Icons.calendar_today;
-                  label = 'Check In';
-                  break;
-                case 'checkOut':
-                  icon = Icons.calendar_today;
-                  label = 'Check Out';
-                  break;
-                case 'residentEmail':
-                  icon = Icons.email;
-                  label = 'Email';
-                  break;
-                default:
-                  icon = null;
-                  label = key; // Use the key as label for unknown fields
-              }
-
-              if (icon != null) {
-                infoWidgets.add(_infoLine(icon, label, value));
-              } else {
-                infoWidgets.add(_infoLineNoIcon(label, value));
-              }
-            });
-
-            return Column(children: infoWidgets);
+            return const Center(child: Text('No guest information available'));
           },
         ),
       ),

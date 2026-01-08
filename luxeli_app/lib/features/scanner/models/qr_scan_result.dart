@@ -4,11 +4,13 @@ import 'dart:convert';
 class QRScanResult {
   final String roomId;
   final String roomName;
+  final String? partnerId;
   final Map<String, dynamic>? additionalData;
 
   QRScanResult({
     required this.roomId,
     required this.roomName,
+    this.partnerId,
     this.additionalData,
   });
 
@@ -21,21 +23,29 @@ class QRScanResult {
 
       final roomId = data['roomId'] ?? data['id'] ?? '';
       final roomName = data['roomName'] ?? data['name'] ?? '';
+      final partnerId = data['partnerId'] ?? data['partner_id'] ?? '';
 
       if (roomId.isEmpty) {
         throw Exception('QR code does not contain roomId');
       }
 
       // Store any additional data
-      final additionalData = Map<String, dynamic>.from(data);
+      final Map<String, dynamic> additionalData = Map<String, dynamic>.from(
+        data,
+      );
       additionalData.remove('roomId');
       additionalData.remove('roomName');
+      additionalData.remove('partnerId');
+      additionalData.remove('partner_id');
       additionalData.remove('id');
       additionalData.remove('name');
 
       return QRScanResult(
         roomId: roomId,
         roomName: roomName,
+        partnerId: partnerId.toString().isNotEmpty
+            ? partnerId.toString()
+            : null,
         additionalData: additionalData.isNotEmpty ? additionalData : null,
       );
     } catch (e) {
@@ -46,12 +56,20 @@ class QRScanResult {
   }
 
   /// Parse key-value format QR data
+  /// Supports:
+  /// - roomId:xxx;roomName:yyy
+  /// - roomId=xxx&roomName=yyy
   factory QRScanResult._fromKeyValueFormat(String qrData) {
     final dataMap = <String, String>{};
-    final pairs = qrData.split(';');
+
+    // Handle both ; and & as delimiters
+    final pairs = qrData.contains('&') ? qrData.split('&') : qrData.split(';');
 
     for (final pair in pairs) {
-      final parts = pair.split(':');
+      // Handle both : and = as separators
+      final separator = pair.contains('=') ? '=' : ':';
+      final parts = pair.split(separator);
+
       if (parts.length == 2) {
         dataMap[parts[0].trim()] = parts[1].trim();
       }
@@ -59,6 +77,7 @@ class QRScanResult {
 
     final roomId = dataMap['roomId'] ?? dataMap['id'] ?? '';
     final roomName = dataMap['roomName'] ?? dataMap['name'] ?? '';
+    final partnerId = dataMap['partnerId'] ?? dataMap['partner_id'] ?? '';
 
     if (roomId.isEmpty) {
       throw Exception('QR code does not contain roomId');
@@ -69,10 +88,13 @@ class QRScanResult {
     dataMap.remove('roomName');
     dataMap.remove('id');
     dataMap.remove('name');
+    dataMap.remove('partnerId');
+    dataMap.remove('partner_id');
 
     return QRScanResult(
       roomId: roomId,
       roomName: roomName,
+      partnerId: partnerId.isNotEmpty ? partnerId : null,
       additionalData: dataMap.isNotEmpty ? dataMap : null,
     );
   }

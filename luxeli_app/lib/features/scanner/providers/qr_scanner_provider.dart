@@ -95,13 +95,21 @@ class QRScannerProvider extends ChangeNotifier {
       }
       AppLogger.log('--------------------------------------------------');
 
-      // Step 2: Fetch room data from MongoDB
-      await _fetchRoomData(_qrScanResult!.roomId);
+      // Step 2: Fetch public room data using partnerId and roomId (MongoDB ID)
+      final partnerId = _qrScanResult?.partnerId ?? '';
+
+      if (partnerId.isEmpty) {
+        throw Exception(
+          'Incomplete QR data: partnerId is mandatory for verification.',
+        );
+      }
+
+      await _fetchRoomData(partnerId, _qrScanResult!.roomId);
 
       // LOGGING FOR DEBUGGING
       if (_scannedRoom != null) {
         AppLogger.log('--------------------------------------------------');
-        AppLogger.log('🏨 FETCHED ROOM DATA (from API):');
+        AppLogger.log('🏨 FETCHED PUBLIC ROOM DATA:');
         AppLogger.log('   👉 Room ID:     ${_scannedRoom!.roomId}');
         AppLogger.log('   👉 Room Name:   ${_scannedRoom!.roomName}');
         AppLogger.log('   👉 Status:      ${_scannedRoom!.statusText}');
@@ -152,16 +160,16 @@ class QRScannerProvider extends ChangeNotifier {
     }
   }
 
-  /// Fetch room data from MongoDB API
-  Future<void> _fetchRoomData(String roomId) async {
+  /// Fetch room data from Public API
+  Future<void> _fetchRoomData(String partnerId, String roomId) async {
     try {
-      AppLogger.log('Fetching room data for roomId: $roomId');
-      _scannedRoom = await _roomService.fetchRoomById(roomId);
+      AppLogger.log('Fetching public room data for roomId: $roomId');
+      _scannedRoom = await _roomService.fetchRoomById(partnerId, roomId);
       AppLogger.log(
         'Room data fetched: ${_scannedRoom!.roomName} - ${_scannedRoom!.statusText}',
       );
     } catch (e) {
-      throw Exception('Failed to fetch room data: ${e.toString()}');
+      throw Exception('Failed to verify room: ${e.toString()}');
     }
   }
 
@@ -178,9 +186,11 @@ class QRScannerProvider extends ChangeNotifier {
       AppLogger.log('Room is available - no guest assigned');
       _assignedGuest = null;
     } else if (_scannedRoom!.isOccupied) {
-      // Room is occupied or full - fetch guest data
-      AppLogger.log('Room is occupied - fetching guest data');
-      await _fetchGuestData(_scannedRoom!.roomId);
+      // Room is occupied or full - fetch guest data using internal ID (e.g. "07")
+      AppLogger.log('Room is occupied - fetching linked guest data');
+      // Using the roomName from the public response (e.g. "07")
+      // which is used to match in room-requests
+      await _fetchGuestData(_scannedRoom!.roomName);
     }
   }
 
@@ -199,20 +209,25 @@ class QRScannerProvider extends ChangeNotifier {
     }
   }
 
-  /// Get user-friendly error message
+  /// Get user-friendly error message with developer-friendly hints
   String _getErrorMessage(dynamic error) {
     final errorStr = error.toString();
 
     if (errorStr.contains('Invalid QR code')) {
-      return 'Invalid QR code format. Please scan a valid room QR code.';
-    } else if (errorStr.contains('Failed to fetch room')) {
-      return 'Room not found. Please check the QR code and try again.';
+      return 'Invalid QR code. Please scan a valid room QR.';
+    } else if (errorStr.contains('401')) {
+      return 'Session expired (401). Please log in again.';
+    } else if (errorStr.contains('404')) {
+      if (errorStr.contains('guest')) {
+        return 'No guest assigned to this room yet (404).';
+      }
+      return 'Room or resource not found (404).';
+    } else if (errorStr.contains('405')) {
+      return 'Method not allowed (405). Check if GET/POST is correct.';
     } else if (errorStr.contains('Network error')) {
-      return 'Network error. Please check your internet connection.';
-    } else if (errorStr.contains('Failed to fetch guest')) {
-      return 'Guest information not available for this room.';
+      return 'Connection error. Please check your internet.';
     } else {
-      return 'An error occurred. Please try again.';
+      return 'An error occurred: ${errorStr.length > 50 ? errorStr.substring(0, 50) + '...' : errorStr}';
     }
   }
 
@@ -246,6 +261,35 @@ class QRScannerProvider extends ChangeNotifier {
     } else {
       resetScanner();
       startScanning();
+    }
+  }
+
+  /// Submit guest access request
+  Future<void> submitGuestRequest(String fullName, String phoneNumber) async {
+    if (_scannedRoom == null) {
+      throw Exception('No room scanned');
+    }
+
+    try {
+      _isLoading = true;
+      notifyListeners();
+
+      await _guestService.submitAccessRequest(
+        roomId: _scannedRoom!.roomId,
+        roomName: _scannedRoom!.roomName,
+        guestName: fullName,
+        guestPhone: phoneNumber,
+        partnerId: _scannedRoom?.partnerId ?? '',
+      );
+
+      _isLoading = false;
+      notifyListeners();
+      AppLogger.log('Guest request submitted successfully');
+    } catch (e) {
+      _isLoading = false;
+      _errorMessage = e.toString();
+      notifyListeners();
+      rethrow;
     }
   }
 

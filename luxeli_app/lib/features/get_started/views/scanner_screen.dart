@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
-import 'package:luxeli_app/features/scanner/widgets/room_status_card.dart';
-import 'package:luxeli_app/features/scanner/widgets/guest_info_card.dart';
+import 'package:luxeli_app/core/utils/app_logger.dart';
+
+import 'package:luxeli_app/features/get_started/views/confirm_info_screen.dart';
+import 'package:luxeli_app/features/get_started/views/case_2.dart';
 import '../widgets/scanner_frame.dart';
 
 class ScannerScreen extends StatefulWidget {
@@ -44,6 +46,32 @@ class _ScannerScreenState extends State<ScannerScreen> {
       body: SafeArea(
         child: Consumer<QRScannerProvider>(
           builder: (context, provider, child) {
+            // Navigate to result screen on success
+            if (provider.scanStatus == ScanStatus.success) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                // If room is occupied OR we have guest data, go to confirm screen
+                if (provider.isRoomOccupied || provider.assignedGuest != null) {
+                  Navigator.of(context)
+                      .push(
+                        MaterialPageRoute(
+                          builder: (_) => const ConfirmInfoScreen(),
+                        ),
+                      )
+                      .then((_) {
+                        provider.resetScanner();
+                        provider.startScanning();
+                      });
+                } else {
+                  // Room is empty or available
+                  Navigator.of(context)
+                      .push(MaterialPageRoute(builder: (_) => const Case2()))
+                      .then((_) {
+                        provider.resetScanner();
+                        provider.startScanning();
+                      });
+                }
+              });
+            }
             return Stack(
               children: [
                 // 1. Camera Layer (always visible but active mainly during scanning)
@@ -66,19 +94,23 @@ class _ScannerScreenState extends State<ScannerScreen> {
   }
 
   Widget _buildCameraLayer(BuildContext context, QRScannerProvider provider) {
-    if (!provider.isScanning && provider.scanStatus != ScanStatus.processing) {
-      // Create a blurred or dimmed effect when not scanning
-      return Container(color: Colors.black);
-    }
-
+    // Keep camera visible as long as we are on this screen
+    // This prevents the 'blank screen' during processing or error
     return MobileScanner(
       controller: _controller,
       onDetect: (capture) {
-        if (!provider.isScanning) return;
-
         final List<Barcode> barcodes = capture.barcodes;
         for (final barcode in barcodes) {
           if (barcode.rawValue != null) {
+            AppLogger.log('Scanner detected code: ${barcode.rawValue}');
+
+            if (!provider.isScanning) {
+              AppLogger.log(
+                'Ignoring scan: Provider is not in isScanning=true mode (current status: ${provider.scanStatus})',
+              );
+              return;
+            }
+
             provider.processQRCode(barcode.rawValue!);
             break;
           }
@@ -133,159 +165,20 @@ class _ScannerScreenState extends State<ScannerScreen> {
       );
     }
 
-    // Error State
+    // Error State - Hiding error UI as per user request
     if (provider.errorMessage != null) {
-      return Center(
-        child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 32),
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.error_outline, color: Colors.red, size: 48),
-              const SizedBox(height: 16),
-              Text(
-                'Scan Error',
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: Colors.red,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                provider.errorMessage!,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.black87),
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () => provider.startScanning(),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.red,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  child: const Text('Try Again'),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
+      // Log the error for the user to see in debugger since UI is silent
+      AppLogger.log('Scan Error Encountered: ${provider.errorMessage}');
+
+      // Reset and restart scanning immediately
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        provider.clearError();
+        provider.startScanning();
+      });
+      return const SizedBox.shrink();
     }
 
-    // Success State - Room Available
-    if (provider.scanStatus == ScanStatus.success && provider.isRoomAvailable) {
-      return Center(
-        child: SingleChildScrollView(
-          child: RoomStatusCard(
-            room: provider.scannedRoom!,
-            onScanAgain: () => provider.startScanning(),
-          ),
-        ),
-      );
-    }
-
-    // Success State - Room Occupied (Show Guest Info)
-    if (provider.scanStatus == ScanStatus.success && provider.hasGuestData) {
-      return Center(
-        child: SingleChildScrollView(
-          child: GuestInfoCard(
-            guest: provider.assignedGuest!,
-            onScanAgain: () => provider.startScanning(),
-          ),
-        ),
-      );
-    }
-
-    // Success State - Room Occupied BUT No Guest Data (Edge Case)
-    if (provider.scanStatus == ScanStatus.success &&
-        provider.isRoomOccupied &&
-        !provider.hasGuestData) {
-      return Center(
-        child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 32),
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.meeting_room, color: Colors.orange, size: 48),
-              const SizedBox(height: 16),
-              Text(
-                'Room Occupied',
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: Colors.orange,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'This room is marked as occupied, but no guest information is currently available.',
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.black87),
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () => provider.startScanning(),
-                  child: const Text('Scan Another Room'),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    // Default/Standby Instructions (only when scanning)
-    if (provider.isScanning) {
-      return Positioned(
-        bottom: 0,
-        left: 0,
-        right: 0,
-        child: Container(
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(24),
-              topRight: Radius.circular(24),
-            ),
-          ),
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'Scan QR Code',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Please align the QR code within the frame to scan room details.',
-                textAlign: TextAlign.center,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
+    // Default return
     return const SizedBox.shrink();
   }
 

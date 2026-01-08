@@ -9,72 +9,109 @@ class GuestService {
 
   GuestService(this.apiClient);
 
-  /// Fetch guest by room ID from MongoDB
-  /// Returns Guest object if found, throws exception if not found or error occurs
-  Future<Guest> fetchGuestByRoomId(String roomId) async {
+  /// Fetch guest details by their unique MongoDB guest ID
+  Future<Guest> fetchGuestById(String guestId) async {
     try {
-      AppLogger.log('Fetching guest data for roomId: $roomId');
+      AppLogger.log('Fetching guest profile for guestId: $guestId');
 
-      final endpoint = apiClient.config.guestByRoomId(roomId);
+      final endpoint = apiClient.config.guestById(guestId);
       final response = await apiClient.get(endpoint);
 
       // LOGGING RAW RESPONSE
-      AppLogger.log('📡 RAW API RESPONSE (Guest):');
+      AppLogger.log('📡 RAW API RESPONSE (Guest Profile):');
       AppLogger.log('   Status: ${response.statusCode}');
       AppLogger.log('   Body:   ${response.data}');
 
       if (response.success && response.data != null) {
-        // Handle different response structures
         final guestData = response.data is Map
             ? response.data['guest'] ?? response.data['data'] ?? response.data
             : response.data;
 
         if (guestData is Map<String, dynamic>) {
           final guest = Guest.fromJson(guestData);
-          AppLogger.log('Guest fetched successfully: ${guest.guestName}');
-          return guest;
-        } else if (guestData is List && guestData.isNotEmpty) {
-          // If API returns array, take first guest
-          final guest = Guest.fromJson(guestData[0] as Map<String, dynamic>);
-          AppLogger.log('Guest fetched successfully: ${guest.guestName}');
+          AppLogger.log('Guest details fetched: ${guest.guestName}');
           return guest;
         } else {
-          throw Exception('No guest found for room $roomId');
+          throw Exception('Invalid guest profile format');
         }
       } else {
-        throw Exception(response.error ?? 'Failed to fetch guest data');
+        throw Exception(response.error ?? 'Failed to fetch guest profile');
       }
     } catch (e) {
-      AppLogger.logError('Error fetching guest: $e');
+      AppLogger.logError('Error fetching guest profile: $e');
       rethrow;
     }
   }
 
-  /// Fetch guest by guest ID (optional - for future use)
-  Future<Guest> fetchGuestById(String guestId) async {
+  /// Search room-requests list to find which Guest ID is linked to this Room (internal ID)
+  Future<String> fetchGuestIdByRoomId(String roomId) async {
     try {
-      AppLogger.log('Fetching guest data for guestId: $guestId');
+      AppLogger.log('Searching room-requests for room ID: $roomId');
 
-      final endpoint = '${apiClient.config.guests}/$guestId';
+      final endpoint = apiClient.config.roomRequests;
       final response = await apiClient.get(endpoint);
 
       if (response.success && response.data != null) {
-        final guestData = response.data is Map
-            ? response.data['guest'] ?? response.data['data'] ?? response.data
+        final rawData = response.data is Map
+            ? response.data['data'] ??
+                  response.data['requests'] ??
+                  response.data
             : response.data;
 
-        if (guestData is Map<String, dynamic>) {
-          final guest = Guest.fromJson(guestData);
-          AppLogger.log('Guest fetched successfully: ${guest.guestName}');
-          return guest;
-        } else {
-          throw Exception('Invalid guest data format');
+        if (rawData is List) {
+          AppLogger.log(
+            'Scanning ${rawData.length} requests for room name match...',
+          );
+
+          // Debug: log the first 3 requests to see structure
+          for (var i = 0; i < rawData.length && i < 3; i++) {
+            AppLogger.log(
+              'Sample Request $i: roomId=${rawData[i]['roomId']}, roomName=${rawData[i]['roomName']}',
+            );
+          }
+
+          // Look for matching roomId (internal name like "07") in the requests list
+          final match = rawData.firstWhere(
+            (req) =>
+                req['roomId']?.toString() == roomId ||
+                req['roomName']?.toString() == roomId ||
+                req['room_name']?.toString() == roomId ||
+                req['internalRoomId']?.toString() == roomId ||
+                req['internalId']?.toString() == roomId ||
+                req['room_id']?.toString() == roomId ||
+                req['id']?.toString() == roomId,
+            orElse: () => null,
+          );
+
+          if (match != null) {
+            // Comprehensive fallbacks for guest ID
+            final guestId =
+                match['guestId']?.toString() ??
+                match['guest']?.toString() ??
+                match['guest_id']?.toString() ??
+                match['user_id']?.toString() ??
+                match['userId']?.toString();
+            if (guestId != null && guestId.isNotEmpty) {
+              AppLogger.log('Found linked guestId: $guestId for room: $roomId');
+              return guestId;
+            }
+          }
         }
-      } else {
-        throw Exception(response.error ?? 'Failed to fetch guest data');
       }
+      throw Exception('No active guest request found for room $roomId');
     } catch (e) {
-      AppLogger.logError('Error fetching guest: $e');
+      AppLogger.logError('Error finding guest ID for room: $e');
+      rethrow;
+    }
+  }
+
+  /// Combined method for convenience (Chain: Find ID -> Fetch Profile)
+  Future<Guest> fetchGuestByRoomId(String roomId) async {
+    try {
+      final guestId = await fetchGuestIdByRoomId(roomId);
+      return await fetchGuestById(guestId);
+    } catch (e) {
+      AppLogger.logError('Failed guest retrieval chain: $e');
       rethrow;
     }
   }
@@ -124,6 +161,40 @@ class GuestService {
       }
     } catch (e) {
       AppLogger.logError('Error checking out guest: $e');
+      rethrow;
+    }
+  }
+
+  /// Submit access request for a room
+  Future<void> submitAccessRequest({
+    required String roomId,
+    required String roomName,
+    required String guestName,
+    required String guestPhone,
+    String? partnerId,
+  }) async {
+    try {
+      AppLogger.log('Submitting access request for room: $roomId');
+
+      final endpoint = apiClient.config.createGuestRequest;
+      final data = {
+        'partnerId': partnerId ?? '',
+        'roomId': roomId,
+        'roomName': roomName,
+        'guestName': guestName,
+        'guestPhone': guestPhone,
+        'requestTime': DateTime.now().toIso8601String(),
+      };
+
+      final response = await apiClient.post(endpoint, body: data);
+
+      if (response.success) {
+        AppLogger.log('Access request submitted successfully');
+      } else {
+        throw Exception(response.error ?? 'Failed to submit request');
+      }
+    } catch (e) {
+      AppLogger.logError('Error submitting request: $e');
       rethrow;
     }
   }

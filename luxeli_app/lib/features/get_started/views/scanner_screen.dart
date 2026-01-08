@@ -25,8 +25,10 @@ class _ScannerScreenState extends State<ScannerScreen> {
       detectionSpeed: DetectionSpeed.noDuplicates,
       facing: CameraFacing.back,
       torchEnabled: false,
+      autoStart: true,
     );
 
+    // Activate scanning immediately when screen loads
     // Activate scanning immediately when screen loads
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<QRScannerProvider>().startScanning();
@@ -58,16 +60,27 @@ class _ScannerScreenState extends State<ScannerScreen> {
                         ),
                       )
                       .then((_) {
-                        provider.resetScanner();
-                        provider.startScanning();
+                        // Reset and restart with a slight delay to prevent UI glitches
+                        Future.delayed(const Duration(milliseconds: 500), () {
+                          if (mounted) {
+                            provider.resetScanner();
+                            provider.startScanning();
+                            _controller.start();
+                          }
+                        });
                       });
                 } else {
                   // Room is empty or available
                   Navigator.of(context)
                       .push(MaterialPageRoute(builder: (_) => const Case2()))
                       .then((_) {
-                        provider.resetScanner();
-                        provider.startScanning();
+                        Future.delayed(const Duration(milliseconds: 500), () {
+                          if (mounted) {
+                            provider.resetScanner();
+                            provider.startScanning();
+                            _controller.start();
+                          }
+                        });
                       });
                 }
               });

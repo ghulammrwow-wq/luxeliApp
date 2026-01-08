@@ -11,8 +11,9 @@ import '../services/guest_service.dart';
 /// Scan status enum to track the current state of scanning
 enum ScanStatus { idle, scanning, processing, success, error }
 
-/// Enhanced QR Scanner Provider with MongoDB integration
+/// QR Scanner Provider
 /// Manages QR scanning, room fetching, and guest data retrieval
+/// Guest is fetched purely by roomId + partnerId
 class QRScannerProvider extends ChangeNotifier {
   // Services
   late final RoomService _roomService;
@@ -63,19 +64,15 @@ class QRScannerProvider extends ChangeNotifier {
   /// Stop scanning mode
   void stopScanning() {
     _isScanning = false;
-    if (_scanStatus == ScanStatus.scanning) {
-      _scanStatus = ScanStatus.idle;
-    }
+    if (_scanStatus == ScanStatus.scanning) _scanStatus = ScanStatus.idle;
     notifyListeners();
   }
 
-  /// Main method to process QR code data
-  /// This orchestrates the entire flow: parse QR → fetch room → check status → fetch guest if needed
+  /// Process QR code data
   Future<void> processQRCode(String qrData) async {
     try {
       AppLogger.log('Processing QR code data: $qrData');
 
-      // Stop scanning and start processing
       _isScanning = false;
       _isLoading = true;
       _scanStatus = ScanStatus.processing;
@@ -85,7 +82,7 @@ class QRScannerProvider extends ChangeNotifier {
       // Step 1: Parse QR data
       _qrScanResult = await _parseQRData(qrData);
 
-      // LOGGING FOR DEBUGGING
+      // Logging scanned QR data
       AppLogger.log('--------------------------------------------------');
       AppLogger.log('🔍 SCANNED QR DATA:');
       AppLogger.log('   👉 Room ID:   ${_qrScanResult!.roomId}');
@@ -96,7 +93,6 @@ class QRScannerProvider extends ChangeNotifier {
       }
       AppLogger.log('--------------------------------------------------');
 
-      // Step 2: Fetch public room data using partnerId and roomId (MongoDB ID)
       final partnerId = _qrScanResult?.partnerId ?? '';
 
       if (partnerId.isEmpty) {
@@ -105,12 +101,13 @@ class QRScannerProvider extends ChangeNotifier {
         );
       }
 
+      // Step 2: Fetch room data using roomId + partnerId
       await _fetchRoomData(partnerId, _qrScanResult!.roomId);
 
-      // LOGGING FOR DEBUGGING
+      // Logging room fetch
       if (_scannedRoom != null) {
         AppLogger.log('--------------------------------------------------');
-        AppLogger.log('🏨 FETCHED PUBLIC ROOM DATA:');
+        AppLogger.log('🏨 FETCHED ROOM DATA:');
         AppLogger.log('   👉 Room ID:     ${_scannedRoom!.roomId}');
         AppLogger.log('   👉 Room Name:   ${_scannedRoom!.roomName}');
         AppLogger.log('   👉 Status:      ${_scannedRoom!.statusText}');
@@ -119,15 +116,14 @@ class QRScannerProvider extends ChangeNotifier {
         AppLogger.log('--------------------------------------------------');
       }
 
-      // Step 3: Check room status and fetch guest if occupied
-      await _checkRoomStatusAndFetchGuest();
+      // Step 3: Fetch guest if room is occupied
+      await _fetchGuestForRoom();
 
+      // Logging guest fetch
       if (_assignedGuest != null) {
-        // LOGGING FOR DEBUGGING
         AppLogger.log('--------------------------------------------------');
-        AppLogger.log('👤 FETCHED GUEST DATA (from API):');
+        AppLogger.log('👤 FETCHED GUEST DATA:');
         AppLogger.log('   👉 Name:      ${_assignedGuest!.guestName}');
-        AppLogger.log('   👉 Email:     ${_assignedGuest!.guestEmail}');
         AppLogger.log('   👉 Check-in:  ${_assignedGuest!.formattedCheckIn}');
         AppLogger.log('   👉 Check-out: ${_assignedGuest!.formattedCheckOut}');
         AppLogger.log('--------------------------------------------------');
@@ -137,7 +133,6 @@ class QRScannerProvider extends ChangeNotifier {
         AppLogger.log('✅ Room is available.');
       }
 
-      // Success!
       _scanStatus = ScanStatus.success;
       _isLoading = false;
       AppLogger.log('QR code processing completed successfully');
@@ -151,7 +146,7 @@ class QRScannerProvider extends ChangeNotifier {
     }
   }
 
-  /// Parse QR code data to extract roomId and roomName
+  /// Parse QR code data
   Future<QRScanResult> _parseQRData(String qrData) async {
     try {
       return QRScanResult.fromQRData(qrData);
@@ -162,79 +157,49 @@ class QRScannerProvider extends ChangeNotifier {
     }
   }
 
-  /// Fetch room data from Public API
+  /// Fetch room data
   Future<void> _fetchRoomData(String partnerId, String roomId) async {
     try {
-      AppLogger.log('Fetching public room data for roomId: $roomId');
+      AppLogger.log('Fetching room data for roomId: $roomId');
       _scannedRoom = await _roomService.fetchRoomById(partnerId, roomId);
       AppLogger.log(
         'Room data fetched: ${_scannedRoom!.roomName} - ${_scannedRoom!.statusText}',
       );
     } catch (e) {
-      throw Exception('Failed to verify room: ${e.toString()}');
+      throw Exception('Failed to fetch room: ${e.toString()}');
     }
   }
 
-  /// Check room status and fetch guest data if provided in room response
-  Future<void> _checkRoomStatusAndFetchGuest() async {
-    if (_scannedRoom == null) {
-      throw Exception('Room data not available');
-    }
+  /// Fetch guest using roomId + partnerId
+  Future<void> _fetchGuestForRoom() async {
+    if (_scannedRoom == null) return;
 
-    AppLogger.log('Checking room status: ${_scannedRoom!.statusText}');
-
-    // If API returned guest object directly (Optimization)
-    if (_scannedRoom!.guest != null) {
-      AppLogger.log('Guest data found in room response');
-      _assignedGuest = _scannedRoom!.guest;
+    if (_scannedRoom!.isAvailable) {
+      _assignedGuest = null;
+      AppLogger.log('Room is available - no guest assigned');
       return;
     }
 
-    if (_scannedRoom!.isAvailable) {
-      // Room is empty - no guest to fetch
-      AppLogger.log('Room is available - no guest assigned');
-      _assignedGuest = null;
-    } else if (_scannedRoom!.isOccupied) {
-      // Room is occupied but guest not nested - fetch separately using correct IDs
-      AppLogger.log('Room is occupied - fetching linked guest data (Fallback)');
-      if (_scannedRoom!.partnerId != null && _scannedRoom!.roomId.isNotEmpty) {
-        await _fetchGuestData(
+    if (_scannedRoom!.isOccupied) {
+      try {
+        AppLogger.log(
+          'Room is occupied - fetching guest via partnerId + roomId',
+        );
+        _assignedGuest = await _guestService.fetchGuestByRoomId(
           partnerId: _scannedRoom!.partnerId!,
           roomId: _scannedRoom!.roomId,
         );
-      } else {
-        AppLogger.logError(
-          'Cannot fetch guest - partnerId or roomId missing in room data',
-        );
+        if (_assignedGuest == null) {
+          AppLogger.log('No guest found for this room.');
+        }
+      } catch (e) {
+        AppLogger.logError('Failed to fetch guest data: $e');
         _assignedGuest = null;
       }
     }
   }
 
-  /// Fetch guest data from MongoDB API (Fallback method)
-  Future<void> _fetchGuestData({
-    required String partnerId,
-    required String roomId,
-  }) async {
-    try {
-      AppLogger.log('Fetching guest data for roomId: $roomId');
-      _assignedGuest = await _guestService.fetchGuestByRoomId(
-        partnerId: partnerId,
-        roomId: roomId,
-      );
-      if (_assignedGuest != null) {
-        AppLogger.log('Guest data fetched: ${_assignedGuest!.guestName}');
-      } else {
-        AppLogger.log('No guest found for this room.');
-      }
-    } catch (e) {
-      // If guest not found, it's not a critical error
-      AppLogger.logError('Failed to fetch guest data: $e');
-      _assignedGuest = null;
-    }
-  }
-
-  /// Get user-friendly error message with developer-friendly hints
+  /// Get user-friendly error message
   String _getErrorMessage(dynamic error) {
     final errorStr = error.toString();
 
@@ -243,12 +208,9 @@ class QRScannerProvider extends ChangeNotifier {
     } else if (errorStr.contains('401')) {
       return 'Session expired (401). Please log in again.';
     } else if (errorStr.contains('404')) {
-      if (errorStr.contains('guest')) {
-        return 'No guest assigned to this room yet (404).';
-      }
-      return 'Room or resource not found (404).';
+      return 'Room or guest not found (404).';
     } else if (errorStr.contains('405')) {
-      return 'Method not allowed (405). Check if GET/POST is correct.';
+      return 'Method not allowed (405).';
     } else if (errorStr.contains('Network error')) {
       return 'Connection error. Please check your internet.';
     } else {
@@ -256,7 +218,7 @@ class QRScannerProvider extends ChangeNotifier {
     }
   }
 
-  /// Reset scanner to initial state
+  /// Reset scanner
   void resetScanner() {
     _isScanning = false;
     _isLoading = false;
@@ -269,16 +231,14 @@ class QRScannerProvider extends ChangeNotifier {
     AppLogger.log('Scanner reset to initial state');
   }
 
-  /// Clear error message
+  /// Clear error
   void clearError() {
     _errorMessage = null;
-    if (_scanStatus == ScanStatus.error) {
-      _scanStatus = ScanStatus.idle;
-    }
+    if (_scanStatus == ScanStatus.error) _scanStatus = ScanStatus.idle;
     notifyListeners();
   }
 
-  /// Retry last scan (useful after error)
+  /// Retry last scan
   Future<void> retryScan() async {
     if (_qrScanResult != null) {
       final qrData = _qrScanResult!.toJson().toString();
@@ -289,11 +249,9 @@ class QRScannerProvider extends ChangeNotifier {
     }
   }
 
-  /// Submit guest access request
+  /// Submit guest request
   Future<void> submitGuestRequest(String fullName, String phoneNumber) async {
-    if (_scannedRoom == null) {
-      throw Exception('No room scanned');
-    }
+    if (_scannedRoom == null) throw Exception('No room scanned');
 
     try {
       _isLoading = true;
@@ -304,7 +262,7 @@ class QRScannerProvider extends ChangeNotifier {
         roomName: _scannedRoom!.roomName,
         guestName: fullName,
         guestPhone: phoneNumber,
-        partnerId: _scannedRoom?.partnerId ?? '',
+        partnerId: _scannedRoom!.partnerId ?? '',
       );
 
       _isLoading = false;

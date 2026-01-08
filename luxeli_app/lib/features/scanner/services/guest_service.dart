@@ -1,5 +1,4 @@
 import '../../../core/services/api_client.dart';
-
 import '../../../core/utils/app_logger.dart';
 import '../models/guest_model.dart';
 
@@ -63,13 +62,6 @@ class GuestService {
             'Scanning ${rawData.length} requests for room name match...',
           );
 
-          // Debug: log the first 3 requests to see structure
-          for (var i = 0; i < rawData.length && i < 3; i++) {
-            AppLogger.log(
-              'Sample Request $i: roomId=${rawData[i]['roomId']}, roomName=${rawData[i]['roomName']}',
-            );
-          }
-
           // Look for matching roomId (internal name like "07") in the requests list
           final match = rawData.firstWhere(
             (req) =>
@@ -115,19 +107,39 @@ class GuestService {
         'Fetching guest for partnerId: $partnerId, roomId: $roomId',
       );
 
-      // Use the public room endpoint which returns nested guest data
+      // endpoint: /api/partner/public/room?partnerId=...&roomId=...
       final endpoint = apiClient.config.publicRoomVerify(partnerId, roomId);
       final response = await apiClient.get(endpoint);
 
       if (response.success && response.data != null) {
-        final roomData = response.data is Map
-            ? response.data['room'] ?? response.data['data'] ?? response.data
-            : response.data;
+        // The user says the response structure is:
+        // {
+        //     "success": true,
+        //     "data": {
+        //         "guestId": "...",
+        //         "guestName": "...",
+        //         ...
+        //     }
+        // }
+        // So response.data IS the "data" object (ApiClient handles the 'data' key wrapper usually, or we check both)
 
-        if (roomData is Map<String, dynamic> && roomData['guest'] != null) {
-          final guest = Guest.fromJson(roomData['guest']);
-          AppLogger.log('Guest found via public room API: ${guest.guestName}');
-          return guest;
+        final responseData = response.data;
+
+        // Handling the specific structure shown by user
+        final guestData =
+            responseData is Map && responseData.containsKey('data')
+            ? responseData['data']
+            : responseData;
+
+        if (guestData is Map<String, dynamic>) {
+          // Check if it's a valid guest object (has guestId/guestName)
+          if (guestData['guestName'] != null) {
+            final guest = Guest.fromJson(guestData);
+            AppLogger.log(
+              'Guest found via public room API: ${guest.guestName}',
+            );
+            return guest;
+          }
         }
       }
 
@@ -135,7 +147,7 @@ class GuestService {
       return null;
     } catch (e) {
       AppLogger.logError('Error fetching guest by room/partner: $e');
-      return null; // Return null instead of throwing for graceful handling
+      return null;
     }
   }
 

@@ -50,7 +50,8 @@ class Room {
   /// Create Room from JSON
   factory Room.fromJson(Map<String, dynamic> json) {
     return Room(
-      roomId: json['roomId'] ?? json['_id'] ?? '',
+      // Prioritize _id (MongoDB ID) over 'roomId' (which might be internal hotel number like "09")
+      roomId: json['_id'] ?? json['roomId'] ?? '',
       roomName: json['roomName'] ?? json['name'] ?? '',
       roomStatus: RoomStatus.fromString(
         json['roomStatus'] ?? json['status'] ?? 'empty',

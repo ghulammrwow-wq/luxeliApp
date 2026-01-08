@@ -4,7 +4,7 @@
     <uses-permission android:name="android.permission.FLASHLIGHT"/>
     
     <application
-        android:label="luxeli_app"
+        android:label="Luxeli"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">
         <activity

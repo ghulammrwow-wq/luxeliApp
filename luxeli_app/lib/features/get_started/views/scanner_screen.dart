@@ -48,41 +48,26 @@ class _ScannerScreenState extends State<ScannerScreen> {
       body: SafeArea(
         child: Consumer<QRScannerProvider>(
           builder: (context, provider, child) {
-            // Navigate to result screen on success
+            // Navigate to result screen on success exactly once
             if (provider.scanStatus == ScanStatus.success) {
               WidgetsBinding.instance.addPostFrameCallback((_) {
-                // If room is occupied OR we have guest data, go to confirm screen
-                if (provider.isRoomOccupied || provider.assignedGuest != null) {
-                  Navigator.of(context)
-                      .push(
-                        MaterialPageRoute(
-                          builder: (_) => const ConfirmInfoScreen(),
-                        ),
-                      )
-                      .then((_) {
-                        // Reset and restart with a slight delay to prevent UI glitches
-                        Future.delayed(const Duration(milliseconds: 500), () {
-                          if (mounted) {
-                            provider.resetScanner();
-                            provider.startScanning();
-                            _controller.start();
-                          }
-                        });
-                      });
-                } else {
-                  // Room is empty or available
-                  Navigator.of(context)
-                      .push(MaterialPageRoute(builder: (_) => const Case2()))
-                      .then((_) {
-                        Future.delayed(const Duration(milliseconds: 500), () {
-                          if (mounted) {
-                            provider.resetScanner();
-                            provider.startScanning();
-                            _controller.start();
-                          }
-                        });
-                      });
-                }
+                // Determine which screen to push
+                final Widget nextScreen =
+                    (provider.isRoomOccupied || provider.assignedGuest != null)
+                    ? const ConfirmInfoScreen()
+                    : const Case2();
+
+                // IMPORTANT: Reset status to idle immediately to prevent duplicate pushes
+                // when provider updates (e.g. from Case 2 submissions)
+                provider.resetScanner();
+
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => nextScreen)).then((_) {
+                  // When coming back, start scanning again
+                  provider.startScanning();
+                  _controller.start();
+                });
               });
             }
             return Stack(

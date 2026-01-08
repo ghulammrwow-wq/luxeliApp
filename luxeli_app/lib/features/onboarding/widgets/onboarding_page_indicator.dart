@@ -29,7 +29,6 @@ class OnboardingPageIndicator extends StatelessWidget {
   }
 
   double _getIndicatorWidth(int index) {
-    // Active indicator is wider (21px), inactive is circular (10px)
     if (index == currentPage) {
       return 21;
     }
@@ -38,8 +37,8 @@ class OnboardingPageIndicator extends StatelessWidget {
 
   Color _getIndicatorColor(int index) {
     if (index == currentPage) {
-      return Color(0xFF56C6FF); // Active color (cyan blue)
+      return Color(0xFF56C6FF);
     }
-    return Color(0xFF212121).withValues(alpha: 0.06); // Inactive color (light gray)
+    return Color(0xFF212121).withValues(alpha: 0.06);
   }
 }

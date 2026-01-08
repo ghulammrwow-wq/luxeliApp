@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/core/constants/app_images.dart';
 import '../models/onboarding_model.dart';
-import 'onboarding_logo.dart';
 
 class OnboardingPageContent extends StatelessWidget {
   final OnboardingModel onboardingData;
@@ -23,7 +23,7 @@ class OnboardingPageContent extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  OnboardingLogo(),
+                  _buildButton(),
                   SizedBox(height: 20),
                   _buildTitle(),
                   SizedBox(height: 12),
@@ -84,4 +84,12 @@ class OnboardingPageContent extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _buildButton() {
+  return SizedBox(
+    height: 43,
+    width: 129,
+    child: Image.asset(AppImages.logo, fit: BoxFit.contain),
+  );
 }

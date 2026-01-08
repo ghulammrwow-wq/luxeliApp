@@ -82,4 +82,14 @@ class GetStartedScreenProvider extends ChangeNotifier {
     _state = _state.copyWith(currentScreen: AppScreen.confirmation);
     notifyListeners();
   }
+
+  /// Handles back navigation safely.
+  /// If the navigator can pop, it will pop.
+  /// Otherwise, it will revert to the initial get started screen state.
+  Future<void> handleBack(BuildContext context) async {
+    final bool canPop = await Navigator.maybePop(context);
+    if (!canPop) {
+      navigateToGetStarted();
+    }
+  }
 }

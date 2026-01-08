@@ -6,6 +6,13 @@ class QrIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Image.asset(AppIcons.cleaning));
+    return Center(
+      child: Image.asset(
+        AppIcons.qrCode,
+        height: 64,
+        width: 64,
+        fit: BoxFit.contain,
+      ),
+    );
   }
 }

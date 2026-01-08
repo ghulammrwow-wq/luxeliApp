@@ -10,7 +10,7 @@ class HotelLogo extends StatelessWidget {
       child: SizedBox(
         width: 55,
         height: 78,
-        child: Image.asset(AppIcons.cleaning, fit: BoxFit.contain),
+        child: Image.asset(AppIcons.luxe, fit: BoxFit.contain),
       ),
     );
   }

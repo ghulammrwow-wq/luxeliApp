@@ -9,4 +9,6 @@ class AppIcons {
   static const String menuSquare = 'assets/icons/menu-square.svg';
   static const String statusError = 'assets/icons/status_error.svg';
   static const String userCircle = 'assets/icons/user-circle.svg';
+  static const String luxe = 'assets/images/icons/iconLuxeli.png';
+  static const String qrCode = 'assets/images/icons/qr_code.png';
 }

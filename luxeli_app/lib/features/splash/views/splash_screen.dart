@@ -10,7 +10,7 @@ class SplashScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     // Get the provider instance
     final splashProvider = Provider.of<SplashProvider>(context, listen: false);
-    
+
     // Initialize app on first build
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initializeAndNavigate(context, splashProvider);
@@ -29,12 +29,8 @@ class SplashScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Logo
-            Image.asset(
-              AppImages.logo,
-              width: 150,
-              height: 150,
-            ),
+            Image.asset(AppImages.logo, width: 100),
+
             SizedBox(height: 30),
             // Loading indicator
             Provider.of<SplashProvider>(context).isLoading
@@ -48,10 +44,13 @@ class SplashScreen extends StatelessWidget {
     );
   }
 
-  void _initializeAndNavigate(BuildContext context, SplashProvider splashProvider) async {
+  void _initializeAndNavigate(
+    BuildContext context,
+    SplashProvider splashProvider,
+  ) async {
     await splashProvider.initializeApp();
     if (context.mounted) {
-      Navigator.pushReplacementNamed(context, '/language-selection');
+      Navigator.pushReplacementNamed(context, '/onboarding');
     }
   }
 }

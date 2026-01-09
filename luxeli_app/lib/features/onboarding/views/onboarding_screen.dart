@@ -4,6 +4,8 @@ import '../providers/onboarding_provider.dart';
 import '../widgets/onboarding_page_content.dart';
 import '../widgets/onboarding_page_indicator.dart';
 import '../widgets/onboarding_skip_button.dart';
+import '../widgets/language_selection_dailog.dart';
+import '../../get_started/providers/language_provider.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -17,8 +19,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final provider = context.read<OnboardingProvider>();
-      provider.initializePageController();
+      final onboardingProvider = context.read<OnboardingProvider>();
+      onboardingProvider.initializePageController();
+      _showLanguageDialog();
+    });
+  }
+
+  void _showLanguageDialog() {
+    final languageProvider = context.read<LanguageProvider>();
+    // Initialize languages if not already
+    if (languageProvider.languages.isEmpty) {
+      languageProvider.initializeLanguages();
+    }
+
+    LanguageSelectionDialog.show(context).then((selectedCode) {
+      if (selectedCode != null) {
+        languageProvider.selectLanguage(selectedCode);
+      }
     });
   }
 

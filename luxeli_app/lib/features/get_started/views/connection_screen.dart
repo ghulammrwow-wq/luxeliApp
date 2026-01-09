@@ -47,7 +47,7 @@ class ConnectionScreen extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            'Manage Your Stay in One Tap',
+            'Manage Your Stay in One ',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Fustat',

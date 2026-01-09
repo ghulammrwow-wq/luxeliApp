@@ -11,4 +11,6 @@ class AppIcons {
   static const String userCircle = 'assets/icons/user-circle.svg';
   static const String luxe = 'assets/images/icons/iconLuxeli.png';
   static const String qrCode = 'assets/images/icons/qr_code.png';
+  static const String splashLogo = 'assets/icons/splashIcon.svg';
+  static const String appLogo = 'assets/icons/applogooutline.svg';
 }

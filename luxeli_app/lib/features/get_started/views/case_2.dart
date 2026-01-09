@@ -191,26 +191,43 @@ class _Case2State extends State<Case2> {
                                   }
                                 } catch (e) {
                                   if (context.mounted) {
-                                    final errorMsg = e.toString().toLowerCase();
-                                    String displayMsg =
-                                        'We couldn\'t process your request. Please check your internet connection and try again later.';
+                                    final rawError = e.toString();
+                                    final errorMsg = rawError.toLowerCase();
+
+                                    // Clean the message for display if we show raw error
+                                    String cleanedError = rawError
+                                        .replaceAll('Exception: ', '')
+                                        .replaceAll('Exception', '');
+
+                                    bool isNetworkError =
+                                        errorMsg.contains('network') ||
+                                        errorMsg.contains('connection') ||
+                                        errorMsg.contains('http') ||
+                                        errorMsg.contains('socket');
 
                                     bool isAlreadySent =
                                         errorMsg.contains('already') ||
                                         errorMsg.contains('pending') ||
                                         errorMsg.contains('delivered') ||
-                                        errorMsg.contains('exists');
+                                        errorMsg.contains('exists') ||
+                                        errorMsg.contains('submitted') ||
+                                        errorMsg.contains('duplicate');
 
-                                    if (isAlreadySent) {
+                                    String title = 'Request Failed';
+                                    String displayMsg = cleanedError;
+
+                                    if (isNetworkError) {
                                       displayMsg =
-                                          'Apki request already delivered ho gai ha! Our team is working on it and you\'ll be notified soon.';
+                                          'We couldn\'t process your request. Please check your internet connection and try again later.';
+                                    } else if (isAlreadySent) {
+                                      title = 'Request Status';
+                                      displayMsg =
+                                          'Your request has already been delivered! Our team is working on it and you\'ll be notified soon.';
                                     }
 
                                     CustomErrorDialog.show(
                                       context,
-                                      title: isAlreadySent
-                                          ? 'Request Status'
-                                          : 'Request Failed',
+                                      title: title,
                                       message: displayMsg,
                                     );
                                   }

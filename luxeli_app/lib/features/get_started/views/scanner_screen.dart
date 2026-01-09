@@ -57,14 +57,15 @@ class _ScannerScreenState extends State<ScannerScreen> {
                     ? const ConfirmInfoScreen()
                     : const Case2();
 
-                // IMPORTANT: Reset status to idle immediately to prevent duplicate pushes
-                // when provider updates (e.g. from Case 2 submissions)
-                provider.resetScanner();
+                // IMPORTANT: Set status to idle to stop navigation loop
+                // BUT do not reset data yet so the next screen can use it
+                provider.setIdle();
 
                 Navigator.of(
                   context,
                 ).push(MaterialPageRoute(builder: (_) => nextScreen)).then((_) {
-                  // When coming back, start scanning again
+                  // When coming back, clear previous results and start scanning again
+                  provider.resetScanner();
                   provider.startScanning();
                   _controller.start();
                 });

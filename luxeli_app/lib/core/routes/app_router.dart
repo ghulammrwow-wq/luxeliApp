@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:luxeli_app/features/main/main_screen.dart';
+import 'package:luxeli_app/features/onboarding/widgets/language_selection_dailog.dart';
 import '../../features/splash/views/splash_screen.dart';
-import '../../features/get_started/views/language_selection.dart';
 import '../../features/onboarding/views/onboarding_screen.dart';
 import '../../features/get_started/views/get_started_main_screen.dart';
 import '../../features/get_started/views/confirm_info_screen.dart';
@@ -16,7 +16,9 @@ class AppRouter {
       case '/':
         return MaterialPageRoute(builder: (_) => SplashScreen());
       case '/language-selection':
-        return MaterialPageRoute(builder: (_) => LanguageSelectionScreen());
+        return MaterialPageRoute(
+          builder: (_) => const LanguageSelectionDialog(),
+        );
       case '/onboarding':
         return MaterialPageRoute(builder: (_) => OnboardingScreen());
       case '/get-started':

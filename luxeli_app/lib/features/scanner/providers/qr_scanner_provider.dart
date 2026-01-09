@@ -231,6 +231,12 @@ class QRScannerProvider extends ChangeNotifier {
     AppLogger.log('Scanner reset to initial state');
   }
 
+  /// Stop navigation loops by setting status to idle without clearing room data
+  void setIdle() {
+    _scanStatus = ScanStatus.idle;
+    notifyListeners();
+  }
+
   /// Clear error
   void clearError() {
     _errorMessage = null;

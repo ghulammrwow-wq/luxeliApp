@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../providers/app_provider.dart';
 import '../widgets/hotel_images_grid.dart';
 import '../widgets/hotel_logo.dart';
-import '../widgets/primary_button.dart';
-import '../widgets/qr_icon.dart';
 
 class ConnectionScreen extends StatelessWidget {
   const ConnectionScreen({super.key});
@@ -29,12 +25,6 @@ class ConnectionScreen extends StatelessWidget {
           ),
           Positioned.fill(
             child: Container(color: Color(0xFF1F2A44).withValues(alpha: 0.6)),
-          ),
-          Positioned(
-            left: 20,
-            right: 20,
-            top: 450,
-            child: _buildModal(context),
           ),
         ],
       ),
@@ -71,69 +61,6 @@ class ConnectionScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildModal(BuildContext context) {
-    return Stack(
-      children: [
-        Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(30),
-          ),
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              SizedBox(height: 8),
-              QrIcon(),
-              SizedBox(height: 12),
-              Text(
-                'Scan your room QR',
-                style: TextStyle(
-                  fontFamily: 'Fustat',
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.black,
-                  height: 1.39,
-                ),
-              ),
-              SizedBox(height: 16),
-              Text(
-                'Scan the QR code placed in your room to start your check-in and access hotel services instantly.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Fustat',
-                  fontSize: 16,
-                  fontWeight: FontWeight.w400,
-                  color: Color(0xFF212121).withValues(alpha: 0.6),
-                  height: 1.4,
-                ),
-              ),
-              SizedBox(height: 28),
-              PrimaryButton(
-                text: 'Scan',
-                onPressed: () {
-                  context.read<GetStartedScreenProvider>().navigateToScanner();
-                },
-                width: 318,
-              ),
-            ],
-          ),
-        ),
-        Positioned(
-          top: 16,
-          right: 18,
-          child: GestureDetector(
-            onTap: () {
-              context.read<GetStartedScreenProvider>().handleBack(context);
-            },
-            child: Icon(Icons.close, size: 24, color: Colors.black),
-          ),
-        ),
-      ],
     );
   }
 }

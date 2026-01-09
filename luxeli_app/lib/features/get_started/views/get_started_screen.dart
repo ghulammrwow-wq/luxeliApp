@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
 import '../widgets/hotel_images_grid.dart';
 import '../widgets/hotel_logo.dart';
-import '../widgets/primary_button.dart';
+import '../../../shared_widgets/custom_button.dart';
+import '../../../shared_widgets/custom_success_dialog.dart';
+import '../widgets/qr_icon.dart';
 
 class GetStartedScreen extends StatelessWidget {
   const GetStartedScreen({super.key});
@@ -112,10 +114,23 @@ class GetStartedScreen extends StatelessWidget {
   Widget _buildGetStartedButton(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: PrimaryButton(
+      child: CustomButton(
         text: 'Get Started',
         onPressed: () {
-          context.read<GetStartedScreenProvider>().navigateToConnection();
+          CustomSuccessDialog.show(
+            context,
+
+            icon: const QrIcon(),
+            title: 'Scan your room QR',
+            message:
+                'Scan the QR code placed in your room to start your check-in and access hotel services instantly.',
+            buttonText: 'Scan',
+            showCloseButton: true,
+            onOkPressed: () {
+              Navigator.pop(context); // Close dialog
+              context.read<GetStartedScreenProvider>().navigateToScanner();
+            },
+          );
         },
       ),
     );

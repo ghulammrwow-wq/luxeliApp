@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:luxeli_app/shared_widgets/custom_button.dart';
 import 'package:luxeli_app/features/cleaning_services/models/cleaning_service_model.dart';
 import 'package:luxeli_app/features/cleaning_services/providers/cleaning_service_provider.dart';
-import 'package:luxeli_app/core/utils/asset_helper.dart';
-import 'package:luxeli_app/ui_components/buttons/primary_button.dart';
 
 class CleaningServiceDetailScreen extends StatelessWidget {
   final CleaningServiceModel service;
@@ -55,7 +54,7 @@ class CleaningServiceDetailScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(12),
                                 image: service.imagePath.isNotEmpty
                                     ? DecorationImage(
-                                        image: AssetImage(AssetHelper.normalizeAssetPath(service.imagePath)),
+                                        image: AssetImage(service.imagePath),
                                         fit: BoxFit.cover,
                                       )
                                     : null,
@@ -86,7 +85,9 @@ class CleaningServiceDetailScreen extends StatelessWidget {
                                 ),
                                 Container(
                                   padding: EdgeInsets.symmetric(
-                                      horizontal: 16, vertical: 8),
+                                    horizontal: 16,
+                                    vertical: 8,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: service.isFree
                                         ? Color(0xFF4CAF50)
@@ -133,7 +134,7 @@ class CleaningServiceDetailScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 32),
                             // Request button
-                            PrimaryButton(
+                            CustomButton(
                               text: 'Request Service',
                               onPressed: () {
                                 context
@@ -142,7 +143,8 @@ class CleaningServiceDetailScreen extends StatelessWidget {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                        'Service requested: ${service.title}'),
+                                      'Service requested: ${service.title}',
+                                    ),
                                     backgroundColor: Color(0xFF4CAF50),
                                   ),
                                 );

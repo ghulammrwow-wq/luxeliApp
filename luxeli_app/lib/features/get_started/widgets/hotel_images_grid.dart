@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:luxeli_app/core/constants/app_images.dart';
-import 'package:luxeli_app/core/utils/asset_helper.dart';
 
 class HotelImagesGrid extends StatelessWidget {
   const HotelImagesGrid({super.key});
@@ -62,10 +61,7 @@ class HotelImagesGrid extends StatelessWidget {
             topRight: Radius.circular(8),
             bottomRight: Radius.circular(8),
           ),
-          image: DecorationImage(
-            image: AssetImage(AssetHelper.normalizeAssetPath(asset)),
-            fit: BoxFit.cover,
-          ),
+          image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover),
         ),
       ),
     );
@@ -83,10 +79,7 @@ class HotelImagesGrid extends StatelessWidget {
             topLeft: Radius.circular(8),
             bottomLeft: Radius.circular(8),
           ),
-          image: DecorationImage(
-            image: AssetImage(AssetHelper.normalizeAssetPath(asset)),
-            fit: BoxFit.cover,
-          ),
+          image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover),
         ),
       ),
     );
@@ -109,10 +102,7 @@ class HotelImagesGrid extends StatelessWidget {
             bottomLeft: Radius.circular(8),
             bottomRight: Radius.circular(8),
           ),
-          image: DecorationImage(
-            image: AssetImage(AssetHelper.normalizeAssetPath(asset)),
-            fit: BoxFit.cover,
-          ),
+          image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover),
         ),
       ),
     );
@@ -131,10 +121,7 @@ class HotelImagesGrid extends StatelessWidget {
         height: 80,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
-          image: DecorationImage(
-            image: AssetImage(AssetHelper.normalizeAssetPath(asset)),
-            fit: BoxFit.cover,
-          ),
+          image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover),
         ),
       ),
     );

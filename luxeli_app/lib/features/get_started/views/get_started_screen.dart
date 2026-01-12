@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../providers/app_provider.dart';
+
 import '../widgets/hotel_images_grid.dart';
 import '../widgets/hotel_logo.dart';
 import '../../../shared_widgets/custom_button.dart';
 import '../../../shared_widgets/custom_success_dialog.dart';
 import '../widgets/qr_icon.dart';
+import 'scanner_screen.dart';
 
 class GetStartedScreen extends StatelessWidget {
   const GetStartedScreen({super.key});
@@ -128,7 +128,27 @@ class GetStartedScreen extends StatelessWidget {
             showCloseButton: true,
             onOkPressed: () {
               Navigator.pop(context); // Close dialog
-              context.read<GetStartedScreenProvider>().navigateToScanner();
+
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: Colors.transparent,
+                builder: (context) => Container(
+                  height: MediaQuery.of(context).size.height * 0.9,
+                  decoration: const BoxDecoration(
+                    color: Colors.black,
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(20),
+                    ),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(20),
+                    ),
+                    child: const ScannerScreen(),
+                  ),
+                ),
+              );
             },
           );
         },

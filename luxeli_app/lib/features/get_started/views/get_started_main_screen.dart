@@ -5,7 +5,7 @@ import '../providers/app_provider.dart';
 import 'get_started_screen.dart';
 import 'connection_screen.dart';
 import 'scanner_screen.dart';
-import 'confirm_info_screen.dart';
+import 'confirm_your_information.dart';
 
 class GetStartedMainScreen extends StatelessWidget {
   const GetStartedMainScreen({super.key});

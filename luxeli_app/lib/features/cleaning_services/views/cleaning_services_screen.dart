@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/cleaning_services/providers/cleaning_service_provider.dart';
 import 'package:luxeli_app/features/cleaning_services/models/cleaning_service_model.dart';
-import 'package:luxeli_app/core/utils/asset_helper.dart';
 
 class CleaningServicesScreen extends StatelessWidget {
   const CleaningServicesScreen({super.key});
@@ -85,9 +84,9 @@ class CleaningServicesScreen extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         // Show a simple dialog for now
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Selected: ${service.title}')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Selected: ${service.title}')));
       },
       child: Container(
         margin: EdgeInsets.only(bottom: 16),
@@ -107,7 +106,7 @@ class CleaningServicesScreen extends StatelessWidget {
                 borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
                 image: service.imagePath.isNotEmpty
                     ? DecorationImage(
-                        image: AssetImage(AssetHelper.normalizeAssetPath(service.imagePath)),
+                        image: AssetImage(service.imagePath),
                         fit: BoxFit.cover,
                       )
                     : null,
@@ -141,7 +140,10 @@ class CleaningServicesScreen extends StatelessWidget {
                         ),
                       ),
                       Container(
-                        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
                           color: service.isFree
                               ? Color(0xFF4CAF50)
@@ -149,7 +151,9 @@ class CleaningServicesScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Text(
-                          service.isFree ? 'FREE' : '\$${service.price.toStringAsFixed(0)}',
+                          service.isFree
+                              ? 'FREE'
+                              : '\$${service.price.toStringAsFixed(0)}',
                           style: TextStyle(
                             fontFamily: 'Fustat',
                             fontSize: 12,
@@ -191,7 +195,10 @@ class CleaningServicesScreen extends StatelessWidget {
                       SizedBox(width: 16),
                       if (!service.isAvailable)
                         Container(
-                          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.red.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(4),

@@ -103,14 +103,13 @@ class _FlushbarWidget extends StatefulWidget {
   final Duration duration;
 
   const _FlushbarWidget({
-    Key? key,
     required this.title,
     required this.message,
     required this.backgroundColor,
     required this.icon,
     required this.onDismiss,
     required this.duration,
-  }) : super(key: key);
+  });
 
   @override
   State<_FlushbarWidget> createState() => _FlushbarWidgetState();
@@ -190,7 +189,7 @@ class _FlushbarWidgetState extends State<_FlushbarWidget>
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.15),
+                    color: Colors.black,
                     blurRadius: 8,
                     offset: const Offset(0, 4),
                   ),

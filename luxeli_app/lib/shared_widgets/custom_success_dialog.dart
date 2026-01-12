@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/core/constants/app_colors.dart';
 import 'custom_button.dart';
 
 class CustomSuccessDialog extends StatelessWidget {
@@ -23,6 +24,7 @@ class CustomSuccessDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
+      backgroundColor: AppColors.lightGray,
       alignment: const Alignment(0, 0.9),
       insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),

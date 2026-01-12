@@ -1,7 +1,7 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import '../constants/app_config.dart';
-import '../utils/app_logger.dart';
 
 /// HTTP client service for making API requests
 class ApiClient {
@@ -53,7 +53,7 @@ class ApiClient {
   }) async {
     try {
       final url = Uri.parse(_buildUrl(endpoint));
-      AppLogger.log('GET Request: $url');
+      debugPrint('GET Request: $url');
 
       final response = await http.get(
         url,
@@ -62,7 +62,7 @@ class ApiClient {
 
       return _handleResponse(response);
     } catch (e) {
-      AppLogger.logError('GET request failed: $e');
+      debugPrint('GET request failed: $e');
       return ApiResponse(
         success: false,
         statusCode: 0,
@@ -79,7 +79,7 @@ class ApiClient {
   }) async {
     try {
       final url = Uri.parse(_buildUrl(endpoint));
-      AppLogger.log('POST Request: $url');
+      debugPrint('POST Request: $url');
 
       final response = await http.post(
         url,
@@ -89,7 +89,7 @@ class ApiClient {
 
       return _handleResponse(response);
     } catch (e) {
-      AppLogger.logError('POST request failed: $e');
+      debugPrint('POST request failed: $e');
       return ApiResponse(
         success: false,
         statusCode: 0,
@@ -106,7 +106,7 @@ class ApiClient {
   }) async {
     try {
       final url = Uri.parse(_buildUrl(endpoint));
-      AppLogger.log('PUT Request: $url');
+      debugPrint('PUT Request: $url');
 
       final response = await http.put(
         url,
@@ -116,7 +116,7 @@ class ApiClient {
 
       return _handleResponse(response);
     } catch (e) {
-      AppLogger.logError('PUT request failed: $e');
+      debugPrint('PUT request failed: $e');
       return ApiResponse(
         success: false,
         statusCode: 0,
@@ -132,7 +132,7 @@ class ApiClient {
   }) async {
     try {
       final url = Uri.parse(_buildUrl(endpoint));
-      AppLogger.log('DELETE Request: $url');
+      debugPrint('DELETE Request: $url');
 
       final response = await http.delete(
         url,
@@ -141,7 +141,7 @@ class ApiClient {
 
       return _handleResponse(response);
     } catch (e) {
-      AppLogger.logError('DELETE request failed: $e');
+      debugPrint('DELETE request failed: $e');
       return ApiResponse(
         success: false,
         statusCode: 0,
@@ -152,8 +152,8 @@ class ApiClient {
 
   /// Handle HTTP response
   ApiResponse _handleResponse(http.Response response) {
-    AppLogger.log('Response Status: ${response.statusCode}');
-    AppLogger.log('Response Body: ${response.body}');
+    debugPrint('Response Status: ${response.statusCode}');
+    debugPrint('Response Body: ${response.body}');
 
     if (response.statusCode >= 200 && response.statusCode < 300) {
       // Success response

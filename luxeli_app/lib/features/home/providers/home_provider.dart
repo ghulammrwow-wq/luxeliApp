@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:luxeli_app/core/constants/app_images.dart';
-import 'package:luxeli_app/core/utils/app_logger.dart';
+
 import '../models/activity_model.dart';
 
 class HomeProvider extends ChangeNotifier {
@@ -94,6 +94,6 @@ class HomeProvider extends ChangeNotifier {
 
   void requestService(String serviceId) {
     // Handle service request
-    AppLogger.log('Service requested: $serviceId');
+    debugPrint('Service requested: $serviceId');
   }
 }

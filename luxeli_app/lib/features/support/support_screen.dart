@@ -81,9 +81,7 @@ class SupportScreen extends StatelessWidget {
             ),
           ),
 
-          Positioned.fill(
-            child: Container(color: Colors.black.withOpacity(0.28)),
-          ),
+          Positioned.fill(child: Container(color: Colors.black)),
           Positioned.fill(child: Container(color: navyOverlay)),
           Positioned.fill(
             child: BackdropFilter(

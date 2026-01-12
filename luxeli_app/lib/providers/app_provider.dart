@@ -13,7 +13,6 @@ import 'package:luxeli_app/features/bookings/providers/booking_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import '../core/constants/app_config.dart';
-import 'app_state_provider.dart';
 
 class AppMultiProvider {
   static List<SingleChildWidget> providers(AppConfig config) {
@@ -30,7 +29,6 @@ class AppMultiProvider {
       ChangeNotifierProvider(create: (_) => ProfileProvider()),
       ChangeNotifierProvider(create: (_) => HousekeepingProvider()),
       ChangeNotifierProvider(create: (_) => BookingProvider()),
-      ChangeNotifierProvider(create: (_) => AppProvider(config)),
     ];
   }
 }

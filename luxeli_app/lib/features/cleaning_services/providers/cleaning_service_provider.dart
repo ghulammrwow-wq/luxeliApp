@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:luxeli_app/core/constants/app_images.dart';
-import 'package:luxeli_app/core/utils/app_logger.dart';
+
 import '../models/cleaning_service_model.dart';
 
 class CleaningServiceProvider extends ChangeNotifier {
@@ -29,7 +29,8 @@ class CleaningServiceProvider extends ChangeNotifier {
         CleaningServiceModel(
           id: '1',
           title: 'Standard Room Cleaning',
-          description: 'Regular cleaning of your room including dusting, vacuuming, and bathroom sanitization.',
+          description:
+              'Regular cleaning of your room including dusting, vacuuming, and bathroom sanitization.',
           imagePath: AppImages.onboarding1,
           price: 25.0,
           isFree: false,
@@ -39,7 +40,8 @@ class CleaningServiceProvider extends ChangeNotifier {
         CleaningServiceModel(
           id: '2',
           title: 'Deep Cleaning',
-          description: 'Thorough cleaning including all surfaces, appliances, and hard-to-reach areas.',
+          description:
+              'Thorough cleaning including all surfaces, appliances, and hard-to-reach areas.',
           imagePath: AppImages.onboarding2,
           price: 45.0,
           isFree: false,
@@ -49,7 +51,8 @@ class CleaningServiceProvider extends ChangeNotifier {
         CleaningServiceModel(
           id: '3',
           title: 'Premium Cleaning',
-          description: 'Complete room refresh with premium amenities and extra attention to detail.',
+          description:
+              'Complete room refresh with premium amenities and extra attention to detail.',
           imagePath: AppImages.onboarding3,
           price: 65.0,
           isFree: false,
@@ -59,7 +62,8 @@ class CleaningServiceProvider extends ChangeNotifier {
         CleaningServiceModel(
           id: '4',
           title: 'Eco-Friendly Cleaning',
-          description: 'Environmentally conscious cleaning using organic and biodegradable products.',
+          description:
+              'Environmentally conscious cleaning using organic and biodegradable products.',
           imagePath: AppImages.onboarding4,
           price: 35.0,
           isFree: false,
@@ -68,7 +72,7 @@ class CleaningServiceProvider extends ChangeNotifier {
         ),
       ];
     } catch (e) {
-      AppLogger.logError('Error loading cleaning services: $e');
+      debugPrint('Error loading cleaning services: $e');
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -86,13 +90,13 @@ class CleaningServiceProvider extends ChangeNotifier {
   }
 
   Future<void> requestService(CleaningServiceModel service) async {
-    AppLogger.log('Requesting cleaning service: ${service.title}');
+    debugPrint('Requesting cleaning service: ${service.title}');
     // In a real app, this would make an API call to request the service
     selectService(service);
-    
+
     // Simulate API call
     await Future.delayed(Duration(seconds: 1));
-    
+
     // Show success message or navigate to confirmation screen
   }
 }

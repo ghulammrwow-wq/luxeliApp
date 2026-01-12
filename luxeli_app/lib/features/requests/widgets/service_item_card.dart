@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:luxeli_app/features/home/models/activity_model.dart';
 import 'package:luxeli_app/features/home/providers/home_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:luxeli_app/core/utils/asset_helper.dart';
 
 class ServiceItemCard extends StatelessWidget {
   final ServiceItemModel item;
@@ -53,9 +52,7 @@ class ServiceItemCard extends StatelessWidget {
                     width: double.infinity,
                     decoration: BoxDecoration(
                       image: DecorationImage(
-                        image: AssetImage(
-                          AssetHelper.normalizeAssetPath(item.imagePath),
-                        ),
+                        image: AssetImage(item.imagePath),
                         fit: BoxFit.cover,
                       ),
                     ),

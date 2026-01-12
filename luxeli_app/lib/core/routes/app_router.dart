@@ -4,7 +4,7 @@ import 'package:luxeli_app/features/onboarding/widgets/language_selection_dailog
 import '../../features/splash/views/splash_screen.dart';
 import '../../features/onboarding/views/onboarding_screen.dart';
 import '../../features/get_started/views/get_started_main_screen.dart';
-import '../../features/get_started/views/confirm_info_screen.dart';
+import '../../features/get_started/views/confirm_your_information.dart';
 import '../../features/housekeeping/views/housekeeping_screen.dart';
 import '../../features/cleaning_services/views/cleaning_services_screen.dart';
 import '../../features/notifications/views/notification_screen.dart';

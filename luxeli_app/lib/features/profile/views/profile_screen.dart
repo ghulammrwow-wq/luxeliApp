@@ -81,10 +81,7 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                       ElevatedButton.icon(
-                        onPressed: () {
-                          // Handle logout
-                          print('Logout pressed');
-                        },
+                        onPressed: () {},
                         icon: const Icon(
                           Icons.logout,
                           color: Color(0xFFE53935),
@@ -227,7 +224,6 @@ class ProfileScreen extends StatelessWidget {
                                 'English', // Default selected language
                             onChanged: (String? newValue) {
                               // Handle language change
-                              print('Language changed to: $newValue');
                             },
                           ),
                           const Divider(
@@ -252,7 +248,7 @@ class ProfileScreen extends StatelessWidget {
                             icon: Icons.description_outlined,
                             title: 'Terms & Conditions',
                             showArrow: true,
-                            onTap: () => print('Terms & Conditions tapped'),
+                            onTap: () {},
                           ),
                           const Divider(
                             indent: 24,
@@ -265,7 +261,7 @@ class ProfileScreen extends StatelessWidget {
                             icon: Icons.privacy_tip_outlined,
                             title: 'Privacy Policy',
                             showArrow: true,
-                            onTap: () => print('Privacy Policy tapped'),
+                            onTap: () {},
                           ),
                         ],
                       ),
@@ -468,9 +464,7 @@ class ProfileNotificationItem extends StatelessWidget {
                 // Fallback if provider is not available
                 return Switch(
                   value: true,
-                  onChanged: (newValue) {
-                    print('ProfileProvider not available: $e');
-                  },
+                  onChanged: (newValue) {},
                   activeThumbColor: const Color(0xFF66BB6A),
                   inactiveThumbColor: const Color(0xFFE0E0E0),
                   inactiveTrackColor: const Color(0xFFF5F5F5),

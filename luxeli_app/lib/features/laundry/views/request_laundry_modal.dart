@@ -42,7 +42,10 @@ class _RequestLaundryModalState extends State<RequestLaundryModal> {
                     const SizedBox(width: 40),
                     const Text(
                       'Request laundry',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     IconButton(
                       icon: const Icon(Icons.close),
@@ -66,17 +69,24 @@ class _RequestLaundryModalState extends State<RequestLaundryModal> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Select your services', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    const Text(
+                      'Select your services',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
                     const SizedBox(height: 16),
                     GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        childAspectRatio: 1.2,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
-                      ),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            childAspectRatio: 1.2,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                          ),
                       itemCount: services.length,
                       itemBuilder: (context, index) {
                         final service = services[index];
@@ -88,10 +98,18 @@ class _RequestLaundryModalState extends State<RequestLaundryModal> {
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(
-                                color: selected ? const Color(0xFF0A3B78) : const Color(0xFFEAEAEA),
+                                color: selected
+                                    ? const Color(0xFF0A3B78)
+                                    : const Color(0xFFEAEAEA),
                                 width: selected ? 2 : 1,
                               ),
-                              boxShadow: [if (selected) BoxShadow(color: Color(0x220A3B78), blurRadius: 4)],
+                              boxShadow: [
+                                if (selected)
+                                  BoxShadow(
+                                    color: Color(0x220A3B78),
+                                    blurRadius: 4,
+                                  ),
+                              ],
                             ),
                             child: Stack(
                               children: [
@@ -99,9 +117,18 @@ class _RequestLaundryModalState extends State<RequestLaundryModal> {
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Icon(service['icon'], size: 32, color: const Color(0xFF0A3B78)),
+                                      Icon(
+                                        service['icon'],
+                                        size: 32,
+                                        color: const Color(0xFF0A3B78),
+                                      ),
                                       const SizedBox(height: 8),
-                                      Text(service['label'], style: const TextStyle(fontWeight: FontWeight.w500)),
+                                      Text(
+                                        service['label'],
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -114,17 +141,27 @@ class _RequestLaundryModalState extends State<RequestLaundryModal> {
                                           height: 20,
                                           decoration: BoxDecoration(
                                             color: Colors.white,
-                                            border: Border.all(color: Color(0xFF0A3B78), width: 2),
+                                            border: Border.all(
+                                              color: Color(0xFF0A3B78),
+                                              width: 2,
+                                            ),
                                             shape: BoxShape.circle,
                                           ),
-                                          child: const Icon(Icons.check, size: 14, color: Color(0xFF0A3B78)),
+                                          child: const Icon(
+                                            Icons.check,
+                                            size: 14,
+                                            color: Color(0xFF0A3B78),
+                                          ),
                                         )
                                       : Container(
                                           width: 20,
                                           height: 20,
                                           decoration: BoxDecoration(
                                             color: Colors.white,
-                                            border: Border.all(color: Color(0xFFEAEAEA), width: 1),
+                                            border: Border.all(
+                                              color: Color(0xFFEAEAEA),
+                                              width: 1,
+                                            ),
                                             shape: BoxShape.circle,
                                           ),
                                         ),
@@ -144,7 +181,13 @@ class _RequestLaundryModalState extends State<RequestLaundryModal> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Number of Units', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    const Text(
+                      'Number of Units',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     Container(
                       decoration: BoxDecoration(
@@ -156,17 +199,30 @@ class _RequestLaundryModalState extends State<RequestLaundryModal> {
                         children: [
                           const Padding(
                             padding: EdgeInsets.symmetric(horizontal: 12),
-                            child: Text('Units', style: TextStyle(color: Colors.grey)),
+                            child: Text(
+                              'Units',
+                              style: TextStyle(color: Colors.grey),
+                            ),
                           ),
                           const Spacer(),
                           IconButton(
                             icon: const Icon(Icons.remove),
-                            onPressed: () => setState(() { if (units > 1) units--; }),
+                            onPressed: () => setState(() {
+                              if (units > 1) units--;
+                            }),
                           ),
-                          Text(units.toString().padLeft(2, '0'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                          Text(
+                            units.toString().padLeft(2, '0'),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                            ),
+                          ),
                           IconButton(
                             icon: const Icon(Icons.add),
-                            onPressed: () => setState(() { units++; }),
+                            onPressed: () => setState(() {
+                              units++;
+                            }),
                           ),
                         ],
                       ),
@@ -180,7 +236,13 @@ class _RequestLaundryModalState extends State<RequestLaundryModal> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Pick up', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    const Text(
+                      'Pick up',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     Container(
                       decoration: BoxDecoration(
@@ -192,9 +254,21 @@ class _RequestLaundryModalState extends State<RequestLaundryModal> {
                         child: DropdownButton<String>(
                           value: pickupDay,
                           items: ['Today', 'Tomorrow', 'Pick a date']
-                              .map((e) => DropdownMenuItem(value: e, child: Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text(e))))
+                              .map(
+                                (e) => DropdownMenuItem(
+                                  value: e,
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                    ),
+                                    child: Text(e),
+                                  ),
+                                ),
+                              )
                               .toList(),
-                          onChanged: (val) => setState(() { pickupDay = val!; }),
+                          onChanged: (val) => setState(() {
+                            pickupDay = val!;
+                          }),
                         ),
                       ),
                     ),
@@ -209,9 +283,21 @@ class _RequestLaundryModalState extends State<RequestLaundryModal> {
                         child: DropdownButton<String>(
                           value: priority,
                           items: ['Normal', 'Urgent']
-                              .map((e) => DropdownMenuItem(value: e, child: Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text(e))))
+                              .map(
+                                (e) => DropdownMenuItem(
+                                  value: e,
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                    ),
+                                    child: Text(e),
+                                  ),
+                                ),
+                              )
                               .toList(),
-                          onChanged: (val) => setState(() { priority = val!; }),
+                          onChanged: (val) => setState(() {
+                            priority = val!;
+                          }),
                         ),
                       ),
                     ),
@@ -225,15 +311,23 @@ class _RequestLaundryModalState extends State<RequestLaundryModal> {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
-                      // TODO: Handle send request action
                       Navigator.of(context).pop();
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF0A3B78),
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
-                    child: const Text('Send request', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 16)),
+                    child: const Text(
+                      'Send request',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        fontSize: 16,
+                      ),
+                    ),
                   ),
                 ),
               ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:luxeli_app/core/utils/app_logger.dart';
+
 import '../models/request_model.dart';
 
 class RequestProvider extends ChangeNotifier {
@@ -51,7 +51,7 @@ class RequestProvider extends ChangeNotifier {
       _loadMockRequests();
     } catch (e) {
       _setError('Failed to load requests. Please try again.');
-      AppLogger.log('Error loading requests: $e');
+      debugPrint('Error loading requests: $e');
     } finally {
       _setLoading(false);
     }
@@ -157,7 +157,7 @@ class RequestProvider extends ChangeNotifier {
 
   void viewRequestDetails(String requestId) {
     // Navigate to request details screen
-    AppLogger.log('View request details: $requestId');
+    debugPrint('View request details: $requestId');
   }
 
   // Method to add a new request (to be connected to API)
@@ -170,7 +170,7 @@ class RequestProvider extends ChangeNotifier {
       notifyListeners();
     } catch (e) {
       _setError('Failed to add request. Please try again.');
-      AppLogger.log('Error adding request: $e');
+      debugPrint('Error adding request: $e');
     } finally {
       _setLoading(false);
     }
@@ -189,7 +189,7 @@ class RequestProvider extends ChangeNotifier {
       }
     } catch (e) {
       _setError('Failed to update request. Please try again.');
-      AppLogger.log('Error updating request: $e');
+      debugPrint('Error updating request: $e');
     } finally {
       _setLoading(false);
     }

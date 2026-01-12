@@ -10,7 +10,7 @@ import '../../../shared_widgets/custom_flushbar.dart';
 import '../../../shared_widgets/custom_button.dart';
 
 class Case2 extends StatefulWidget {
-  const Case2({Key? key}) : super(key: key);
+  const Case2({super.key});
 
   @override
   State<Case2> createState() => _Case2State();

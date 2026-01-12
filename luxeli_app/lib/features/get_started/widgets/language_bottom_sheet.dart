@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:luxeli_app/features/get_started/providers/language_provider.dart';
+import 'package:luxeli_app/shared_widgets/custom_button.dart';
 import 'package:provider/provider.dart';
-import 'package:luxeli_app/ui_components/buttons/primary_button.dart';
 
 class LanguageBottomSheet extends StatelessWidget {
   const LanguageBottomSheet({super.key});
@@ -108,7 +108,7 @@ class LanguageBottomSheet extends StatelessWidget {
   }
 
   Widget _buildConfirmButton(BuildContext context) {
-    return PrimaryButton(
+    return CustomButton(
       onPressed: () {
         Navigator.pushReplacementNamed(context, '/onboarding');
       },

@@ -36,7 +36,7 @@ class CustomButton extends StatelessWidget {
           ),
           elevation: 2,
           shadowColor: backgroundColor,
-          disabledBackgroundColor: backgroundColor.withOpacity(0.6),
+          disabledBackgroundColor: backgroundColor,
         ),
         child: isLoading
             ? const SizedBox(

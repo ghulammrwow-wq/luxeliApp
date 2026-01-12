@@ -104,9 +104,7 @@ class _LanguageOption extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected
-              ? const Color(0xFFCBEDFF).withOpacity(0.4)
-              : const Color(0xFFF8F9FA),
+          color: isSelected ? const Color(0xFFCBEDFF) : const Color(0xFFF8F9FA),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected ? const Color(0xFFCBEDFF) : Colors.grey,

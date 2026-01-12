@@ -1,6 +1,6 @@
 import '../../../core/services/api_client.dart';
 
-import '../../../core/utils/app_logger.dart';
+import 'package:flutter/foundation.dart';
 import '../models/room_model.dart';
 
 /// Service for Room-related API calls
@@ -13,7 +13,7 @@ class RoomService {
   /// Returns Room object if found, throws exception if not found or error occurs
   Future<Room> fetchRoomById(String partnerId, String roomId) async {
     try {
-      AppLogger.log(
+      debugPrint(
         'Fetching public room data for partnerId: $partnerId, roomId: $roomId',
       );
 
@@ -23,9 +23,9 @@ class RoomService {
       final response = await apiClient.get(endpoint);
 
       // LOGGING RAW RESPONSE
-      AppLogger.log('📡 RAW API RESPONSE (Room):');
-      AppLogger.log('   Status: ${response.statusCode}');
-      AppLogger.log('   Body:   ${response.data}');
+      debugPrint('📡 RAW API RESPONSE (Room):');
+      debugPrint('   Status: ${response.statusCode}');
+      debugPrint('   Body:   ${response.data}');
 
       if (response.success && response.data != null) {
         // Handle different response structures
@@ -35,7 +35,7 @@ class RoomService {
 
         if (roomData is Map<String, dynamic>) {
           final room = Room.fromJson(roomData);
-          AppLogger.log(
+          debugPrint(
             'Room fetched successfully: ${room.roomName} (${room.statusText})',
           );
           return room;
@@ -47,9 +47,7 @@ class RoomService {
       }
     } catch (e) {
       if (e.toString().contains('404')) {
-        AppLogger.log(
-          'Room not found (404). Treating as empty/available room.',
-        );
+        debugPrint('Room not found (404). Treating as empty/available room.');
         // Return a dummy room with empty status so the flow can continue to Case2
         return Room(
           roomId: roomId,
@@ -58,7 +56,7 @@ class RoomService {
           partnerId: partnerId,
         );
       }
-      AppLogger.logError('Error in fetchRoomById: $e');
+      debugPrint('Error in fetchRoomById: $e');
       rethrow;
     }
   }
@@ -66,7 +64,7 @@ class RoomService {
   /// Fetch all rooms (optional - for future use)
   Future<List<Room>> fetchAllRooms() async {
     try {
-      AppLogger.log('Fetching all rooms');
+      debugPrint('Fetching all rooms');
 
       final response = await apiClient.get(apiClient.config.rooms);
 
@@ -79,7 +77,7 @@ class RoomService {
           final rooms = roomsData
               .map((json) => Room.fromJson(json as Map<String, dynamic>))
               .toList();
-          AppLogger.log('Fetched ${rooms.length} rooms');
+          debugPrint('Fetched ${rooms.length} rooms');
           return rooms;
         } else {
           throw Exception('Invalid rooms data format');
@@ -88,7 +86,7 @@ class RoomService {
         throw Exception(response.error ?? 'Failed to fetch rooms');
       }
     } catch (e) {
-      AppLogger.logError('Error fetching rooms: $e');
+      debugPrint('Error fetching rooms: $e');
       rethrow;
     }
   }
@@ -96,7 +94,7 @@ class RoomService {
   /// Update room status (optional - for future use)
   Future<Room> updateRoomStatus(String roomId, RoomStatus newStatus) async {
     try {
-      AppLogger.log('Updating room $roomId status to ${newStatus.name}');
+      debugPrint('Updating room $roomId status to ${newStatus.name}');
 
       final endpoint = apiClient.config.roomById(roomId);
       final response = await apiClient.put(
@@ -111,7 +109,7 @@ class RoomService {
 
         if (roomData is Map<String, dynamic>) {
           final room = Room.fromJson(roomData);
-          AppLogger.log('Room status updated successfully');
+          debugPrint('Room status updated successfully');
           return room;
         } else {
           throw Exception('Invalid room data format');
@@ -120,7 +118,7 @@ class RoomService {
         throw Exception(response.error ?? 'Failed to update room status');
       }
     } catch (e) {
-      AppLogger.logError('Error updating room status: $e');
+      debugPrint('Error updating room status: $e');
       rethrow;
     }
   }

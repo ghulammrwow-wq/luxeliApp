@@ -101,15 +101,15 @@ class RequestModel {
   String get iconPath {
     switch (type) {
       case RequestType.housekeeping:
-        return 'assets/icons/housekeeping.svg';
+        return 'assets/appicons/housekeepingicon.svg';
       case RequestType.laundry:
-        return 'assets/icons/laundry.svg';
+        return 'assets/appicons/whitelaundaryicon.svg';
       case RequestType.delivery:
-        return 'assets/icons/delivery.svg';
+        return 'assets/appicons/whitecleaningbukiticon.svg';
       case RequestType.roomService:
-        return 'assets/icons/room_service.svg';
+        return 'assets/appicons/bluerequesticon.svg';
       case RequestType.maintenance:
-        return 'assets/icons/maintenance.svg';
+        return 'assets/appicons/othericon.svg';
     }
   }
 

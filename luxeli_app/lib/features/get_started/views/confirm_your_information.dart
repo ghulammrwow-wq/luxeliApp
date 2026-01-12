@@ -198,33 +198,23 @@ class ConfirmInfoScreen extends StatelessWidget {
       child: CustomButton(
         text: "It's me",
         onPressed: () {
-          showModalBottomSheet(
+          showDialog(
             context: context,
-            isScrollControlled: true,
-            backgroundColor: Colors.transparent,
             builder: (context) {
-              return Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(30),
+              return CustomSuccessDialog(
+                icon: const Icon(
+                  Icons.check_circle,
+                  size: 50,
+                  color: Colors.green,
                 ),
-                padding: const EdgeInsets.all(12),
-                margin: const EdgeInsets.only(top: 50),
-                child: CustomSuccessDialog(
-                  icon: const Icon(
-                    Icons.check_circle,
-                    size: 50,
-                    color: Colors.green,
-                  ),
-                  title: 'Verification successful',
-                  message:
-                      'Your identity has been confirmed. You can now start using the hotel app and access all services.',
-                  buttonText: 'Start using the app',
-                  onOkPressed: () {
-                    Navigator.of(context).pop();
-                    Navigator.pushReplacementNamed(context, '/home');
-                  },
-                ),
+                title: 'Verification successful',
+                message:
+                    'Your identity has been confirmed. You can now start using the hotel app and access all services.',
+                buttonText: 'Start using the app',
+                onOkPressed: () {
+                  Navigator.of(context).pop();
+                  Navigator.pushReplacementNamed(context, '/home');
+                },
               );
             },
           );

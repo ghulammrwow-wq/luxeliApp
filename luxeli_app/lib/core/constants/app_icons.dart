@@ -1,16 +1,17 @@
 class AppIcons {
   // SVG Icons
-  static const String housekeeping = 'assets/icons/housekeepingicon.svg';
-  static const String housekeepingMain = 'assets/icons/housekeeping-main.svg';
-  static const String filter = 'assets/icons/filter-vertical.svg';
-  static const String cleaning = 'assets/icons/cleaning-bucket.svg';
-  static const String home = 'assets/icons/home-04.svg';
-  static const String file = 'assets/icons/file-02.svg';
-  static const String menuSquare = 'assets/icons/menu-square.svg';
-  static const String statusError = 'assets/icons/status_error.svg';
-  static const String userCircle = 'assets/icons/user-circle.svg';
-  static const String luxe = 'assets/images/icons/iconLuxeli.png';
-  static const String qrCode = 'assets/images/icons/qr_code.png';
-  static const String splashLogo = 'assets/icons/splashIcon.svg';
-  static const String appLogo = 'assets/icons/applogooutline.svg';
+  static const String housekeeping = 'assets/appicons/housekeepingicon.svg';
+  static const String housekeepingMain =
+      'assets/appicons/housekeeping-main.svg';
+  static const String filter = 'assets/appicons/filter-vertical.svg';
+  static const String cleaning = 'assets/appicons/cleaning-bucket.svg';
+  static const String home = 'assets/appicons/home-04.svg';
+  static const String file = 'assets/appicons/file-02.svg';
+  static const String menuSquare = 'assets/appicons/menu-square.svg';
+  static const String statusError = 'assets/appicons/status_error.svg';
+  static const String userCircle = 'assets/appicons/user-circle.svg';
+
+  // New icons added
+  static const String splashLogo = 'assets/appicons/splashIcon.svg';
+  static const String appLogo = 'assets/appicons/applogooutline.svg';
 }

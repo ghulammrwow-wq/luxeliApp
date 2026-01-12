@@ -83,7 +83,7 @@ class _Case2State extends State<Case2> {
                                       child: Padding(
                                         padding: const EdgeInsets.all(10.0),
                                         child: SvgPicture.asset(
-                                          'assets/icons/crossIcon.svg',
+                                          'assets/appicons/crossIcon.svg',
                                           colorFilter: const ColorFilter.mode(
                                             Colors.black,
                                             BlendMode.srcIn,

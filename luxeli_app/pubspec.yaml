@@ -119,9 +119,7 @@ flutter:
     - assets/images/
     
     # Include icon assets
-    - assets/icons/
-    - assets/images/icons/iconLuxeli.png
-    - assets/images/icons/qr_code.png
+    - assets/appicons/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

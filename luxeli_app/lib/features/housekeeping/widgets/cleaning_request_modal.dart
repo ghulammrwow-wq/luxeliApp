@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/cleaning_type_card.dart';
+import 'package:luxeli_app/features/housekeeping/widgets/custom_cleaning_sheet.dart';
 import 'package:luxeli_app/core/routes/app_routes.dart';
 import 'package:luxeli_app/core/constants/app_svg_icons.dart';
 import 'dart:math';
@@ -82,13 +83,11 @@ class CleaningRequestModal extends StatelessWidget {
       backgroundColor: Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       child: Container(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         child: ValueListenableBuilder<String>(
           valueListenable: selectedCleaningType,
           builder: (context, currentType, _) {
-            final bool showDate = currentType == 'Full room';
-            // Show time picker for both Full room and Quick refresh to prevent layout shrinking
-            final bool showTimePicker = currentType != 'Custom';
+            final bool showTimePicker = currentType == 'Full room';
 
             return Column(
               mainAxisSize: MainAxisSize.min,
@@ -97,28 +96,21 @@ class CleaningRequestModal extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // Use Visibility to maintain size/layout when date is hidden
-                    Visibility(
-                      visible: showDate,
-                      maintainSize: true,
-                      maintainAnimation: true,
-                      maintainState: true,
-                      child: const Text(
-                        '15/09/2025', // Static date for now
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF333333),
-                        ),
+                    const Text(
+                      '15/09/2025', // Static date for now
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontFamily: "Fustat",
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF333333),
                       ),
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.close, color: Color(0xFF757575)),
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
+                    const Spacer(),
+
+                    Icon(Icons.close, color: Color(0xFF757575)),
                   ],
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 12),
                 const Text(
                   'Cleaning type',
                   style: TextStyle(
@@ -133,14 +125,13 @@ class CleaningRequestModal extends StatelessWidget {
                   children: [
                     Expanded(
                       child: CleaningTypeCard(
-                        assetPath: AppSvgIcons
-                            .housekeeping, // Using housekeeping icon for Full Room (bed-like not found yet)
+                        assetPath: AppSvgIcons.bad,
                         title: 'Full room',
                         isSelected: currentType == 'Full room',
                         onTap: () => selectedCleaningType.value = 'Full room',
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 6),
                     Expanded(
                       child: CleaningTypeCard(
                         assetPath: AppSvgIcons.quickRefresh,
@@ -150,24 +141,27 @@ class CleaningRequestModal extends StatelessWidget {
                             selectedCleaningType.value = 'Quick refresh',
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 6),
                     Expanded(
                       child: CleaningTypeCard(
                         assetPath: AppSvgIcons
                             .filterVertical, // Using filter/sliders for Custom
                         title: 'Custom',
                         isSelected: currentType == 'Custom',
-                        onTap: () => selectedCleaningType.value = 'Custom',
+                        onTap: () {
+                          Navigator.pop(context); // Close current dialog
+                          RequestCleaningBottomSheet.show(
+                            context,
+                          ); // Open Custom Sheet
+                        },
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
                 // Wrap Time Picker in Visibility to maintain size for Custom/Quick Refresh if needed
                 Visibility(
-                  visible:
-                      currentType !=
-                      'Custom', // Visible for Full room & Quick refresh
+                  visible: showTimePicker, // Only visible for Full room
                   maintainSize: true,
                   maintainAnimation: true,
                   maintainState: true,
@@ -242,7 +236,7 @@ class CleaningRequestModal extends StatelessWidget {
                         builder: (context, currentTime, child) {
                           return Container(
                             height:
-                                150, // Fixed height for the scrollable time list
+                                120, // Fixed height for the scrollable time list
                             decoration: BoxDecoration(
                               color: const Color(0xFFF5F5F5),
                               borderRadius: BorderRadius.circular(12),

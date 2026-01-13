@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:luxeli_app/core/constants/app_icons.dart';
 import 'package:luxeli_app/core/constants/app_svg_icons.dart';
 import 'package:luxeli_app/features/delivery/views/delivery_screen.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/request_option_card.dart';

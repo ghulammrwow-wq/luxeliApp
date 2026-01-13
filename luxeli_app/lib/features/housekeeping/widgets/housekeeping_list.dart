@@ -60,27 +60,27 @@ class HousekeepingList extends StatelessWidget {
           itemBuilder: (context, index) {
             final dateKey = sortedKeys[index];
             final requestsForDate = groupedRequests[dateKey]!;
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 12,
-                  ),
-                  child: Text(
-                    dateKey,
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Today",
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF333333),
                     ),
                   ),
-                ),
-                ...requestsForDate.map(
-                  (request) => HousekeepingRequestCard(request: request),
-                ),
-              ],
+
+                  Divider(),
+
+                  ...requestsForDate.map(
+                    (request) => HousekeepingRequestCard(request: request),
+                  ),
+                ],
+              ),
             );
           },
         );

@@ -21,7 +21,7 @@ class CleaningTypeCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         height: 100, // Fixed height based on image
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
         decoration: BoxDecoration(
           color: isSelected ? const Color(0xFFE3F2FD) : Colors.white,
           borderRadius: BorderRadius.circular(16),
@@ -47,7 +47,7 @@ class CleaningTypeCard extends StatelessWidget {
                         : const Color(0xFF000000), // Icons seem black in image
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
                 Text(
                   title,
                   textAlign: TextAlign.center,
@@ -77,8 +77,8 @@ class CleaningTypeCard extends StatelessWidget {
                 child: isSelected
                     ? Center(
                         child: Container(
-                          width: 8,
-                          height: 8,
+                          width: 6,
+                          height: 6,
                           decoration: const BoxDecoration(
                             color: Color(0xFF2196F3),
                             shape: BoxShape.circle,

@@ -148,10 +148,8 @@ class CleaningServiceDetailScreen extends StatelessWidget {
                                     backgroundColor: Color(0xFF4CAF50),
                                   ),
                                 );
-                                // Navigate back after a short delay
-                                Future.delayed(Duration(seconds: 2), () {
-                                  Navigator.of(context).pop();
-                                });
+                                // Navigate back immediately
+                                Navigator.of(context).pop();
                               },
                             ),
                           ],

@@ -14,13 +14,14 @@ class SupportScreen extends StatelessWidget {
   static const double cardHeight = 64.0;
   static const Color navyOverlay = Color.fromRGBO(6, 51, 106, 0.25);
   void _copyAndShow(BuildContext context, String text) async {
+    final messenger = ScaffoldMessenger.of(context);
     await Clipboard.setData(ClipboardData(text: text));
-    ScaffoldMessenger.of(context).removeCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: const Text('Copied to clipboard'),
+    messenger.removeCurrentSnackBar();
+    messenger.showSnackBar(
+      const SnackBar(
+        content: Text('Copied to clipboard'),
         behavior: SnackBarBehavior.floating,
-        margin: const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
+        margin: EdgeInsets.symmetric(horizontal: 40, vertical: 16),
       ),
     );
   }

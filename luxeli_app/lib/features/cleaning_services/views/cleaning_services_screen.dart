@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/cleaning_services/providers/cleaning_service_provider.dart';
 import 'package:luxeli_app/features/cleaning_services/models/cleaning_service_model.dart';
+import 'package:luxeli_app/shared_widgets/custom_flushbar.dart';
 
 class CleaningServicesScreen extends StatelessWidget {
   const CleaningServicesScreen({super.key});
@@ -84,9 +85,12 @@ class CleaningServicesScreen extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         // Show a simple dialog for now
-        ScaffoldMessenger.of(
+        // Show a simple dialog for now
+        CustomFlushbar.showInfo(
           context,
-        ).showSnackBar(SnackBar(content: Text('Selected: ${service.title}')));
+          title: 'Selected',
+          message: service.title,
+        );
       },
       child: Container(
         margin: EdgeInsets.only(bottom: 16),

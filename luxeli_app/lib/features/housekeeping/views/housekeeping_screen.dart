@@ -7,7 +7,8 @@ import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_list.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/add_request_options_modal.dart';
-import 'package:luxeli_app/core/constants/app_icons.dart';
+import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
+
 import 'package:luxeli_app/core/constants/app_images.dart';
 
 class HousekeepingScreen extends StatelessWidget {
@@ -15,16 +16,31 @@ class HousekeepingScreen extends StatelessWidget {
   const HousekeepingScreen({super.key, this.icon});
   @override
   Widget build(BuildContext context) {
+    final qrProvider = Provider.of<QRScannerProvider>(context, listen: false);
     final housekeepingProvider = Provider.of<HousekeepingProvider>(context);
+
+    // Fetch requests if not already initialized for this session
+    if (!housekeepingProvider.isInitialized &&
+        !housekeepingProvider.isLoading) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        housekeepingProvider.fetchRequests(
+          roomId: qrProvider.scannedRoom?.roomId,
+          partnerId: qrProvider.scannedRoom?.partnerId,
+        );
+      });
+    }
+
     final hasRequests = housekeepingProvider.requests.isNotEmpty;
     return Scaffold(
-      backgroundColor: Color(0xFFF6F7F8),
+      backgroundColor: const Color(0xFFF6F7F8),
       appBar: AppBar(
         title: const Text("Housekeeping"),
         titleSpacing: 0,
         leading: Center(
           child: CustomBackButton(
             onPressed: () {
+              // Reset initialized state so it refetches next time we enter (if needed)
+              housekeepingProvider.resetInitialization();
               Navigator.of(context).pop();
             },
           ),
@@ -45,7 +61,7 @@ class HousekeepingScreen extends StatelessWidget {
                       Expanded(
                         flex: 2,
                         child: Padding(
-                          padding: EdgeInsetsGeometry.only(left: 16.0),
+                          padding: const EdgeInsets.only(left: 16.0),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: const [
@@ -120,12 +136,8 @@ class HousekeepingScreen extends StatelessWidget {
                             ),
                           ),
                           Container(
-                            padding: EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: Color(0xFFE0E0E0),
-                                width: 0.5,
-                              ),
+                            padding: const EdgeInsets.all(8),
+                            decoration: const BoxDecoration(
                               color: Color(0xFFF6F7F8),
                               shape: BoxShape.circle,
                             ),
@@ -133,14 +145,18 @@ class HousekeepingScreen extends StatelessWidget {
                               onTap: () {
                                 CustomFilterDialog.show(context);
                               },
-                              child: CustomSvgIcon(assetPath: AppIcons.filter),
+                              child: const CustomSvgIcon(
+                                assetPath: AppSvgIcons.filterVertical,
+                              ),
                             ),
                           ),
                         ],
                       ),
                     ),
                     Expanded(
-                      child: hasRequests
+                      child: housekeepingProvider.isLoading
+                          ? const Center(child: CircularProgressIndicator())
+                          : hasRequests
                           ? const HousekeepingList()
                           : _buildNoRequestsState(),
                     ),

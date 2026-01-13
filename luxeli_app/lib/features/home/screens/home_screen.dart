@@ -7,6 +7,7 @@ import '../providers/home_provider.dart';
 import '../widgets/activity_cards_section.dart';
 import '../widgets/most_requested_section.dart';
 import '../widgets/onboarding_overlay.dart';
+import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -27,24 +28,33 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           Positioned(
-            top: 80,
+            top: 70,
             left: 0,
             right: 0,
             child: Center(
-              child: RichText(
-                text: TextSpan(
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-                  children: [
-                    TextSpan(
-                      text: 'Welcome to ',
-                      style: TextStyle(color: Colors.grey.shade300),
+              child: Consumer<QRScannerProvider>(
+                builder: (context, qrProvider, _) {
+                  final guestName = qrProvider.assignedGuest?.guestName;
+                  return RichText(
+                    text: TextSpan(
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w400,
+                        fontFamily: 'Poppins',
+                      ),
+                      children: [
+                        TextSpan(
+                          text: guestName != null ? 'Welcome, ' : 'Welcome to ',
+                          style: TextStyle(color: Colors.grey.shade300),
+                        ),
+                        TextSpan(
+                          text: guestName ?? 'Château Meridian',
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                      ],
                     ),
-                    TextSpan(
-                      text: 'Château Meridian',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ],
-                ),
+                  );
+                },
               ),
             ),
           ),

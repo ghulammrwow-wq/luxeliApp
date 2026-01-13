@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/home/providers/home_provider.dart';
-import 'package:luxeli_app/ui_components/widgets/svg_icon.dart';
-import 'package:luxeli_app/core/constants/app_icons.dart';
+import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
+import 'package:luxeli_app/core/constants/app_svg_icons.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/add_request_options_modal.dart';
 
 class LuxeliBottomNavBar extends StatelessWidget {
@@ -48,26 +48,26 @@ class LuxeliBottomNavBar extends StatelessWidget {
               children: [
                 _buildNavItem(
                   context,
-                  svgIconAsset: AppIcons.home,
+                  svgIconAsset: AppSvgIcons.home04,
                   label: 'Home',
                   index: 0,
                 ),
                 _buildNavItem(
                   context,
-                  svgIconAsset: AppIcons.file,
+                  svgIconAsset: AppSvgIcons.file02,
                   label: 'Requests',
                   index: 1,
                 ),
                 _buildCenterButton(context),
                 _buildNavItem(
                   context,
-                  svgIconAsset: AppIcons.statusError,
+                  svgIconAsset: AppSvgIcons.statusError,
                   label: 'Support',
                   index: 3,
                 ),
                 _buildNavItem(
                   context,
-                  svgIconAsset: AppIcons.userCircle,
+                  svgIconAsset: AppSvgIcons.userCircle,
                   label: 'Profile',
                   index: 4,
                 ),
@@ -110,9 +110,10 @@ class LuxeliBottomNavBar extends StatelessWidget {
               padding: const EdgeInsets.all(1.83),
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(),
-              child: SvgIcon(
-                assetName: svgIconAsset,
-                size: 18.33,
+              child: CustomSvgIcon(
+                assetPath: svgIconAsset,
+                width: 18.33,
+                height: 18.33,
                 color: isActive
                     ? Color(0xFF4195BF)
                     : Color(0xFF212121).withValues(alpha: 0.6),
@@ -184,9 +185,10 @@ class LuxeliBottomNavBar extends StatelessWidget {
                         ),
                       ],
                     ),
-                    child: SvgIcon(
-                      assetName: AppIcons.menuSquare,
-                      size: 24,
+                    child: CustomSvgIcon(
+                      assetPath: AppSvgIcons.menuSquare,
+                      width: 24,
+                      height: 24,
                       color: Colors.white,
                     ),
                   ),

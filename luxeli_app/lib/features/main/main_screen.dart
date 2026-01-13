@@ -6,8 +6,8 @@ import 'package:luxeli_app/features/support/support_screen.dart';
 import 'package:luxeli_app/features/profile/views/profile_screen.dart';
 import 'package:luxeli_app/features/home/providers/home_provider.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/add_request_options_modal.dart';
-import 'package:luxeli_app/ui_components/widgets/svg_icon.dart';
-import 'package:luxeli_app/core/constants/app_icons.dart';
+import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
+import 'package:luxeli_app/core/constants/app_svg_icons.dart';
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
@@ -60,14 +60,14 @@ class MainScreen extends StatelessWidget {
                     children: [
                       _buildNavItem(
                         context,
-                        AppIcons.home,
+                        AppSvgIcons.home04,
                         'Home',
                         0,
                         homeProvider,
                       ),
                       _buildNavItem(
                         context,
-                        AppIcons.file,
+                        AppSvgIcons.file02,
                         'Requests',
                         1,
                         homeProvider,
@@ -75,14 +75,14 @@ class MainScreen extends StatelessWidget {
                       _buildCenterButton(context, homeProvider),
                       _buildNavItem(
                         context,
-                        AppIcons.statusError,
+                        AppSvgIcons.statusError,
                         'Support',
                         3,
                         homeProvider,
                       ),
                       _buildNavItem(
                         context,
-                        AppIcons.userCircle,
+                        AppSvgIcons.userCircle,
                         'Profile',
                         4,
                         homeProvider,
@@ -116,8 +116,8 @@ class MainScreen extends StatelessWidget {
             SizedBox(
               width: 24,
               height: 24,
-              child: SvgIcon(
-                assetName: svgAsset,
+              child: CustomSvgIcon(
+                assetPath: svgAsset,
                 color: isSelected
                     ? Color(0xFF4195BF)
                     : Color(0xFF212121).withValues(alpha: 0.6),
@@ -158,10 +158,11 @@ class MainScreen extends StatelessWidget {
           shape: BoxShape.circle,
         ),
         child: Center(
-          child: SvgIcon(
-            assetName: AppIcons.menuSquare,
+          child: CustomSvgIcon(
+            assetPath: AppSvgIcons.menuSquare,
             color: Colors.white,
-            size: 24,
+            width: 24,
+            height: 24,
           ),
         ),
       ),

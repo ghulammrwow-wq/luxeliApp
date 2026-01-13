@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/shared_widgets/custom_flushbar.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
 import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
@@ -38,12 +39,27 @@ class _SpecialsScreenState extends State<SpecialsScreen> {
       notes: (title.isNotEmpty ? '$title - ' : '') + desc,
     );
 
-    Provider.of<HousekeepingProvider>(context, listen: false).addRequest(newRequest);
+    Provider.of<HousekeepingProvider>(
+      context,
+      listen: false,
+    ).addRequest(newRequest);
 
     // Navigate to ServiceScreen for Specials so the user sees the list (filtered by 'Special')
-    Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const ServiceScreen(title: 'Special', subtitle: 'Customized service', icon: Icons.star_border)));
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (_) => const ServiceScreen(
+          title: 'Special',
+          subtitle: 'Customized service',
+          icon: Icons.star_border,
+        ),
+      ),
+    );
 
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Special request created')));
+    CustomFlushbar.showSuccess(
+      context,
+      title: 'Success',
+      message: 'Special request created',
+    );
   }
 
   @override
@@ -73,8 +89,16 @@ class _SpecialsScreenState extends State<SpecialsScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const SizedBox(width: 44),
-                        Text('Customized request', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
-                        IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.of(context).pop()),
+                        Text(
+                          'Customized request',
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.close),
+                          onPressed: () => Navigator.of(context).pop(),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -87,29 +111,50 @@ class _SpecialsScreenState extends State<SpecialsScreen> {
                     const Divider(height: 1),
                     const SizedBox(height: 16),
 
-                    const Text('Title', style: TextStyle(fontWeight: FontWeight.w600)),
+                    const Text(
+                      'Title',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
                     const SizedBox(height: 8),
                     Container(
-                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.grey.shade200)),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.grey.shade200),
+                      ),
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: TextField(
                         controller: _titleController,
-                        decoration: const InputDecoration(border: InputBorder.none, hintText: 'Write here...'),
+                        decoration: const InputDecoration(
+                          border: InputBorder.none,
+                          hintText: 'Write here...',
+                        ),
                       ),
                     ),
                     const SizedBox(height: 16),
 
-                    const Text('Description', style: TextStyle(fontWeight: FontWeight.w600)),
+                    const Text(
+                      'Description',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
                     const SizedBox(height: 8),
                     Expanded(
                       child: Container(
-                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.grey.shade200)),
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: Colors.grey.shade200),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
                         child: TextField(
                           controller: _descController,
                           maxLines: null,
                           expands: true,
-                          decoration: const InputDecoration(border: InputBorder.none, hintText: 'Write here...'),
+                          decoration: const InputDecoration(
+                            border: InputBorder.none,
+                            hintText: 'Write here...',
+                          ),
                         ),
                       ),
                     ),
@@ -129,9 +174,18 @@ class _SpecialsScreenState extends State<SpecialsScreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF0A3B78),
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
-                  child: const Text('Send request', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+                  child: const Text(
+                    'Send request',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
                 ),
               ),
             ),

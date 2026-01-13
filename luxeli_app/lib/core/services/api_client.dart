@@ -154,6 +154,7 @@ class ApiClient {
   ApiResponse _handleResponse(http.Response response) {
     debugPrint('Response Status: ${response.statusCode}');
     debugPrint('Response Body: ${response.body}');
+    debugPrint('Response Headers: ${response.headers}');
 
     if (response.statusCode >= 200 && response.statusCode < 300) {
       // Success response

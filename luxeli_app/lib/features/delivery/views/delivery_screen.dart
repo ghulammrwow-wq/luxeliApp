@@ -1,11 +1,13 @@
 import 'dart:math';
+import 'package:luxeli_app/shared_widgets/custom_flushbar.dart';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
-import 'package:luxeli_app/features/services/service_screen.dart';
+import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
+import 'package:luxeli_app/core/routes/app_routes.dart';
 
 class ItemsNeededSheet extends StatefulWidget {
   final String serviceTitle;
@@ -494,14 +496,6 @@ class _ConfirmRequestModalState extends State<ConfirmRequestModal> {
     endTime = TimeOfDay.now().replacing(hour: TimeOfDay.now().hour + 1);
   }
 
-  IconData _iconForService(String title) {
-    final lower = title.toLowerCase();
-    if (lower.contains('deliver')) return Icons.delivery_dining_outlined;
-    if (lower.contains('laundry')) return Icons.local_laundry_service_outlined;
-    if (lower.contains('housekeep')) return Icons.cleaning_services_outlined;
-    return Icons.local_offer_outlined;
-  }
-
   Future<void> _pickTime(bool isStart) async {
     final t = await showTimePicker(
       context: context,
@@ -513,57 +507,84 @@ class _ConfirmRequestModalState extends State<ConfirmRequestModal> {
   }
 
   void _sendRequest() {
-    // Build items map
-    final Map<String, int> itemsMap = {};
-    selected.forEach((idx, qty) {
-      final it = widget.items[idx];
-      itemsMap[it.title] = qty;
-    });
+    try {
+      // Build items map
+      final Map<String, int> itemsMap = {};
+      selected.forEach((idx, qty) {
+        final it = widget.items[idx];
+        itemsMap[it.title] = qty;
+      });
 
-    final random = Random();
-    final String requestId = (random.nextInt(90000) + 10000).toString();
+      final random = Random();
+      final String requestId = (random.nextInt(90000) + 10000).toString();
 
-    final notes =
-        'Method: $deliveryMethod; Window: ${startTime?.format(context) ?? ''} - ${endTime?.format(context) ?? ''}; Priority: $priority';
+      final notes =
+          'Method: $deliveryMethod; Window: ${startTime?.format(context) ?? ''} - ${endTime?.format(context) ?? ''}; Priority: $priority';
 
-    final newRequest = HousekeepingRequest(
-      id: requestId,
-      serviceType: widget.serviceTitle.isEmpty
-          ? 'Items needed'
-          : widget.serviceTitle,
-      requestTime: DateTime.now(),
-      items: itemsMap,
-      notes: notes,
-    );
+      final qrProvider = Provider.of<QRScannerProvider>(context, listen: false);
 
-    Provider.of<HousekeepingProvider>(
-      context,
-      listen: false,
-    ).addRequest(newRequest);
+      final roomId = qrProvider.scannedRoom?.roomId;
+      final partnerId = qrProvider.scannedRoom?.partnerId;
+      final roomName = qrProvider.scannedRoom?.roomName;
+      final guestName = qrProvider.assignedGuest?.guestName;
+      final guestPhone = qrProvider.assignedGuest?.guestPhone;
 
-    // Close modal and the underlying items sheet, then navigate to the service screen so user sees the new request
-    Navigator.of(context).pop(); // close confirm modal
-    Navigator.of(context).pop(); // close items sheet
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ServiceScreen(
-          title: widget.serviceTitle,
-          subtitle: '${widget.serviceTitle} requests',
-          icon: _iconForService(widget.serviceTitle),
-        ),
-      ),
-    );
+      final newRequest = HousekeepingRequest(
+        id: requestId,
+        serviceType: widget.serviceTitle.isEmpty
+            ? 'Items needed'
+            : widget.serviceTitle,
+        requestTime: DateTime.now(),
+        items: itemsMap,
+        notes: notes,
+        roomId: roomId,
+        partnerId: partnerId,
+        roomName: roomName,
+        guestName: guestName,
+        guestPhone: guestPhone,
+      );
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: const Text('Request sent successfully'),
-        duration: const Duration(seconds: 2),
-        backgroundColor: Colors.green,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        margin: const EdgeInsets.all(16),
-      ),
-    );
+      Provider.of<HousekeepingProvider>(context, listen: false)
+          .addRequest(newRequest)
+          .then((_) {
+            if (context.mounted) {
+              // Close modal and the underlying items sheet, then navigate to the service screen so user sees the new request
+              Navigator.of(context).pop(); // close confirm modal
+              Navigator.of(context).pop(); // close items sheet
+
+              Navigator.of(context).pushNamed(AppRoutes.housekeeping);
+
+              CustomFlushbar.showSuccess(
+                context,
+                title: 'Success',
+                message: 'Request sent successfully',
+                duration: const Duration(seconds: 2),
+              );
+            }
+          })
+          .catchError((e) {
+            if (context.mounted) {
+              final provider = Provider.of<HousekeepingProvider>(
+                context,
+                listen: false,
+              );
+              CustomFlushbar.showError(
+                context,
+                title: 'Request Failed',
+                message:
+                    provider.error ??
+                    e.toString().replaceFirst('Exception: ', ''),
+              );
+            }
+          });
+    } catch (e) {
+      debugPrint('Error preparing request: $e');
+      CustomFlushbar.showError(
+        context,
+        title: 'Error',
+        message: 'Failed to send request: $e',
+      );
+    }
   }
 
   @override

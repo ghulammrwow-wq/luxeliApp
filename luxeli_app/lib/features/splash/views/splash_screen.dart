@@ -8,10 +8,7 @@ class SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Get the provider instance
     final splashProvider = Provider.of<SplashProvider>(context, listen: false);
-
-    // Initialize app on first build
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initializeAndNavigate(context, splashProvider);
     });
@@ -32,7 +29,6 @@ class SplashScreen extends StatelessWidget {
             Image.asset(AppImages.logo, width: 100),
 
             SizedBox(height: 30),
-            // Loading indicator
             Provider.of<SplashProvider>(context).isLoading
                 ? CircularProgressIndicator(
                     valueColor: AlwaysStoppedAnimation<Color>(Colors.white),

@@ -109,6 +109,11 @@ class GuestService {
       final endpoint = apiClient.config.publicRoomVerify(partnerId, roomId);
       final response = await apiClient.get(endpoint);
 
+      // LOGGING RAW RESPONSE TO FIND TOKEN
+      debugPrint('📡 RAW API RESPONSE (Guest/Room Verification):');
+      debugPrint('   Status: ${response.statusCode}');
+      debugPrint('   Body:   ${response.data}');
+
       if (response.success && response.data != null) {
         // The user says the response structure is:
         // {

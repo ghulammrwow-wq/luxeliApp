@@ -29,6 +29,7 @@ class QRScannerProvider extends ChangeNotifier {
   QRScanResult? _qrScanResult;
   Room? _scannedRoom;
   Guest? _assignedGuest;
+  String? _roomToken;
 
   // Getters
   bool get isScanning => _isScanning;
@@ -38,6 +39,9 @@ class QRScannerProvider extends ChangeNotifier {
   QRScanResult? get qrScanResult => _qrScanResult;
   Room? get scannedRoom => _scannedRoom;
   Guest? get assignedGuest => _assignedGuest;
+  // Prioritize token from Guest model (fetched from API) over QR data, then guestId as final fallback
+  String? get roomToken =>
+      _assignedGuest?.token ?? _roomToken ?? _assignedGuest?.guestId;
 
   // Computed getters
   bool get hasScannedData => _qrScanResult != null;
@@ -48,6 +52,7 @@ class QRScannerProvider extends ChangeNotifier {
 
   /// Initialize provider with API client
   QRScannerProvider(AppConfig config) {
+    debugPrint('QRScannerProvider initialized');
     final apiClient = ApiClient(config);
     _roomService = RoomService(apiClient);
     _guestService = GuestService(apiClient);
@@ -133,9 +138,17 @@ class QRScannerProvider extends ChangeNotifier {
         debugPrint('✅ Room is available.');
       }
 
+      // Extraction of token/ID which might be the Guest_JWT_Token
+      final responseData = _qrScanResult?.additionalData;
+      _roomToken =
+          responseData?['token']?.toString() ??
+          responseData?['guestToken']?.toString();
+
       _scanStatus = ScanStatus.success;
       _isLoading = false;
-      debugPrint('QR code processing completed successfully');
+      debugPrint(
+        'QR code processing completed successfully. Token found: ${_roomToken != null}',
+      );
       notifyListeners();
     } catch (e) {
       debugPrint('Error processing QR code: $e');
@@ -189,6 +202,10 @@ class QRScannerProvider extends ChangeNotifier {
         );
         if (_assignedGuest == null) {
           debugPrint('No guest found for this room.');
+        } else {
+          debugPrint(
+            'Guest found. Token present: ${_assignedGuest?.token != null}',
+          );
         }
       } catch (e) {
         debugPrint('Failed to fetch guest data: $e');
@@ -225,6 +242,7 @@ class QRScannerProvider extends ChangeNotifier {
     _qrScanResult = null;
     _scannedRoom = null;
     _assignedGuest = null;
+    _roomToken = null;
     notifyListeners();
     debugPrint('Scanner reset to initial state');
   }

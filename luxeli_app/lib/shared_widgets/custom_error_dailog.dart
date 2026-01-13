@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:luxeli_app/core/constants/app_icons.dart';
+import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
+import 'package:luxeli_app/core/constants/app_svg_icons.dart';
 import 'custom_button.dart';
 
 class CustomErrorDialog extends StatelessWidget {
@@ -30,8 +30,8 @@ class CustomErrorDialog extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SvgPicture.asset(
-                AppIcons.statusError,
+              CustomSvgIcon(
+                assetPath: AppSvgIcons.statusError,
                 // ignore: deprecated_member_use
                 color: Colors.redAccent,
                 width: 80,

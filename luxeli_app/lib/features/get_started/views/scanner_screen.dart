@@ -63,10 +63,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
               // Then push the next screen
               Navigator.of(
                 context,
-              ).push(MaterialPageRoute(builder: (_) => nextScreen)).then((_) {
-                // Reset when coming back (though sheet is closed, so this might not be reachable contextually unless re-opened)
-                provider.resetScanner();
-              });
+              ).push(MaterialPageRoute(builder: (_) => nextScreen));
             });
           }
 

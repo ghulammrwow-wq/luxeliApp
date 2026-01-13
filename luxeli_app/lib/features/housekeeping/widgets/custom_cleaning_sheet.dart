@@ -2,6 +2,11 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import 'dart:math';
+import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
+import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
+import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
+import 'package:luxeli_app/shared_widgets/custom_flushbar.dart';
 
 // ==================== PROVIDER ====================
 class CleaningRequestProvider extends ChangeNotifier {
@@ -39,10 +44,72 @@ class CleaningRequestProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void sendRequest() {
-    // Handle send request logic
-    debugPrint('Special Instructions: $_specialInstructions');
-    debugPrint('Schedules: ${_schedules.length}');
+  void sendRequest(BuildContext context) {
+    try {
+      final random = Random();
+      final String requestId = (random.nextInt(90000) + 10000).toString();
+
+      final qrProvider = Provider.of<QRScannerProvider>(context, listen: false);
+
+      final roomId = qrProvider.scannedRoom?.roomId;
+      final partnerId = qrProvider.scannedRoom?.partnerId;
+      final roomName = qrProvider.scannedRoom?.roomName;
+      final guestName = qrProvider.assignedGuest?.guestName;
+      final guestPhone = qrProvider.assignedGuest?.guestPhone;
+
+      // Extract schedule info
+      final notes =
+          'Instructions: $_specialInstructions. Schedules: ${_schedules.map((s) => "${s.date}: ${s.cleaningType} (${s.time})").join(", ")}';
+
+      final newRequest = HousekeepingRequest(
+        id: requestId,
+        serviceType: 'Custom Cleaning',
+        requestTime: DateTime.now(),
+        notes: notes,
+        roomId: roomId,
+        partnerId: partnerId,
+        roomName: roomName,
+        guestName: guestName,
+        guestPhone: guestPhone,
+      );
+
+      Provider.of<HousekeepingProvider>(context, listen: false)
+          .addRequest(newRequest)
+          .then((_) {
+            if (context.mounted) {
+              Navigator.pop(context); // Close the sheet
+
+              CustomFlushbar.showSuccess(
+                context,
+                title: 'Success',
+                message: 'Request sent successfully',
+                duration: const Duration(seconds: 2),
+              );
+            }
+          })
+          .catchError((e) {
+            if (context.mounted) {
+              final provider = Provider.of<HousekeepingProvider>(
+                context,
+                listen: false,
+              );
+              CustomFlushbar.showError(
+                context,
+                title: 'Request Failed',
+                message:
+                    provider.error ??
+                    e.toString().replaceFirst('Exception: ', ''),
+              );
+            }
+          });
+    } catch (e) {
+      debugPrint('Error preparing request: $e');
+      CustomFlushbar.showError(
+        context,
+        title: 'Error',
+        message: 'Failed to send request: $e',
+      );
+    }
   }
 }
 
@@ -230,8 +297,7 @@ class RequestCleaningBottomSheet extends StatelessWidget {
                           width: double.infinity,
                           child: ElevatedButton(
                             onPressed: () {
-                              provider.sendRequest();
-                              Navigator.pop(context);
+                              provider.sendRequest(context);
                             },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFF001F3F),

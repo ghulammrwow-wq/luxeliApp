@@ -5,6 +5,7 @@ import 'package:luxeli_app/shared_widgets/custom_button.dart';
 import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
 import 'package:luxeli_app/core/constants/app_svg_icons.dart';
 import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
+import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
 
 class ConfirmInfoScreen extends StatelessWidget {
   const ConfirmInfoScreen({super.key});
@@ -63,7 +64,6 @@ class ConfirmInfoScreen extends StatelessWidget {
           const Spacer(),
           GestureDetector(
             onTap: () {
-              context.read<QRScannerProvider>().resetScanner();
               Navigator.pop(context);
             },
             child: Container(
@@ -216,13 +216,20 @@ class ConfirmInfoScreen extends StatelessWidget {
                 icon: CustomSvgIcon(
                   assetPath: AppSvgIcons.greenCheck,
                   height: 80,
-                  width: 90,
                 ),
                 title: 'Verification successful',
                 message:
                     'Your identity has been confirmed. You can now start using the hotel app and access all services.',
                 buttonText: 'Start using the app',
                 onOkPressed: () {
+                  final qrProvider = Provider.of<QRScannerProvider>(
+                    context,
+                    listen: false,
+                  );
+                  final housekeepingProvider =
+                      Provider.of<HousekeepingProvider>(context, listen: false);
+                  housekeepingProvider.setAccessToken(qrProvider.roomToken);
+
                   Navigator.of(context).pop();
                   Navigator.pushReplacementNamed(context, '/home');
                 },

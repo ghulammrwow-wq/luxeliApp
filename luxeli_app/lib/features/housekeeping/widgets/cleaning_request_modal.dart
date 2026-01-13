@@ -4,8 +4,10 @@ import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart'
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/cleaning_type_card.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/custom_cleaning_sheet.dart';
+import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
 import 'package:luxeli_app/core/routes/app_routes.dart';
 import 'package:luxeli_app/core/constants/app_svg_icons.dart';
+import 'package:luxeli_app/shared_widgets/custom_flushbar.dart';
 import 'dart:math';
 
 class CleaningRequestModal extends StatelessWidget {
@@ -34,47 +36,81 @@ class CleaningRequestModal extends StatelessWidget {
     ];
 
     void submitCleaningRequest() {
-      if (selectedCleaningType.value == 'Custom') {
-        Navigator.of(context).pop();
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Navigating to Custom Cleaning Screen...'),
-          ),
+      try {
+        if (selectedCleaningType.value == 'Custom') {
+          Navigator.of(context).pop();
+          CustomFlushbar.showInfo(
+            context,
+            title: 'Info',
+            message: 'Navigating to Custom Cleaning Screen...',
+          );
+          return;
+        }
+
+        final random = Random();
+        final String requestId = (random.nextInt(90000) + 10000).toString();
+
+        final qrProvider = Provider.of<QRScannerProvider>(
+          context,
+          listen: false,
         );
-        return;
+
+        final roomId = qrProvider.scannedRoom?.roomId;
+        final partnerId = qrProvider.scannedRoom?.partnerId;
+        final roomName = qrProvider.scannedRoom?.roomName;
+        final guestName = qrProvider.assignedGuest?.guestName;
+        final guestPhone = qrProvider.assignedGuest?.guestPhone;
+
+        final newRequest = HousekeepingRequest(
+          id: requestId,
+          serviceType: selectedCleaningType.value,
+          requestTime: DateTime.now(),
+          notes: 'Requested for ${selectedTime.value}',
+          roomId: roomId,
+          partnerId: partnerId,
+          roomName: roomName,
+          guestName: guestName,
+          guestPhone: guestPhone,
+        );
+
+        Provider.of<HousekeepingProvider>(context, listen: false)
+            .addRequest(newRequest)
+            .then((_) {
+              if (context.mounted) {
+                Navigator.of(context).pop(); // Close the modal
+                Navigator.of(context).pushNamed(AppRoutes.housekeeping);
+
+                CustomFlushbar.showSuccess(
+                  context,
+                  title: 'Success',
+                  message: 'Confirmation successfully sent!',
+                  duration: const Duration(seconds: 2),
+                );
+              }
+            })
+            .catchError((e) {
+              if (context.mounted) {
+                final provider = Provider.of<HousekeepingProvider>(
+                  context,
+                  listen: false,
+                );
+                CustomFlushbar.showError(
+                  context,
+                  title: 'Request Failed',
+                  message:
+                      provider.error ??
+                      e.toString().replaceFirst('Exception: ', ''),
+                );
+              }
+            });
+      } catch (e) {
+        debugPrint('Error preparing request: $e');
+        CustomFlushbar.showError(
+          context,
+          title: 'Error',
+          message: 'Failed to prepare request: $e',
+        );
       }
-
-      final random = Random();
-      final String requestId = (random.nextInt(90000) + 10000).toString();
-
-      final newRequest = HousekeepingRequest(
-        id: requestId,
-        serviceType: selectedCleaningType.value,
-        requestTime: DateTime.now(), // For simplicity, using current time
-        notes: 'Requested for ${selectedTime.value}',
-      );
-
-      Provider.of<HousekeepingProvider>(
-        context,
-        listen: false,
-      ).addRequest(newRequest);
-      Navigator.of(context).pop(); // Close the modal
-      // After creating a request, navigate to the Housekeeping screen so the user sees the request list
-      Navigator.of(context).pushNamed(AppRoutes.housekeeping);
-
-      // Show confirmation SnackBar
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Confirmation successfully sent!'),
-          duration: const Duration(seconds: 2),
-          backgroundColor: Colors.green,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-          margin: const EdgeInsets.all(16),
-        ),
-      );
     }
 
     return Dialog(

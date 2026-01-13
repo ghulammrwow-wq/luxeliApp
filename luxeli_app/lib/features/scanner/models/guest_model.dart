@@ -12,6 +12,7 @@ class Guest {
   final String? roomName;
   final String? nationality;
   final int? numberOfGuests;
+  final String? token;
 
   Guest({
     required this.guestId,
@@ -24,6 +25,7 @@ class Guest {
     this.roomName,
     this.nationality,
     this.numberOfGuests,
+    this.token,
   });
 
   /// Create Guest from JSON
@@ -39,6 +41,7 @@ class Guest {
       roomName: json['roomName'],
       nationality: json['nationality'],
       numberOfGuests: json['numberOfGuests'] ?? json['guestCount'],
+      token: json['token'] ?? json['accessToken'] ?? json['guestToken'],
     );
   }
 
@@ -90,6 +93,7 @@ class Guest {
       if (roomName != null) 'roomName': roomName,
       if (nationality != null) 'nationality': nationality,
       if (numberOfGuests != null) 'numberOfGuests': numberOfGuests,
+      if (token != null) 'token': token,
     };
   }
 
@@ -133,6 +137,7 @@ class Guest {
     String? roomName,
     String? nationality,
     int? numberOfGuests,
+    String? token,
   }) {
     return Guest(
       guestId: guestId ?? this.guestId,
@@ -145,6 +150,7 @@ class Guest {
       roomName: roomName ?? this.roomName,
       nationality: nationality ?? this.nationality,
       numberOfGuests: numberOfGuests ?? this.numberOfGuests,
+      token: token ?? this.token,
     );
   }
 }

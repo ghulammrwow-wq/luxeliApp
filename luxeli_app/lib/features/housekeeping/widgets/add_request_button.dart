@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
+import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
 import '../providers/housekeeping_provider.dart';
+import 'package:luxeli_app/shared_widgets/custom_button.dart';
 
 class AddRequestScreen extends StatelessWidget {
   AddRequestScreen({super.key});
@@ -18,19 +20,52 @@ class AddRequestScreen extends StatelessWidget {
         const uuid = Uuid();
         final String requestId = uuid.v4();
 
+        final qrProvider = Provider.of<QRScannerProvider>(
+          context,
+          listen: false,
+        );
+        final roomId = qrProvider.scannedRoom?.roomId;
+        final partnerId = qrProvider.scannedRoom?.partnerId;
+        final roomName = qrProvider.scannedRoom?.roomName;
+        final guestName = qrProvider.assignedGuest?.guestName;
+        final guestPhone = qrProvider.assignedGuest?.guestPhone;
+
         final newRequest = HousekeepingRequest(
           id: requestId,
           serviceType: _serviceType.value,
           requestTime: DateTime.now(),
           status: 'Pending',
           notes: _notes.value.isEmpty ? null : _notes.value,
+          roomId: roomId,
+          partnerId: partnerId,
+          roomName: roomName,
+          guestName: guestName,
+          guestPhone: guestPhone,
         );
 
-        Provider.of<HousekeepingProvider>(
-          context,
-          listen: false,
-        ).addRequest(newRequest);
-        Navigator.of(context).pop();
+        Provider.of<HousekeepingProvider>(context, listen: false)
+            .addRequest(newRequest)
+            .then((_) {
+              if (context.mounted) {
+                Navigator.of(context).pop();
+              }
+            })
+            .catchError((e) {
+              if (context.mounted) {
+                final provider = Provider.of<HousekeepingProvider>(
+                  context,
+                  listen: false,
+                );
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      provider.error ??
+                          e.toString().replaceFirst('Exception: ', ''),
+                    ),
+                  ),
+                );
+              }
+            });
       }
     }
 
@@ -80,28 +115,16 @@ class AddRequestScreen extends StatelessWidget {
                 maxLines: 3,
               ),
               const SizedBox(height: 24),
-              Center(
-                child: ElevatedButton(
-                  onPressed: submitRequest,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF0A3B78),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 40,
-                      vertical: 16,
-                    ),
-                  ),
-                  child: const Text(
-                    'Submit Request',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
+              CustomButton(
+                onPressed: submitRequest,
+                text: 'Submit Request',
+                backgroundColor: const Color(0xFF0A3B78),
+                borderRadius: 12,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 40,
+                  vertical: 16,
                 ),
+                fontSize: 18,
               ),
             ],
           ),

@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:luxeli_app/shared_widgets/custom_flushbar.dart';
 
 class SupportScreen extends StatelessWidget {
   const SupportScreen({super.key});
@@ -14,16 +15,14 @@ class SupportScreen extends StatelessWidget {
   static const double cardHeight = 64.0;
   static const Color navyOverlay = Color.fromRGBO(6, 51, 106, 0.25);
   void _copyAndShow(BuildContext context, String text) async {
-    final messenger = ScaffoldMessenger.of(context);
     await Clipboard.setData(ClipboardData(text: text));
-    messenger.removeCurrentSnackBar();
-    messenger.showSnackBar(
-      const SnackBar(
-        content: Text('Copied to clipboard'),
-        behavior: SnackBarBehavior.floating,
-        margin: EdgeInsets.symmetric(horizontal: 40, vertical: 16),
-      ),
-    );
+    if (context.mounted) {
+      CustomFlushbar.showSuccess(
+        context,
+        title: 'Success',
+        message: 'Copied to clipboard',
+      );
+    }
   }
 
   Widget _infoRow(BuildContext ctx, IconData icon, String text) {

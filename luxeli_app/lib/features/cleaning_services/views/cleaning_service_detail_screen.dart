@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:luxeli_app/shared_widgets/custom_button.dart';
 import 'package:luxeli_app/features/cleaning_services/models/cleaning_service_model.dart';
 import 'package:luxeli_app/features/cleaning_services/providers/cleaning_service_provider.dart';
+import 'package:luxeli_app/shared_widgets/custom_flushbar.dart';
 
 class CleaningServiceDetailScreen extends StatelessWidget {
   final CleaningServiceModel service;
@@ -140,13 +141,11 @@ class CleaningServiceDetailScreen extends StatelessWidget {
                                 context
                                     .read<CleaningServiceProvider>()
                                     .requestService(service);
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
+                                CustomFlushbar.showSuccess(
+                                  context,
+                                  title: 'Success',
+                                  message:
                                       'Service requested: ${service.title}',
-                                    ),
-                                    backgroundColor: Color(0xFF4CAF50),
-                                  ),
                                 );
                                 // Navigate back immediately
                                 Navigator.of(context).pop();

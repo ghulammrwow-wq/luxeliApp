@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:luxeli_app/core/constants/app_icons.dart';
-import 'package:luxeli_app/ui_components/widgets/svg_icon.dart';
+import 'package:luxeli_app/core/constants/app_svg_icons.dart';
+import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
@@ -94,17 +94,17 @@ class HousekeepingList extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: const Color(0xFFE3F2FD),
               shape: BoxShape.circle,
               border: Border.all(color: const Color(0xFFBBDEFB), width: 2),
             ),
-            child: SvgIcon(assetName: AppIcons.cleaning, size: 40),
+            child: CustomSvgIcon(assetPath: AppSvgIcons.whiteCleaningBucket),
           ),
           const SizedBox(height: 16),
           const Text(
-            'No requests available',
+            'No requests ',
             style: TextStyle(fontSize: 16, color: Color(0xFF9E9E9E)),
           ),
         ],

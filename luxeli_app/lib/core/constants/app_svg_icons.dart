@@ -16,12 +16,15 @@ class AppSvgIcons {
   static const String blueRequest = '$basePath/bluerequesticon.svg';
   static const String blueSchoolBell = '$basePath/blueschoolbellicon.svg';
   static const String blueSpecial = '$basePath/bluespecialicon.svg';
-  static const String bottomHome = '$basePath/bottomhomeicon.svg';
+  static const String bottomHome = '$basePath/onboardingHomeIcon (1).svg';
   static const String bottomProfile = '$basePath/bottomprofileicon.svg';
   static const String bottomRequest = '$basePath/bottomrequesticon.svg';
   static const String bottomSupport = '$basePath/bottomsupporticon.svg';
   static const String calling = '$basePath/callingicon.svg';
+  static const String cleaningBucketBlack =
+      '$basePath/cleaning-bucket-black.svg';
   static const String cleaningBucket = '$basePath/cleaning-bucket.svg';
+  static const String menuElement = '$basePath/menu-element.svg';
   static const String close = '$basePath/closeicon.svg';
   static const String cloth = '$basePath/clothicon.svg';
   static const String cross = '$basePath/crossIcon.svg';

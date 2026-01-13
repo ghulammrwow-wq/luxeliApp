@@ -18,4 +18,22 @@ class HousekeepingProvider with ChangeNotifier {
       notifyListeners();
     }
   }
+
+  String? _filterStatus;
+  DateTime? _filterDate;
+
+  String? get filterStatus => _filterStatus;
+  DateTime? get filterDate => _filterDate;
+
+  void setFilters(String? status, DateTime? date) {
+    _filterStatus = status;
+    _filterDate = date;
+    notifyListeners();
+  }
+
+  void clearFilters() {
+    _filterStatus = null;
+    _filterDate = null;
+    notifyListeners();
+  }
 }

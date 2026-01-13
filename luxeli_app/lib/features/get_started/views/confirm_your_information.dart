@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:luxeli_app/shared_widgets/custom_success_dialog.dart';
 import 'package:luxeli_app/shared_widgets/custom_button.dart';
 import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
+import 'package:luxeli_app/core/constants/app_svg_icons.dart';
+import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
 
 class ConfirmInfoScreen extends StatelessWidget {
   const ConfirmInfoScreen({super.key});
@@ -135,21 +137,25 @@ class ConfirmInfoScreen extends StatelessWidget {
             return Column(
               children: [
                 _buildInfoRow(
-                  Icons.person_outline,
+                  AppSvgIcons.userCircle,
                   'Full Name',
                   guest.guestName,
                 ),
 
-                _buildInfoRow(Icons.phone, 'Phone Number', guest.guestPhone),
+                _buildInfoRow(
+                  AppSvgIcons.calling,
+                  'Phone Number',
+                  guest.guestPhone,
+                ),
 
                 _buildInfoRow(
-                  Icons.calendar_today,
+                  AppSvgIcons.whiteCalendar,
                   'Check In',
                   guest.formattedCheckIn,
                 ),
 
                 _buildInfoRow(
-                  Icons.calendar_today,
+                  AppSvgIcons.whiteCalendar,
                   'Check Out',
                   guest.formattedCheckOut,
                 ),
@@ -161,12 +167,17 @@ class ConfirmInfoScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoRow(IconData icon, String label, String value) {
+  Widget _buildInfoRow(String iconPath, String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          Icon(icon, size: 18, color: const Color(0xFF5F666B)),
+          CustomSvgIcon(
+            assetPath: iconPath,
+            width: 18,
+            height: 18,
+            color: const Color(0xFF5F666B),
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -202,10 +213,10 @@ class ConfirmInfoScreen extends StatelessWidget {
             context: context,
             builder: (context) {
               return CustomSuccessDialog(
-                icon: const Icon(
-                  Icons.check_circle,
-                  size: 50,
-                  color: Colors.green,
+                icon: CustomSvgIcon(
+                  assetPath: AppSvgIcons.greenCheck,
+                  height: 80,
+                  width: 90,
                 ),
                 title: 'Verification successful',
                 message:

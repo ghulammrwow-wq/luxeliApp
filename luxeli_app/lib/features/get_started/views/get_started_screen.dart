@@ -127,7 +127,7 @@ class GetStartedScreen extends StatelessWidget {
             buttonText: 'Scan',
             showCloseButton: true,
             onOkPressed: () {
-              Navigator.pop(context); // Close dialog
+              Navigator.pop(context);
 
               showModalBottomSheet(
                 context: context,

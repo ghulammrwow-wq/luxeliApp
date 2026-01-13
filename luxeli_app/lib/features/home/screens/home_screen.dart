@@ -89,7 +89,7 @@ class HomeScreen extends StatelessWidget {
           Consumer<HomeProvider>(
             builder: (context, provider, child) {
               if (provider.showOnboarding) {
-                return OnboardingOverlay();
+                return Positioned.fill(child: OnboardingOverlay());
               }
               return SizedBox.shrink();
             },

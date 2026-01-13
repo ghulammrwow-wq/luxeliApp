@@ -40,48 +40,56 @@ class MainScreen extends StatelessWidget {
 
         return Scaffold(
           body: screen,
-          bottomNavigationBar: Container(
-            height: 60,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.grey,
-                  spreadRadius: 1,
-                  blurRadius: 5,
-                  offset: Offset(0, 3),
+          bottomNavigationBar: homeProvider.showOnboarding
+              ? null
+              : Container(
+                  height: 60,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey,
+                        spreadRadius: 1,
+                        blurRadius: 5,
+                        offset: Offset(0, 3),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      _buildNavItem(
+                        context,
+                        AppIcons.home,
+                        'Home',
+                        0,
+                        homeProvider,
+                      ),
+                      _buildNavItem(
+                        context,
+                        AppIcons.file,
+                        'Requests',
+                        1,
+                        homeProvider,
+                      ),
+                      _buildCenterButton(context, homeProvider),
+                      _buildNavItem(
+                        context,
+                        AppIcons.statusError,
+                        'Support',
+                        3,
+                        homeProvider,
+                      ),
+                      _buildNavItem(
+                        context,
+                        AppIcons.userCircle,
+                        'Profile',
+                        4,
+                        homeProvider,
+                      ),
+                    ],
+                  ),
                 ),
-              ],
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _buildNavItem(context, AppIcons.home, 'Home', 0, homeProvider),
-                _buildNavItem(
-                  context,
-                  AppIcons.file,
-                  'Requests',
-                  1,
-                  homeProvider,
-                ),
-                _buildCenterButton(context, homeProvider),
-                _buildNavItem(
-                  context,
-                  AppIcons.statusError,
-                  'Support',
-                  3,
-                  homeProvider,
-                ),
-                _buildNavItem(
-                  context,
-                  AppIcons.userCircle,
-                  'Profile',
-                  4,
-                  homeProvider,
-                ),
-              ],
-            ),
-          ),
         );
       },
     );

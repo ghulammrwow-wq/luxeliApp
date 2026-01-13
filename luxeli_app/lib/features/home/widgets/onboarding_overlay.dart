@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:luxeli_app/core/constants/app_icons.dart';
+import 'package:luxeli_app/core/constants/app_svg_icons.dart';
+import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
 import 'package:provider/provider.dart';
 import '../providers/home_provider.dart';
 import 'dart:ui';
@@ -71,7 +72,7 @@ class OnboardingOverlay extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 20),
-                    Image.asset(AppIcons.file),
+                    CustomSvgIcon(assetPath: AppSvgIcons.frame),
                     SizedBox(height: 20),
                     Container(
                       width: 55,
@@ -80,7 +81,14 @@ class OnboardingOverlay extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: Border.all(color: Colors.white, width: 3),
                       ),
-                      child: Image.asset(AppIcons.menuSquare),
+                      child: Center(
+                        child: CustomSvgIcon(
+                          assetPath: AppSvgIcons.menuSquare,
+                          width: 24,
+                          height: 24,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
                   ],
                 ),

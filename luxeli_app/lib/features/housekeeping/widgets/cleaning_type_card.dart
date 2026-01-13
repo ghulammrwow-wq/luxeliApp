@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
 
 class CleaningTypeCard extends StatelessWidget {
-  final IconData icon;
+  final String assetPath;
   final String title;
   final bool isSelected;
   final VoidCallback onTap;
 
   const CleaningTypeCard({
     super.key,
-    required this.icon,
+    required this.assetPath,
     required this.title,
     required this.isSelected,
     required this.onTap,
@@ -19,60 +20,72 @@ class CleaningTypeCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
+        height: 100, // Fixed height based on image
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFE3F2FD) : const Color(0xFFF5F5F5),
+          color: isSelected ? const Color(0xFFE3F2FD) : Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isSelected
                 ? const Color(0xFF2196F3)
                 : const Color(0xFFE0E0E0),
-            width: isSelected ? 2 : 1,
+            width: 1, // keeping delicate
           ),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+        child: Stack(
           children: [
-            Stack(
-              alignment: Alignment.topRight,
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  icon,
-                  size: 32,
-                  color: isSelected
-                      ? const Color(0xFF2196F3)
-                      : const Color(0xFF333333),
-                ),
-                if (isSelected)
-                  Positioned(
-                    right: 0,
-                    top: 0,
-                    child: Container(
-                      width: 16,
-                      height: 16,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFF2196F3),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.check,
-                        size: 10,
-                        color: Colors.white,
-                      ),
-                    ),
+                Center(
+                  child: CustomSvgIcon(
+                    assetPath: assetPath,
+                    height: 32,
+                    width: 32,
+                    color: isSelected
+                        ? const Color(0xFF000000)
+                        : const Color(0xFF000000), // Icons seem black in image
                   ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF000000),
+                  ),
+                ),
               ],
             ),
-            const SizedBox(height: 8),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                color: isSelected
-                    ? const Color(0xFF2196F3)
-                    : const Color(0xFF333333),
+            Positioned(
+              right: 0,
+              top: 0,
+              child: Container(
+                width: 16,
+                height: 16,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: isSelected
+                        ? const Color(0xFF2196F3)
+                        : const Color(0xFFBDBDBD),
+                    width: 1.5,
+                  ),
+                ),
+                child: isSelected
+                    ? Center(
+                        child: Container(
+                          width: 8,
+                          height: 8,
+                          decoration: const BoxDecoration(
+                            color: Color(0xFF2196F3),
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      )
+                    : null,
               ),
             ),
           ],

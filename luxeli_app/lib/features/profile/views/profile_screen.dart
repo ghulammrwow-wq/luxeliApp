@@ -414,7 +414,7 @@ class ProfileNotificationItem extends StatelessWidget {
                   onChanged: (newValue) {
                     provider.toggleNotifications(newValue);
                   },
-                  activeColor: Colors.white,
+                  activeThumbColor: Colors.white,
                   activeTrackColor: const Color(0xFF66BB6A),
                   inactiveThumbColor: Colors.white,
                   inactiveTrackColor: const Color(0xFFE0E0E0),

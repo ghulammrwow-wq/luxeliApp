@@ -1,20 +1,199 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:luxeli_app/shared_widgets/custom_flushbar.dart';
 import 'package:provider/provider.dart';
-import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
-import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
-import 'package:luxeli_app/features/services/service_screen.dart';
 
-class SpecialsScreen extends StatefulWidget {
+import 'package:luxeli_app/core/constants/app_images.dart';
+import 'package:luxeli_app/core/constants/app_svg_icons.dart';
+import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart'
+    as import_request;
+import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
+import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_list.dart';
+import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
+import 'package:luxeli_app/shared_widgets/service_header.dart';
+import 'package:luxeli_app/shared_widgets/custom_filter_dialog.dart';
+import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
+
+class SpecialsScreen extends StatelessWidget {
   const SpecialsScreen({super.key});
 
   @override
-  State<SpecialsScreen> createState() => _SpecialsScreenState();
+  Widget build(BuildContext context) {
+    final qrProvider = Provider.of<QRScannerProvider>(context, listen: false);
+    final housekeepingProvider = Provider.of<HousekeepingProvider>(context);
+
+    // Fetch requests if not already initialized
+    if (!housekeepingProvider.isInitialized &&
+        !housekeepingProvider.isLoading) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        housekeepingProvider.fetchRequests(
+          roomId: qrProvider.scannedRoom?.roomId,
+          partnerId: qrProvider.scannedRoom?.partnerId,
+        );
+      });
+    }
+
+    // Filter for special requests
+    final specialRequests = housekeepingProvider.requests
+        .where((r) => r.serviceType.toLowerCase() == 'special')
+        .toList();
+    final hasRequests = specialRequests.isNotEmpty;
+
+    // Same color for AppBar and Header
+    const Color themeHeaderColor = Color(0xFFF6F7F8);
+
+    return Scaffold(
+      backgroundColor: themeHeaderColor,
+      body: SafeArea(
+        child: Column(
+          children: [
+            ServiceHeader(
+              backTitle: "Specials",
+              title: "Special service",
+              description: "Customized requests tailored to your needs.",
+              imagePath: AppImages.specialHeader,
+              onBack: () {
+                housekeepingProvider.resetInitialization();
+                Navigator.of(context).pop();
+              },
+            ),
+            Expanded(
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(30),
+                    topRight: Radius.circular(30),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 14,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            'Requests',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                              fontFamily: "Fustat",
+                              color: Color(0xFF333333),
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: const BoxDecoration(
+                              color: Color(0xFFF6F7F8),
+                              shape: BoxShape.circle,
+                            ),
+                            child: GestureDetector(
+                              onTap: () {
+                                CustomFilterDialog.show(context);
+                              },
+                              child: const CustomSvgIcon(
+                                assetPath: AppSvgIcons.filterVertical,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: housekeepingProvider.isLoading
+                          ? const Center(child: CircularProgressIndicator())
+                          : hasRequests
+                          ? HousekeepingList(requests: specialRequests)
+                          : _buildNoRequestsState(),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: ElevatedButton(
+          onPressed: () {
+            // Logic to show a customized request modal or screen.
+            // For now, we'll navigate to the original specialized request UI if available,
+            // but encapsulated in this screen's logic.
+            _showAddSpecialRequest(context);
+          },
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFF0A3B78),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            padding: const EdgeInsets.symmetric(vertical: 16),
+          ),
+          child: const Text(
+            'Add new request',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showAddSpecialRequest(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) => const _AddSpecialRequestModal(),
+    );
+  }
+
+  Widget _buildNoRequestsState() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: const Color(0xFFE3F2F4),
+              shape: BoxShape.circle,
+              border: Border.all(color: const Color(0xFFD9EEFB), width: 2),
+            ),
+            child: const CustomSvgIcon(
+              assetPath: AppSvgIcons.blueSpecial,
+              height: 22,
+              width: 22,
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            'No special requests available',
+            style: TextStyle(fontSize: 16, color: Color(0xFF9E9E9E)),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
-class _SpecialsScreenState extends State<SpecialsScreen> {
+class _AddSpecialRequestModal extends StatefulWidget {
+  const _AddSpecialRequestModal();
+
+  @override
+  State<_AddSpecialRequestModal> createState() =>
+      _AddSpecialRequestModalState();
+}
+
+class _AddSpecialRequestModalState extends State<_AddSpecialRequestModal> {
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _descController = TextEditingController();
 
@@ -25,172 +204,118 @@ class _SpecialsScreenState extends State<SpecialsScreen> {
     super.dispose();
   }
 
-  void _sendRequest() {
-    final title = _titleController.text.trim();
-    final desc = _descController.text.trim();
-
-    final random = Random();
-    final String requestId = (random.nextInt(90000) + 10000).toString();
-
-    final newRequest = HousekeepingRequest(
-      id: requestId,
-      serviceType: 'Special',
-      requestTime: DateTime.now(),
-      notes: (title.isNotEmpty ? '$title - ' : '') + desc,
-    );
-
-    Provider.of<HousekeepingProvider>(
-      context,
-      listen: false,
-    ).addRequest(newRequest);
-
-    // Navigate to ServiceScreen for Specials so the user sees the list (filtered by 'Special')
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(
-        builder: (_) => const ServiceScreen(
-          title: 'Special',
-          subtitle: 'Customized service',
-          icon: Icons.star_border,
-        ),
-      ),
-    );
-
-    CustomFlushbar.showSuccess(
-      context,
-      title: 'Success',
-      message: 'Special request created',
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Scaffold(
-      backgroundColor: const Color(0xFFF8F8F8),
-      body: SafeArea(
-        child: Column(
-          children: [
-            const SizedBox(height: 12),
-            Expanded(
-              child: Container(
-                width: double.infinity,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(24),
-                    topRight: Radius.circular(24),
-                  ),
-                ),
-                padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const SizedBox(width: 44),
-                        Text(
-                          'Customized request',
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.close),
-                          onPressed: () => Navigator.of(context).pop(),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Tell us what you need, and our team will take care of it.',
-                      style: TextStyle(color: Colors.grey),
-                    ),
-                    const SizedBox(height: 18),
-
-                    const Divider(height: 1),
-                    const SizedBox(height: 16),
-
-                    const Text(
-                      'Title',
-                      style: TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    const SizedBox(height: 8),
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Colors.grey.shade200),
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: TextField(
-                        controller: _titleController,
-                        decoration: const InputDecoration(
-                          border: InputBorder.none,
-                          hintText: 'Write here...',
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-
-                    const Text(
-                      'Description',
-                      style: TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    const SizedBox(height: 8),
-                    Expanded(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: Colors.grey.shade200),
-                        ),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
-                        ),
-                        child: TextField(
-                          controller: _descController,
-                          maxLines: null,
-                          expands: true,
-                          decoration: const InputDecoration(
-                            border: InputBorder.none,
-                            hintText: 'Write here...',
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                  ],
-                ),
-              ),
-            ),
-
-            Container(
-              color: Colors.transparent,
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
-              child: SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: _sendRequest,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF0A3B78),
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: const Text(
-                    'Send request',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
+    return Container(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(24),
+          topRight: Radius.circular(24),
         ),
+      ),
+      padding: const EdgeInsets.all(20),
+      margin: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Customized request',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              IconButton(
+                icon: const Icon(Icons.close),
+                onPressed: () => Navigator.pop(context),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'Tell us what you need, and our team will take care of it.',
+            style: TextStyle(color: Colors.grey),
+          ),
+          const SizedBox(height: 20),
+          const Text('Title', style: TextStyle(fontWeight: FontWeight.bold)),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _titleController,
+            decoration: InputDecoration(
+              hintText: 'What do you need?',
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            'Description',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _descController,
+            maxLines: 4,
+            decoration: InputDecoration(
+              hintText: 'Provide more details...',
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () {
+                // Implementation logic similar to original SpecialsScreen
+                final title = _titleController.text.trim();
+                final desc = _descController.text.trim();
+                if (desc.isEmpty) return;
+
+                final random = Random();
+                final String requestId = (random.nextInt(90000) + 10000)
+                    .toString();
+                final qrProvider = Provider.of<QRScannerProvider>(
+                  context,
+                  listen: false,
+                );
+
+                final newRequest = import_request.HousekeepingRequest(
+                  id: requestId,
+                  serviceType: 'Special',
+                  requestTime: DateTime.now(),
+                  roomId: qrProvider.scannedRoom?.roomId,
+                  partnerId: qrProvider.scannedRoom?.partnerId,
+                  notes: (title.isNotEmpty ? '$title - ' : '') + desc,
+                );
+
+                Provider.of<HousekeepingProvider>(
+                  context,
+                  listen: false,
+                ).addRequest(newRequest);
+                Navigator.pop(context);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF0A3B78),
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              child: const Text(
+                'Send request',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

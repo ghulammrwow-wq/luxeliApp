@@ -108,6 +108,7 @@ flutter:
   assets:
     # Include all images in the assets/images directory and subdirectories
     - assets/images/
+    - assets/images/header/
     # Explicitly include the onboarding images to ensure they're properly indexed
     - assets/images/onboarding/onboarding1.png
     - assets/images/onboarding/onboarding2.png

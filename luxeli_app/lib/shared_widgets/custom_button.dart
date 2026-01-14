@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {
-  final String text;
+  // Accept either 'text' or 'label' for the button title.
+  final String? text;
+  final String? label;
   final VoidCallback? onPressed;
   final bool isLoading;
   final Color backgroundColor;
@@ -12,50 +14,58 @@ class CustomButton extends StatelessWidget {
 
   const CustomButton({
     super.key,
-    required this.text,
+    this.text,
+    this.label,
     this.onPressed,
     this.isLoading = false,
-    this.backgroundColor = const Color(0xFF01286B),
+    this.backgroundColor = const Color(0xFF0A3B78),
     this.textColor = Colors.white,
-    this.borderRadius = 16,
-    this.padding = const EdgeInsets.symmetric(vertical: 18),
-    this.fontSize = 16,
-  });
+    this.borderRadius = 12.0,
+    this.padding = const EdgeInsets.symmetric(vertical: 16),
+    this.fontSize = 18,
+  }) : assert(
+         text != null || label != null,
+         'Either text or label must be provided for CustomButton',
+       );
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: (isLoading || onPressed == null) ? null : onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: backgroundColor,
-          padding: padding,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(borderRadius),
+    final String buttonLabel = label ?? text!;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: SizedBox(
+        width: double.infinity,
+        child: ElevatedButton(
+          onPressed: (isLoading || onPressed == null) ? null : onPressed,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: backgroundColor,
+            padding: padding,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(borderRadius),
+            ),
+            elevation: 2,
+            shadowColor: backgroundColor,
+            disabledBackgroundColor: backgroundColor,
           ),
-          elevation: 2,
-          shadowColor: backgroundColor,
-          disabledBackgroundColor: backgroundColor,
+          child: isLoading
+              ? const SizedBox(
+                  height: 24,
+                  width: 24,
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                    strokeWidth: 2.5,
+                  ),
+                )
+              : Text(
+                  buttonLabel,
+                  style: TextStyle(
+                    fontSize: fontSize,
+                    fontWeight: FontWeight.w700,
+                    color: textColor,
+                    letterSpacing: 0.5,
+                  ),
+                ),
         ),
-        child: isLoading
-            ? const SizedBox(
-                height: 24,
-                width: 24,
-                child: CircularProgressIndicator(
-                  color: Colors.white,
-                  strokeWidth: 2.5,
-                ),
-              )
-            : Text(
-                text,
-                style: TextStyle(
-                  fontSize: fontSize,
-                  fontWeight: FontWeight.w700,
-                  color: textColor,
-                  letterSpacing: 0.5,
-                ),
-              ),
       ),
     );
   }

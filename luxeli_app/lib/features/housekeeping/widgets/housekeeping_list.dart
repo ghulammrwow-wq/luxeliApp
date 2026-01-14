@@ -8,14 +8,16 @@ import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider
 import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_request_card.dart';
 
 class HousekeepingList extends StatelessWidget {
-  const HousekeepingList({super.key});
+  final List<HousekeepingRequest>? requests;
+  const HousekeepingList({super.key, this.requests});
 
   @override
   Widget build(BuildContext context) {
     return Consumer<HousekeepingProvider>(
       builder: (context, provider, child) {
-        final List<HousekeepingRequest> requests = provider.requests;
-        if (requests.isEmpty) {
+        final List<HousekeepingRequest> displayRequests =
+            requests ?? provider.requests;
+        if (displayRequests.isEmpty) {
           return _buildNoRequestsState();
         }
         final Map<String, List<HousekeepingRequest>> groupedRequests = {};
@@ -23,7 +25,7 @@ class HousekeepingList extends StatelessWidget {
         final today = DateTime(now.year, now.month, now.day);
         final yesterday = DateTime(now.year, now.month, now.day - 1);
 
-        for (var request in requests) {
+        for (var request in displayRequests) {
           final requestDate = DateTime(
             request.requestTime.year,
             request.requestTime.month,

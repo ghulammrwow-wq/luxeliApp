@@ -25,4 +25,13 @@ class AppImages {
   static const String group = 'assets/images/icons/Group.png';
   static const String menuSquarePng = 'assets/images/icons/menu-square.png';
   static const String housekeeping = 'assets/images/housekeeping.png';
+
+  // Header images
+  static const String activitiesHeader = 'assets/images/header/activities.png';
+  static const String bookingHeader = 'assets/images/header/booking.png';
+  static const String deliveryHeader = 'assets/images/header/delivery.png';
+  static const String housekeepingHeader =
+      'assets/images/header/housekeeping.png';
+  static const String laundryHeader = 'assets/images/header/laundry.png';
+  static const String specialHeader = 'assets/images/header/special.png';
 }

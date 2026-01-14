@@ -39,4 +39,11 @@ class ServiceItemModel {
   });
 }
 
-enum ServiceCategory { bookings, housekeeping, activities }
+enum ServiceCategory {
+  bookings,
+  housekeeping,
+  activities,
+  delivery,
+  laundry,
+  specials,
+}

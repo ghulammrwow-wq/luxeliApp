@@ -129,7 +129,7 @@ class HousekeepingProvider with ChangeNotifier {
         } else {
           _error = 'Connection error: ${e.message}';
         }
-        debugPrint('Dio Error: ${_error}');
+        debugPrint('Dio Error: $_error');
       } else {
         _error = e.toString();
         debugPrint('Error: $e');

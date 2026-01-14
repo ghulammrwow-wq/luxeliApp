@@ -73,4 +73,5 @@ class AppSvgIcons {
   static const String whiteNoodles = '$basePath/whitenoodlesicon.svg';
   static const String whiteSchoolBell = '$basePath/whiteschoolbellicon.svg';
   static const String whiteSpecial = '$basePath/whitespecialicon.svg';
+  static const String menuIcon = '$basePath/element-menu.svg';
 }

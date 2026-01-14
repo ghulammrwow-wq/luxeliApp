@@ -18,11 +18,11 @@ class RequestOptionCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: 100, // Fixed height for consistency
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 4),
+        height: 80,
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          color: const Color(0xFFF5F5F5),
+          borderRadius: BorderRadius.circular(8),
           border: Border.all(
             color: const Color(0xFFE0E0E0),
             width: 1,
@@ -32,7 +32,7 @@ class RequestOptionCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CustomSvgIcon(assetPath: assetPath, height: 28, width: 28),
+            CustomSvgIcon(assetPath: assetPath, height: 24, width: 24),
             Text(
               title,
               style: const TextStyle(

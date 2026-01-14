@@ -16,30 +16,25 @@ class BookingBottomSheetHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Stack(
-          alignment: Alignment.center,
-          children: [
-            SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: Center(
-                child: Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    fontFamily: "Fustat",
-                    color: Color(0xFF111111),
-                  ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Row(
+            children: [
+              const Spacer(),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: "Fustat",
+                  color: Color(0xFF111111),
                 ),
               ),
-            ),
-            Positioned(
-              right: 16,
-              child: GestureDetector(
+              const Spacer(),
+              GestureDetector(
                 onTap: onClose ?? () => Navigator.pop(context),
                 child: Container(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(6),
                   decoration: const BoxDecoration(
                     color: Color(0xFFF6F7F8),
                     shape: BoxShape.circle,
@@ -51,9 +46,10 @@ class BookingBottomSheetHeader extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
+        //
         const Divider(height: 1, thickness: 1, color: Color(0xFFF1F1F1)),
       ],
     );
@@ -83,7 +79,7 @@ class BookingStepIndicator extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
-                  fontSize: 18,
+                  fontSize: 16,
                   fontWeight: FontWeight.w700,
                   fontFamily: "Fustat",
                   color: Color(0xFF333333),
@@ -95,6 +91,7 @@ class BookingStepIndicator extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 13,
                   fontFamily: "Fustat",
+                  fontWeight: FontWeight.w400,
                   color: Color(0xFF9EA3A8),
                   height: 1.4,
                 ),

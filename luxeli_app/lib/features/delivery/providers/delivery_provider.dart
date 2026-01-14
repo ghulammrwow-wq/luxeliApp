@@ -13,6 +13,7 @@ class DeliveryProvider with ChangeNotifier {
   ];
 
   final List<String> categories = [
+    "All",
     "Popular",
     "Starter",
     "Main Dish",
@@ -24,7 +25,8 @@ class DeliveryProvider with ChangeNotifier {
     DeliveryItem(
       id: 'food-1',
       name: 'Classic Margherita',
-      image: 'assets/images/onboarding/food1.jpg',
+      image:
+          'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&w=800',
       description: 'Tomato sauce, fresh mozzarella, basil, and olive oil.',
       price: 15.0,
       category: 'Popular',
@@ -33,7 +35,8 @@ class DeliveryProvider with ChangeNotifier {
     DeliveryItem(
       id: 'food-2',
       name: 'Spaghetti Carbonara',
-      image: 'assets/images/onboarding/food2.jpg',
+      image:
+          'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&w=800',
       description: 'Egg, pecorino romano, guanciale, and black pepper.',
       price: 18.0,
       category: 'Main Dish',
@@ -42,7 +45,8 @@ class DeliveryProvider with ChangeNotifier {
     DeliveryItem(
       id: 'food-3',
       name: 'Truffle Burger',
-      image: 'assets/images/onboarding/food3.jpg',
+      image:
+          'https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&w=800',
       description: 'Brioche bun, wagyu beef, truffle aioli, and swiss cheese.',
       price: 22.0,
       category: 'Popular',
@@ -59,7 +63,7 @@ class DeliveryProvider with ChangeNotifier {
 
   // UI State
   bool _isSearchVisible = false;
-  String _selectedCategory = "Popular";
+  String _selectedCategory = "All";
   String _searchText = "";
   bool _isRequestInfoExpanded = true;
   bool _isServiceDetailsExpanded = true;
@@ -105,7 +109,8 @@ class DeliveryProvider with ChangeNotifier {
             item: DeliveryItem(
               id: 'pasta-1',
               name: 'Spaghetti Carbonara',
-              image: 'assets/images/onboarding/food1.jpg',
+              image:
+                  'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&w=800',
               description:
                   'Classic pasta with eggs, cheese, pancetta, and pepper.',
               price: 18.0,
@@ -205,7 +210,7 @@ class DeliveryProvider with ChangeNotifier {
     _selectedDate = null;
     _selectedTime = null;
     _isSearchVisible = false;
-    _selectedCategory = "Popular";
+    _selectedCategory = "All";
     _searchText = "";
     notifyListeners();
   }

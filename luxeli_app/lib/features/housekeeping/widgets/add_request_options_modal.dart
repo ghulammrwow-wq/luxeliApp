@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:luxeli_app/core/constants/app_svg_icons.dart';
-import 'package:luxeli_app/features/delivery/views/items_needed_sheet.dart';
+import 'package:luxeli_app/features/housekeeping/widgets/items_needed_sheet.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/request_option_card.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/cleaning_request_modal.dart';
 import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
@@ -78,7 +78,7 @@ class AddRequestOptionsModal extends StatelessWidget {
                     title: 'Items needed',
                     onTap: () {
                       Navigator.of(context).pop(); // Close the modal
-                      // Open the ItemsNeededSheet dialog
+
                       showDialog(
                         context: context,
                         builder: (context) => const ItemsNeededSheet(

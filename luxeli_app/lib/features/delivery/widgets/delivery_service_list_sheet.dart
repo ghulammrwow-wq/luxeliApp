@@ -32,7 +32,7 @@ class DeliveryServiceListSheet extends StatelessWidget {
           item.restaurantId ==
           (provider.selectedRestaurantId ?? provider.restaurants.first['id']);
       final matchesCategory =
-          provider.selectedCategory == "Popular" ||
+          provider.selectedCategory == "All" ||
           item.category == provider.selectedCategory;
       final matchesSearch =
           provider.searchText.isEmpty ||
@@ -40,20 +40,21 @@ class DeliveryServiceListSheet extends StatelessWidget {
       return matchesRestaurant && matchesCategory && matchesSearch;
     }).toList();
 
-    return Container(
+    return SizedBox(
       height: MediaQuery.of(context).size.height * 0.9,
       child: Column(
         children: [
-          const BookingBottomSheetHeader(title: "Order delivery"),
+          const BookingBottomSheetHeader(title: "Request food"),
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const BookingStepIndicator(
-                    title: "Select items",
-                    subtitle: "Choose your favorite dishes from the menu.",
+                    title: "Order your meal",
+                    subtitle:
+                        "Browse restaurant menus and add your favorite dishes.",
                     step: 1,
                   ),
                   const SizedBox(height: 24),
@@ -92,54 +93,76 @@ class DeliveryServiceListSheet extends StatelessWidget {
 
   Widget _buildRestaurantAndSearchRow(DeliveryProvider provider) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            decoration: BoxDecoration(
-              color: const Color(0xFFF6F7F8),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: DropdownButtonHideUnderline(
-              child: DropdownButton<String>(
-                value:
-                    provider.selectedRestaurantId ??
-                    provider.restaurants.first['id'],
-                icon: const Icon(
-                  Icons.keyboard_arrow_down,
-                  color: Color(0xFF333333),
-                ),
-                items: provider.restaurants.map((rest) {
-                  return DropdownMenuItem<String>(
-                    value: rest['id'],
-                    child: Text(
-                      rest['name']!,
-                      style: const TextStyle(
-                        fontFamily: "Fustat",
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF111111),
-                      ),
-                    ),
-                  );
-                }).toList(),
-                onChanged: (val) {
-                  if (val != null) provider.selectRestaurant(val);
-                },
-              ),
-            ),
+        const Text(
+          "Food",
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            fontFamily: "Fustat",
+            color: Color(0xFF111111),
           ),
         ),
-        const SizedBox(width: 12),
-        GestureDetector(
-          onTap: () => provider.toggleSearch(),
-          child: Container(
-            padding: const EdgeInsets.all(12),
-            decoration: const BoxDecoration(
-              color: Color(0xFFF6F7F8),
-              shape: BoxShape.circle,
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              decoration: BoxDecoration(
+                border: Border.all(color: Color(0xFFF1F1F1)),
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  value:
+                      provider.selectedRestaurantId ??
+                      provider.restaurants.first['id'],
+                  icon: const Icon(
+                    size: 18,
+                    Icons.keyboard_arrow_down,
+                    color: Color(0xFF333333),
+                  ),
+                  items: provider.restaurants.map((rest) {
+                    return DropdownMenuItem<String>(
+                      value: rest['id'],
+                      child: Text(
+                        rest['name']!,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontFamily: "Fustat",
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF111111),
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                  onChanged: (val) {
+                    if (val != null) provider.selectRestaurant(val);
+                  },
+                ),
+              ),
             ),
-            child: const Icon(Icons.search, size: 24, color: Color(0xFF333333)),
-          ),
+            SizedBox(width: 12),
+
+            GestureDetector(
+              onTap: () => provider.toggleSearch(),
+              child: Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  border: Border.all(color: const Color(0xFFF1F1F1)),
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.search,
+                  size: 22,
+                  color: Color(0xFF333333),
+                ),
+              ),
+            ),
+          ],
         ),
       ],
     );
@@ -161,10 +184,8 @@ class DeliveryServiceListSheet extends StatelessWidget {
                   vertical: 10,
                 ),
                 decoration: BoxDecoration(
-                  color: isSelected
-                      ? const Color(0xFF0B2F64)
-                      : const Color(0xFFF6F7F8),
-                  borderRadius: BorderRadius.circular(20),
+                  color: isSelected ? Colors.grey : const Color(0xFFF6F7F8),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   cat,
@@ -188,8 +209,8 @@ class DeliveryServiceListSheet extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        crossAxisSpacing: 16,
-        mainAxisSpacing: 16,
+        crossAxisSpacing: 6,
+        mainAxisSpacing: 6,
         childAspectRatio: 0.72,
       ),
       itemCount: items.length,
@@ -202,52 +223,46 @@ class DeliveryServiceListSheet extends StatelessWidget {
   Widget _buildBottomSummary(BuildContext context, DeliveryProvider provider) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, -5),
-          ),
-        ],
-      ),
+      decoration: BoxDecoration(color: Colors.white),
       child: Row(
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: const Color(0xFF0B2F64),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              "${provider.cartCount}",
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontFamily: "Fustat",
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+
+                child: Text(
+                  "X${provider.cartCount}",
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: "Fustat",
+                  ),
+                ),
               ),
-            ),
+              const Text(
+                "Items",
+                style: TextStyle(
+                  fontSize: 14,
+                  fontFamily: "Fustat",
+                  fontWeight: FontWeight.w700,
+                  color: Colors.black,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 12),
-          const Text(
-            "Items selected",
-            style: TextStyle(
-              fontSize: 14,
-              fontFamily: "Fustat",
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF666666),
-            ),
-          ),
-          const Spacer(),
-          SizedBox(
-            width: 150,
+
+          Expanded(
             child: CustomButton(
               onPressed: () {
                 Navigator.pop(context);
                 DeliveryConfirmRequestSheet.show(context);
               },
-              label: "Continue",
+              label: "Request items",
             ),
           ),
         ],

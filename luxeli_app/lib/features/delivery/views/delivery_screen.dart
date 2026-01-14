@@ -16,8 +16,6 @@ class DeliveryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<DeliveryProvider>(context);
-
-    // Fetch orders if not already initialized
     if (!provider.isInitialized && !provider.isLoading) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         provider.fetchRequests();

@@ -9,82 +9,108 @@ class DeliveryServiceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<DeliveryProvider>(context);
-    final quantity = provider.getItemQuantity(item.id);
+    final provider = Provider.of<DeliveryProvider>(context, listen: false);
 
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: const Color(0xFFF1F1F1)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
+          Padding(
+            padding: const EdgeInsets.all(4.0),
             child: Stack(
               children: [
+                // ================= IMAGE =================
                 ClipRRect(
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(16),
-                  ),
-                  child: Image.asset(
-                    item.image,
-                    fit: BoxFit.cover,
+                  borderRadius: BorderRadius.circular(8),
+                  child: SizedBox(
+                    height: 120,
                     width: double.infinity,
-                    errorBuilder: (context, error, stackTrace) => Container(
-                      color: Colors.grey.shade100,
-                      child: const Icon(Icons.broken_image, color: Colors.grey),
-                    ),
+                    child: item.image.isEmpty
+                        ? Container(
+                            color: Colors.grey.shade200,
+                            alignment: Alignment.center,
+                            child: const Icon(
+                              Icons.image_not_supported,
+                              size: 40,
+                              color: Colors.grey,
+                            ),
+                          )
+                        : Image.network(
+                            item.image,
+                            fit: BoxFit.cover,
+                            loadingBuilder: (context, child, progress) {
+                              if (progress == null) return child;
+                              return Container(
+                                color: Colors.grey.shade200,
+                                alignment: Alignment.center,
+                                child: const CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              );
+                            },
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(
+                                color: Colors.grey.shade200,
+                                alignment: Alignment.center,
+                                child: const Icon(
+                                  Icons.image_not_supported,
+                                  size: 40,
+                                  color: Colors.grey,
+                                ),
+                              );
+                            },
+                          ),
                   ),
                 ),
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFBF0E0E),
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(16),
-                        bottomRight: Radius.circular(8),
+
+                // ================= price BADGE (TOP LEFT) =================
+                if (item.price != 0)
+                  Positioned(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
                       ),
-                    ),
-                    child: Text(
-                      "${item.price.toStringAsFixed(0)}\$",
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        fontFamily: "Fustat",
+                      decoration: BoxDecoration(
+                        color: Colors.red.withOpacity(0.6),
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(4),
+                          bottomRight: Radius.circular(6),
+                        ),
+                      ),
+                      child: Text(
+                        "${item.price.toInt()} \$",
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          fontFamily: "Fustat",
+                        ),
                       ),
                     ),
                   ),
-                ),
+
+                // ================= ADD ICON (BOTTOM RIGHT) =================
                 Positioned(
-                  top: 8,
+                  bottom: 8,
                   right: 8,
                   child: GestureDetector(
                     onTap: () => provider.addToCart(item),
                     child: Container(
-                      padding: const EdgeInsets.all(6),
+                      padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: Colors.grey.shade200,
                         shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 4,
-                          ),
-                        ],
                       ),
                       child: const Icon(
                         Icons.add,
-                        color: Color(0xFF0B2F64),
                         size: 18,
+                        color: Colors.black,
                       ),
                     ),
                   ),
@@ -92,8 +118,10 @@ class DeliveryServiceCard extends StatelessWidget {
               ],
             ),
           ),
+
+          // ================= TITLE & DESCRIPTION =================
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -108,12 +136,12 @@ class DeliveryServiceCard extends StatelessWidget {
                     color: Color(0xFF111111),
                   ),
                 ),
-                const SizedBox(height: 4),
-                const Text(
-                  "Rorem ipsum dolor sit amet, consectetur adipiscing elit...",
-                  maxLines: 1,
+                const SizedBox(height: 6),
+                Text(
+                  item.description,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 12,
                     fontFamily: "Fustat",
                     color: Color(0xFF9EA3A8),
@@ -121,71 +149,6 @@ class DeliveryServiceCard extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: quantity == 0
-                ? SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton(
-                      onPressed: () => provider.addToCart(item),
-                      style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: Color(0xFFE9EAEC)),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                      ),
-                      child: const Text(
-                        "Add",
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          fontFamily: "Fustat",
-                          color: Color(0xFF333333),
-                        ),
-                      ),
-                    ),
-                  )
-                : Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      GestureDetector(
-                        onTap: () => provider.removeFromCart(item.id),
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE9EAEC)),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: const Icon(Icons.remove, size: 16),
-                        ),
-                      ),
-                      Text(
-                        "$quantity",
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          fontFamily: "Fustat",
-                        ),
-                      ),
-                      GestureDetector(
-                        onTap: () => provider.addToCart(item),
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF0B2F64),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: const Icon(
-                            Icons.add,
-                            size: 16,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
           ),
         ],
       ),

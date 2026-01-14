@@ -204,15 +204,12 @@ class LatestServicesSection extends StatelessWidget {
           ? Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: Colors.black.withOpacity(0.8),
-                  width: 1.2,
-                ),
+                border: Border.all(color: Colors.black, width: 1.2),
               ),
               child: content,
             )
           : DottedBorder(
-              color: Colors.black.withOpacity(0.2),
+              color: Colors.black,
               strokeWidth: 1,
               dashPattern: const [4, 4],
               borderType: BorderType.RRect,

@@ -1,54 +1,124 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/features/bookings/models/booking_model.dart';
+// import 'package:dio/dio.dart';
+// import 'package:luxeli_app/core/constants/api_endpoints.dart';
 
 class BookingProvider extends ChangeNotifier {
-  String _selectedService = '';
-  DateTime _selectedDate = DateTime.now().add(const Duration(days: 1));
-  TimeOfDay _selectedTime = const TimeOfDay(hour: 9, minute: 0);
-  String _notes = '';
+  final List<Booking> _bookings = [];
+  bool _isLoading = false;
+  String? _error;
+  bool _isInitialized = false;
+  String? _accessToken;
+
+  // Multi-step flow state
+  int _currentStep = 1;
+  DateTime? _selectedDate;
+  TimeOfDay? _selectedTime;
+  Booking? _selectedBookingTemplate; // To hold the service being booked
 
   // Getters
-  String get selectedService => _selectedService;
-  DateTime get selectedDate => _selectedDate;
-  TimeOfDay get selectedTime => _selectedTime;
-  String get notes => _notes;
+  List<Booking> get bookings => [..._bookings];
+  bool get isLoading => _isLoading;
+  String? get error => _error;
+  bool get isInitialized => _isInitialized;
+  int get currentStep => _currentStep;
+  DateTime? get selectedDate => _selectedDate;
+  TimeOfDay? get selectedTime => _selectedTime;
+  Booking? get selectedBookingTemplate => _selectedBookingTemplate;
 
-  // Setters
-  void setSelectedService(String service) {
-    _selectedService = service;
+  void setCurrentStep(int step) {
+    _currentStep = step;
     notifyListeners();
   }
 
-  void setSelectedDate(DateTime date) {
+  void nextStep() {
+    if (_currentStep < 2) {
+      _currentStep++;
+      notifyListeners();
+    }
+  }
+
+  void setDate(DateTime date) {
     _selectedDate = date;
     notifyListeners();
   }
 
-  void setSelectedTime(TimeOfDay time) {
+  void setAccessToken(String? token) {
+    _accessToken = token;
+    debugPrint('Booking token set: $_accessToken');
+    notifyListeners();
+  }
+
+  void setTime(TimeOfDay time) {
     _selectedTime = time;
     notifyListeners();
   }
 
-  void setNotes(String notes) {
-    _notes = notes;
+  void setSelectedBookingTemplate(Booking booking) {
+    _selectedBookingTemplate = booking;
     notifyListeners();
   }
 
-  // Reset form
-  void resetForm() {
-    _selectedService = '';
-    _selectedDate = DateTime.now().add(const Duration(days: 1));
-    _selectedTime = const TimeOfDay(hour: 9, minute: 0);
-    _notes = '';
+  void resetFlow() {
+    _currentStep = 1;
+    _selectedDate = null;
+    _selectedTime = null;
+    _selectedBookingTemplate = null;
     notifyListeners();
   }
 
-  // Submit booking
-  Future<bool> submitBooking() async {
-    // Simulate API call
-    await Future.delayed(const Duration(seconds: 1));
-    
-    // In a real app, you would make an API call here
-    // For now, we'll just return true to indicate success
-    return true;
+  // Fetch bookings (frontend only example data for now)
+  Future<void> fetchBookings() async {
+    _isLoading = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      // In a real app, you would use _dio to fetch data
+      // For now, we'll use mock data
+      await Future.delayed(const Duration(milliseconds: 500));
+
+      _bookings.clear();
+      _bookings.add(
+        Booking(
+          id: 'BK-9921',
+          serviceId: 'serv-1',
+          serviceName: 'Spa & Wellness',
+          serviceImage: 'assets/service.jpg',
+          serviceDescription:
+              'Relax and rejuvenate with our signature massage.',
+          price: 85.0,
+          bookingDate: DateTime(2025, 8, 20),
+          timeSlot: '10:00 AM',
+          customerNotes: 'Please use unscented oils.',
+          status: 'Confirmed',
+          createdAt: DateTime.now(),
+          updatedAt: DateTime.now(),
+        ),
+      );
+
+      _isInitialized = true;
+    } catch (e) {
+      _error = e.toString();
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> addBooking(Booking booking) async {
+    // Optimistic update
+    _bookings.insert(0, booking);
+    notifyListeners();
+
+    try {
+      // Logic for backend call would go here
+      await Future.delayed(const Duration(milliseconds: 800));
+    } catch (e) {
+      _bookings.remove(booking);
+      _error = e.toString();
+      notifyListeners();
+      rethrow;
+    }
   }
 }

@@ -21,8 +21,8 @@ class CustomButton extends StatelessWidget {
     this.backgroundColor = const Color(0xFF0A3B78),
     this.textColor = Colors.white,
     this.borderRadius = 12.0,
-    this.padding = const EdgeInsets.symmetric(vertical: 16),
-    this.fontSize = 18,
+    this.padding = const EdgeInsets.symmetric(vertical: 14),
+    this.fontSize = 16,
   }) : assert(
          text != null || label != null,
          'Either text or label must be provided for CustomButton',
@@ -32,7 +32,7 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final String buttonLabel = label ?? text!;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 10),
       child: SizedBox(
         width: double.infinity,
         child: ElevatedButton(
@@ -43,8 +43,6 @@ class CustomButton extends StatelessWidget {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(borderRadius),
             ),
-            elevation: 2,
-            shadowColor: backgroundColor,
             disabledBackgroundColor: backgroundColor,
           ),
           child: isLoading
@@ -59,8 +57,9 @@ class CustomButton extends StatelessWidget {
               : Text(
                   buttonLabel,
                   style: TextStyle(
+                    fontFamily: "Fustat",
                     fontSize: fontSize,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: textColor,
                     letterSpacing: 0.5,
                   ),

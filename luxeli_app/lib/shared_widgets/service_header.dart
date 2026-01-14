@@ -72,7 +72,6 @@ class ServiceHeader extends StatelessWidget {
             ),
           ),
 
-          /// 🔹 Right Side Image
           Image.asset(imagePath, height: 120, fit: BoxFit.contain),
         ],
       ),

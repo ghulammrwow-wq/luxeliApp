@@ -8,7 +8,6 @@ import '../../features/get_started/views/confirm_your_information.dart';
 import '../../features/housekeeping/views/housekeeping_screen.dart';
 import '../../features/cleaning_services/views/cleaning_services_screen.dart';
 import '../../features/notifications/views/notification_screen.dart';
-import '../../features/bookings/views/booking_screen.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -39,16 +38,6 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => NotificationsScreen());
       case '/support':
         return MaterialPageRoute(builder: (_) => const MainScreen());
-      case '/booking':
-        final args = settings.arguments as Map<String, dynamic>?;
-        return MaterialPageRoute(
-          builder: (_) => BookingScreen(
-            image: args?['image'] ?? 'assets/images/default_service.png',
-            name: args?['name'] ?? 'Service',
-            description: args?['description'] ?? 'Service description',
-            price: args?['price'] ?? '0',
-          ),
-        );
       default:
         return MaterialPageRoute(builder: (_) => SplashScreen());
     }

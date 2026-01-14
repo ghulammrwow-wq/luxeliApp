@@ -16,6 +16,12 @@ class BookingProvider extends ChangeNotifier {
   TimeOfDay? _selectedTime;
   Booking? _selectedBookingTemplate; // To hold the service being booked
 
+  // UI State
+  bool _isSearchVisible = false;
+  String _searchText = "";
+  bool _isRequestInfoExpanded = true;
+  bool _isServiceDetailsExpanded = true;
+
   // Getters
   List<Booking> get bookings => [..._bookings];
   bool get isLoading => _isLoading;
@@ -25,6 +31,10 @@ class BookingProvider extends ChangeNotifier {
   DateTime? get selectedDate => _selectedDate;
   TimeOfDay? get selectedTime => _selectedTime;
   Booking? get selectedBookingTemplate => _selectedBookingTemplate;
+  bool get isSearchVisible => _isSearchVisible;
+  String get searchText => _searchText;
+  bool get isRequestInfoExpanded => _isRequestInfoExpanded;
+  bool get isServiceDetailsExpanded => _isServiceDetailsExpanded;
 
   void setCurrentStep(int step) {
     _currentStep = step;
@@ -64,6 +74,33 @@ class BookingProvider extends ChangeNotifier {
     _selectedDate = null;
     _selectedTime = null;
     _selectedBookingTemplate = null;
+    _isSearchVisible = false;
+    _searchText = "";
+    _isRequestInfoExpanded = true;
+    _isServiceDetailsExpanded = true;
+    notifyListeners();
+  }
+
+  void toggleSearch() {
+    _isSearchVisible = !_isSearchVisible;
+    if (!_isSearchVisible) {
+      _searchText = "";
+    }
+    notifyListeners();
+  }
+
+  void setSearchText(String text) {
+    _searchText = text;
+    notifyListeners();
+  }
+
+  void toggleRequestInfo() {
+    _isRequestInfoExpanded = !_isRequestInfoExpanded;
+    notifyListeners();
+  }
+
+  void toggleServiceDetails() {
+    _isServiceDetailsExpanded = !_isServiceDetailsExpanded;
     notifyListeners();
   }
 

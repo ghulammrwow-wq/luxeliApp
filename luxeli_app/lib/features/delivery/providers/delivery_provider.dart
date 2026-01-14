@@ -4,11 +4,20 @@ import 'package:luxeli_app/features/delivery/models/delivery_model.dart';
 class DeliveryProvider with ChangeNotifier {
   final List<DeliveryRequest> _requests = [];
   bool _isLoading = false;
+  bool _isInitialized = false;
 
   final List<Map<String, String>> restaurants = [
     {"id": "rest-1", "name": "The Italian Bistro"},
     {"id": "rest-2", "name": "Burger Haven"},
     {"id": "rest-3", "name": "Sushi Zen"},
+  ];
+
+  final List<String> categories = [
+    "Popular",
+    "Starter",
+    "Main Dish",
+    "Desserts",
+    "Drinks",
   ];
 
   final List<DeliveryItem> menuItems = [
@@ -48,19 +57,45 @@ class DeliveryProvider with ChangeNotifier {
   TimeOfDay? _selectedTime;
   int _currentStep = 1;
 
+  // UI State
+  bool _isSearchVisible = false;
+  String _selectedCategory = "Popular";
+  String _searchText = "";
+  bool _isRequestInfoExpanded = true;
+  bool _isServiceDetailsExpanded = true;
+
   List<DeliveryRequest> get requests => _requests;
   bool get isLoading => _isLoading;
+  bool get isInitialized => _isInitialized;
   Map<String, CartItem> get cart => _cart;
   String? get selectedRestaurantId => _selectedRestaurantId;
   DateTime? get selectedDate => _selectedDate;
   TimeOfDay? get selectedTime => _selectedTime;
   int get currentStep => _currentStep;
+  bool get isSearchVisible => _isSearchVisible;
+  String get selectedCategory => _selectedCategory;
+  String get searchText => _searchText;
+  bool get isRequestInfoExpanded => _isRequestInfoExpanded;
+  bool get isServiceDetailsExpanded => _isServiceDetailsExpanded;
 
-  DeliveryProvider() {
+  DeliveryProvider();
+
+  Future<void> fetchRequests() async {
+    if (_isInitialized) return;
+    _isLoading = true;
+    notifyListeners();
+
+    // Mock delay
+    await Future.delayed(const Duration(milliseconds: 500));
     _loadMockRequests();
+
+    _isInitialized = true;
+    _isLoading = false;
+    notifyListeners();
   }
 
   void _loadMockRequests() {
+    if (_requests.isNotEmpty) return;
     _requests.addAll([
       DeliveryRequest(
         id: 'DEL-001',
@@ -169,6 +204,37 @@ class DeliveryProvider with ChangeNotifier {
     _selectedRestaurantId = null;
     _selectedDate = null;
     _selectedTime = null;
+    _isSearchVisible = false;
+    _selectedCategory = "Popular";
+    _searchText = "";
+    notifyListeners();
+  }
+
+  void toggleSearch() {
+    _isSearchVisible = !_isSearchVisible;
+    if (!_isSearchVisible) {
+      _searchText = "";
+    }
+    notifyListeners();
+  }
+
+  void setCategory(String category) {
+    _selectedCategory = category;
+    notifyListeners();
+  }
+
+  void setSearchText(String text) {
+    _searchText = text;
+    notifyListeners();
+  }
+
+  void toggleRequestInfo() {
+    _isRequestInfoExpanded = !_isRequestInfoExpanded;
+    notifyListeners();
+  }
+
+  void toggleServiceDetails() {
+    _isServiceDetailsExpanded = !_isServiceDetailsExpanded;
     notifyListeners();
   }
 

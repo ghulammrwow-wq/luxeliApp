@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../../core/services/api_client.dart';
 import '../../../core/constants/app_config.dart';
 
@@ -18,6 +19,10 @@ class QRScannerProvider extends ChangeNotifier {
   // Services
   late final RoomService _roomService;
   late final GuestService _guestService;
+
+  // Camera Controller
+  MobileScannerController? _controller;
+  MobileScannerController? get controller => _controller;
 
   // State variables
   bool _isScanning = false;
@@ -63,6 +68,18 @@ class QRScannerProvider extends ChangeNotifier {
     _isScanning = true;
     _scanStatus = ScanStatus.scanning;
     _errorMessage = null;
+
+    if (_controller == null) {
+      _controller = MobileScannerController(
+        detectionSpeed: DetectionSpeed.noDuplicates,
+        facing: CameraFacing.back,
+        torchEnabled: false,
+        autoStart: true,
+      );
+    } else {
+      _controller!.start();
+    }
+
     notifyListeners();
   }
 
@@ -70,6 +87,7 @@ class QRScannerProvider extends ChangeNotifier {
   void stopScanning() {
     _isScanning = false;
     if (_scanStatus == ScanStatus.scanning) _scanStatus = ScanStatus.idle;
+    _controller?.stop();
     notifyListeners();
   }
 
@@ -301,6 +319,7 @@ class QRScannerProvider extends ChangeNotifier {
   @override
   void dispose() {
     debugPrint('QRScannerProvider disposed');
+    _controller?.dispose();
     super.dispose();
   }
 }

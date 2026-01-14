@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/bookings/models/booking_model.dart';
+import 'package:luxeli_app/features/bookings/providers/booking_provider.dart';
 
-class BookingDetailView extends StatefulWidget {
+class BookingDetailView extends StatelessWidget {
   final Booking booking;
   const BookingDetailView({super.key, required this.booking});
 
@@ -16,16 +18,8 @@ class BookingDetailView extends StatefulWidget {
   }
 
   @override
-  State<BookingDetailView> createState() => _BookingDetailViewState();
-}
-
-class _BookingDetailViewState extends State<BookingDetailView> {
-  bool isRequestInfoExpanded = true;
-  bool isServiceDetailsExpanded = true;
-
-  @override
   Widget build(BuildContext context) {
-    final booking = widget.booking;
+    final provider = Provider.of<BookingProvider>(context);
 
     return DraggableScrollableSheet(
       initialChildSize: 0.9,
@@ -42,342 +36,19 @@ class _BookingDetailViewState extends State<BookingDetailView> {
           ),
           child: Column(
             children: [
-              // Header
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 16,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(20),
-                    topRight: Radius.circular(20),
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
-                      blurRadius: 10,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Request details',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: "Fustat",
-                        color: Colors.black,
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () => Navigator.pop(context),
-                      child: Container(
-                        padding: const EdgeInsets.all(4),
-                        child: const Icon(
-                          Icons.close,
-                          size: 24,
-                          color: Colors.black87,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // Content
+              _buildHeader(context),
               Expanded(
                 child: ListView(
                   controller: scrollController,
                   padding: const EdgeInsets.all(20),
                   children: [
-                    // Request Info Section
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.grey[50],
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Column(
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              setState(() {
-                                isRequestInfoExpanded = !isRequestInfoExpanded;
-                              });
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  const Text(
-                                    'Request info',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                      fontFamily: "Fustat",
-                                      color: Colors.black87,
-                                    ),
-                                  ),
-                                  Icon(
-                                    isRequestInfoExpanded
-                                        ? Icons.keyboard_arrow_up
-                                        : Icons.keyboard_arrow_down,
-                                    color: Colors.black54,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          if (isRequestInfoExpanded)
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                              child: Column(
-                                children: [
-                                  _buildInfoRow('Service', 'Booking'),
-                                  const SizedBox(height: 12),
-                                  _buildInfoRow('ID', booking.id),
-                                  const SizedBox(height: 12),
-                                  _buildInfoRow(
-                                    'Request Date',
-                                    DateFormat(
-                                      'dd/MM/yyyy hh:mm a',
-                                    ).format(booking.createdAt),
-                                  ),
-                                  const SizedBox(height: 12),
-                                  const Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        'Status',
-                                        style: TextStyle(
-                                          fontSize: 14,
-                                          fontFamily: "Fustat",
-                                          color: Colors.black54,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                      SizedBox(width: 16),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 8),
-                                  _buildStatusItem(
-                                    DateFormat(
-                                      'dd/MM/yyyy hh:mm a',
-                                    ).format(booking.updatedAt),
-                                    booking.status,
-                                    booking.status.toLowerCase() == 'pending',
-                                  ),
-                                ],
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-
+                    _buildRequestInfo(provider),
                     const SizedBox(height: 16),
-
-                    // Service Details Section
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.grey[50],
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Column(
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              setState(() {
-                                isServiceDetailsExpanded =
-                                    !isServiceDetailsExpanded;
-                              });
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  const Text(
-                                    'Service details',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                      fontFamily: "Fustat",
-                                      color: Colors.black87,
-                                    ),
-                                  ),
-                                  Icon(
-                                    isServiceDetailsExpanded
-                                        ? Icons.keyboard_arrow_up
-                                        : Icons.keyboard_arrow_down,
-                                    color: Colors.black54,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          if (isServiceDetailsExpanded)
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  // Service Card
-                                  Container(
-                                    padding: const EdgeInsets.all(12),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(8),
-                                      border: Border.all(
-                                        color: Colors.grey[200]!,
-                                      ),
-                                    ),
-                                    child: Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        ClipRRect(
-                                          borderRadius: BorderRadius.circular(
-                                            6,
-                                          ),
-                                          child: Image.asset(
-                                            booking.serviceImage,
-                                            width: 60,
-                                            height: 60,
-                                            fit: BoxFit.cover,
-                                            errorBuilder:
-                                                (context, error, stackTrace) =>
-                                                    Container(
-                                                      width: 60,
-                                                      height: 60,
-                                                      color:
-                                                          Colors.grey.shade200,
-                                                      child: const Icon(
-                                                        Icons.broken_image,
-                                                        size: 20,
-                                                      ),
-                                                    ),
-                                          ),
-                                        ),
-                                        const SizedBox(width: 12),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                booking.serviceName,
-                                                style: const TextStyle(
-                                                  fontSize: 15,
-                                                  fontWeight: FontWeight.w600,
-                                                  fontFamily: "Fustat",
-                                                  color: Colors.black87,
-                                                ),
-                                              ),
-                                              const SizedBox(height: 4),
-                                              Text(
-                                                booking.serviceDescription,
-                                                style: TextStyle(
-                                                  fontSize: 13,
-                                                  fontFamily: "Fustat",
-                                                  color: Colors.grey[600],
-                                                  height: 1.4,
-                                                ),
-                                                maxLines: 2,
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        const SizedBox(width: 8),
-                                        Text(
-                                          '${booking.price.toStringAsFixed(0)}\$',
-                                          style: const TextStyle(
-                                            fontSize: 18,
-                                            fontWeight: FontWeight.w600,
-                                            fontFamily: "Fustat",
-                                            color: Color(0xFF00A8E8),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-
-                                  const SizedBox(height: 16),
-                                  _buildInfoRow(
-                                    'Schedule Date',
-                                    DateFormat(
-                                      'dd/MM/yyyy',
-                                    ).format(booking.bookingDate),
-                                  ),
-                                  const SizedBox(height: 12),
-                                  _buildInfoRow(
-                                    'Schedule Time',
-                                    booking.timeSlot,
-                                  ),
-                                  const SizedBox(height: 12),
-
-                                  const Text(
-                                    'Additional Notes',
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      fontFamily: "Fustat",
-                                      color: Colors.black54,
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Container(
-                                    width: double.infinity,
-                                    padding: const EdgeInsets.all(12),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(8),
-                                      border: Border.all(
-                                        color: Colors.grey[200]!,
-                                      ),
-                                    ),
-                                    child: Text(
-                                      booking.customerNotes.isEmpty
-                                          ? "No additional notes."
-                                          : booking.customerNotes,
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        fontFamily: "Fustat",
-                                        color: Colors.grey[700],
-                                        height: 1.5,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
+                    _buildServiceDetails(provider),
                   ],
                 ),
               ),
-
-              // Bottom Indicator
-              Container(
-                margin: const EdgeInsets.only(bottom: 8),
-                width: 134,
-                height: 5,
-                decoration: BoxDecoration(
-                  color: Colors.black,
-                  borderRadius: BorderRadius.circular(100),
-                ),
-              ),
+              _buildBottomIndicator(),
             ],
           ),
         );
@@ -385,7 +56,278 @@ class _BookingDetailViewState extends State<BookingDetailView> {
     );
   }
 
-  Widget _buildInfoRow(String label, String value) {
+  Widget _buildHeader(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const Text(
+            'Request details',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              fontFamily: "Fustat",
+              color: Colors.black,
+            ),
+          ),
+          GestureDetector(
+            onTap: () => Navigator.pop(context),
+            child: Container(
+              padding: const EdgeInsets.all(4),
+              child: const Icon(Icons.close, size: 24, color: Colors.black87),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRequestInfo(BookingProvider provider) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.grey[50],
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        children: [
+          InkWell(
+            onTap: () => provider.toggleRequestInfo(),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Request info',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: "Fustat",
+                      color: Colors.black87,
+                    ),
+                  ),
+                  Icon(
+                    provider.isRequestInfoExpanded
+                        ? Icons.keyboard_arrow_up
+                        : Icons.keyboard_arrow_down,
+                    color: Colors.black54,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (provider.isRequestInfoExpanded)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: Column(
+                children: [
+                  _InfoRow(label: 'Service', value: 'Booking'),
+                  const SizedBox(height: 12),
+                  _InfoRow(label: 'ID', value: booking.id),
+                  const SizedBox(height: 12),
+                  _InfoRow(
+                    label: 'Request Date',
+                    value: DateFormat(
+                      'dd/MM/yyyy hh:mm a',
+                    ).format(booking.createdAt),
+                  ),
+                  const SizedBox(height: 12),
+                  const _StatusHeader(),
+                  const SizedBox(height: 8),
+                  _StatusItem(
+                    time: DateFormat(
+                      'dd/MM/yyyy hh:mm a',
+                    ).format(booking.updatedAt),
+                    status: booking.status,
+                    isPending: booking.status.toLowerCase() == 'pending',
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildServiceDetails(BookingProvider provider) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.grey[50],
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        children: [
+          InkWell(
+            onTap: () => provider.toggleServiceDetails(),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Service details',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: "Fustat",
+                      color: Colors.black87,
+                    ),
+                  ),
+                  Icon(
+                    provider.isServiceDetailsExpanded
+                        ? Icons.keyboard_arrow_up
+                        : Icons.keyboard_arrow_down,
+                    color: Colors.black54,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (provider.isServiceDetailsExpanded)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _ServiceSummaryCard(booking: booking),
+                  const SizedBox(height: 16),
+                  _InfoRow(
+                    label: 'Schedule Date',
+                    value: DateFormat('dd/MM/yyyy').format(booking.bookingDate),
+                  ),
+                  const SizedBox(height: 12),
+                  _InfoRow(label: 'Schedule Time', value: booking.timeSlot),
+                  const SizedBox(height: 24),
+                  const Text(
+                    'Additional Notes',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontFamily: "Fustat",
+                      color: Colors.black54,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  _NotesBox(notes: booking.customerNotes),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBottomIndicator() {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      width: 134,
+      height: 5,
+      decoration: BoxDecoration(
+        color: Colors.black,
+        borderRadius: BorderRadius.circular(100),
+      ),
+    );
+  }
+}
+
+class _ServiceSummaryCard extends StatelessWidget {
+  final Booking booking;
+  const _ServiceSummaryCard({required this.booking});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.grey[200]!),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: Image.asset(
+              booking.serviceImage,
+              width: 60,
+              height: 60,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Container(
+                width: 60,
+                height: 60,
+                color: Colors.grey.shade200,
+                child: const Icon(Icons.broken_image, size: 20),
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  booking.serviceName,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: "Fustat",
+                    color: Colors.black87,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  booking.serviceDescription,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontFamily: "Fustat",
+                    color: Colors.grey[600],
+                    height: 1.4,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            '${booking.price.toStringAsFixed(0)}\$',
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              fontFamily: "Fustat",
+              color: Color(0xFF00A8E8),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InfoRow extends StatelessWidget {
+  final String label;
+  final String value;
+  const _InfoRow({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -415,8 +357,43 @@ class _BookingDetailViewState extends State<BookingDetailView> {
       ],
     );
   }
+}
 
-  Widget _buildStatusItem(String time, String status, bool isPending) {
+class _StatusHeader extends StatelessWidget {
+  const _StatusHeader();
+  @override
+  Widget build(BuildContext context) {
+    return const Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          'Status',
+          style: TextStyle(
+            fontSize: 14,
+            fontFamily: "Fustat",
+            color: Colors.black54,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+        SizedBox(width: 16),
+      ],
+    );
+  }
+}
+
+class _StatusItem extends StatelessWidget {
+  final String time;
+  final String status;
+  final bool isPending;
+
+  const _StatusItem({
+    required this.time,
+    required this.status,
+    required this.isPending,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return Row(
       children: [
         Expanded(
@@ -451,6 +428,33 @@ class _BookingDetailViewState extends State<BookingDetailView> {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _NotesBox extends StatelessWidget {
+  final String notes;
+  const _NotesBox({required this.notes});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.grey[200]!),
+      ),
+      child: Text(
+        notes.isEmpty ? "No additional notes." : notes,
+        style: TextStyle(
+          fontSize: 14,
+          fontFamily: "Fustat",
+          color: Colors.grey[700],
+          height: 1.5,
+        ),
+      ),
     );
   }
 }

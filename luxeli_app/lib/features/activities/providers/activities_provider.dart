@@ -4,6 +4,7 @@ import 'package:luxeli_app/features/activities/models/activity_request_model.dar
 class ActivitiesProvider with ChangeNotifier {
   final List<ActivityRequest> _requests = [];
   bool _isLoading = false;
+  bool _isInitialized = false;
 
   // Multi-step flow state
   int _currentStep = 1;
@@ -11,18 +12,46 @@ class ActivitiesProvider with ChangeNotifier {
   DateTime? _selectedDate;
   TimeOfDay? _selectedTime;
 
+  // UI State
+  bool _isSearchVisible = false;
+  String _selectedCategory = "All";
+  String _searchText = "";
+  bool _isRequestInfoExpanded = true;
+  bool _isServiceDetailsExpanded = true;
+
+  final List<String> categories = ["All", "Sports", "Relax", "Culture", "Kids"];
+
   List<ActivityRequest> get requests => _requests;
   bool get isLoading => _isLoading;
+  bool get isInitialized => _isInitialized;
   int get currentStep => _currentStep;
   ActivityRequest? get selectedActivityTemplate => _selectedActivityTemplate;
   DateTime? get selectedDate => _selectedDate;
   TimeOfDay? get selectedTime => _selectedTime;
+  bool get isSearchVisible => _isSearchVisible;
+  String get selectedCategory => _selectedCategory;
+  String get searchText => _searchText;
+  bool get isRequestInfoExpanded => _isRequestInfoExpanded;
+  bool get isServiceDetailsExpanded => _isServiceDetailsExpanded;
 
-  ActivitiesProvider() {
+  ActivitiesProvider();
+
+  Future<void> fetchRequests() async {
+    if (_isInitialized) return;
+    _isLoading = true;
+    notifyListeners();
+
+    // Mock delay
+    await Future.delayed(const Duration(milliseconds: 500));
     _loadMockRequests();
+
+    _isInitialized = true;
+    _isLoading = false;
+    notifyListeners();
   }
 
   void _loadMockRequests() {
+    if (_requests.isNotEmpty) return;
     _requests.addAll([
       ActivityRequest(
         id: 'ACT-001',
@@ -91,6 +120,39 @@ class ActivitiesProvider with ChangeNotifier {
     _selectedActivityTemplate = null;
     _selectedDate = null;
     _selectedTime = null;
+    _isSearchVisible = false;
+    _selectedCategory = "All";
+    _searchText = "";
+    _isRequestInfoExpanded = true;
+    _isServiceDetailsExpanded = true;
+    notifyListeners();
+  }
+
+  void toggleSearch() {
+    _isSearchVisible = !_isSearchVisible;
+    if (!_isSearchVisible) {
+      _searchText = "";
+    }
+    notifyListeners();
+  }
+
+  void setSearchText(String text) {
+    _searchText = text;
+    notifyListeners();
+  }
+
+  void setCategory(String category) {
+    _selectedCategory = category;
+    notifyListeners();
+  }
+
+  void toggleRequestInfo() {
+    _isRequestInfoExpanded = !_isRequestInfoExpanded;
+    notifyListeners();
+  }
+
+  void toggleServiceDetails() {
+    _isServiceDetailsExpanded = !_isServiceDetailsExpanded;
     notifyListeners();
   }
 

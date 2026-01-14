@@ -13,6 +13,7 @@ import 'package:luxeli_app/features/bookings/providers/booking_provider.dart';
 import 'package:luxeli_app/features/specials/providers/specials_provider.dart';
 import 'package:luxeli_app/features/activities/providers/activities_provider.dart';
 import 'package:luxeli_app/features/delivery/providers/delivery_provider.dart';
+import 'package:luxeli_app/features/housekeeping/providers/housekeeping_ui_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import '../core/constants/app_config.dart';
@@ -35,6 +36,7 @@ class AppMultiProvider {
       ChangeNotifierProvider(create: (_) => SpecialsProvider()),
       ChangeNotifierProvider(create: (_) => ActivitiesProvider()),
       ChangeNotifierProvider(create: (_) => DeliveryProvider()),
+      ChangeNotifierProvider(create: (_) => HousekeepingUIProvider()),
     ];
   }
 }

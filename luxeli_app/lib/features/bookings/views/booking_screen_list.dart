@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/bookings/providers/booking_provider.dart';
 import 'package:luxeli_app/features/bookings/widgets/booking_request_list.dart';
-import 'package:luxeli_app/features/bookings/views/booking_screen.dart';
+import 'package:luxeli_app/features/bookings/widgets/booking_service_list_sheet.dart';
 import 'package:luxeli_app/shared_widgets/service_header.dart';
 import 'package:luxeli_app/shared_widgets/custom_button.dart';
 import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';

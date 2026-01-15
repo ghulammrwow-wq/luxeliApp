@@ -181,8 +181,9 @@ class ProfileNotificationItem extends StatelessWidget {
               ),
             ),
           ),
-          Consumer<ProfileProvider>(
-            builder: (context, provider, _) {
+          Builder(
+            builder: (context) {
+              final provider = Provider.of<ProfileProvider>(context);
               return Transform.scale(
                 scale: 0.8,
                 origin: const Offset(20, 0),

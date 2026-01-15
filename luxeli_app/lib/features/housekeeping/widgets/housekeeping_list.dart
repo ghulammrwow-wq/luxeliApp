@@ -13,78 +13,76 @@ class HousekeepingList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<HousekeepingProvider>(
-      builder: (context, provider, child) {
-        final List<HousekeepingRequest> displayRequests =
-            requests ?? provider.requests;
-        if (displayRequests.isEmpty) {
-          return _buildNoRequestsState();
-        }
-        final Map<String, List<HousekeepingRequest>> groupedRequests = {};
-        final now = DateTime.now();
-        final today = DateTime(now.year, now.month, now.day);
-        final yesterday = DateTime(now.year, now.month, now.day - 1);
+    final provider = context.watch<HousekeepingProvider>();
+    final List<HousekeepingRequest> displayRequests =
+        requests ?? provider.requests;
 
-        for (var request in displayRequests) {
-          final requestDate = DateTime(
-            request.requestTime.year,
-            request.requestTime.month,
-            request.requestTime.day,
-          );
-          String dateKey;
-          if (requestDate.isAtSameMomentAs(today)) {
-            dateKey = 'Today';
-          } else if (requestDate.isAtSameMomentAs(yesterday)) {
-            dateKey = 'Yesterday';
-          } else {
-            dateKey = DateFormat('dd/MM/yyyy').format(request.requestTime);
-          }
-          groupedRequests.putIfAbsent(dateKey, () => []).add(request);
-        }
+    if (displayRequests.isEmpty) {
+      return _buildNoRequestsState();
+    }
 
-        final sortedKeys = groupedRequests.keys.toList();
-        sortedKeys.sort((a, b) {
-          if (a == 'Today') return -1;
-          if (b == 'Today') return 1;
-          if (a == 'Yesterday') return -1;
-          if (b == 'Yesterday') return 1;
-          try {
-            final dateA = DateFormat('dd/MM/yyyy').parse(a);
-            final dateB = DateFormat('dd/MM/yyyy').parse(b);
-            return dateB.compareTo(dateA);
-          } catch (e) {
-            return 0;
-          }
-        });
+    final Map<String, List<HousekeepingRequest>> groupedRequests = {};
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
 
-        return ListView.builder(
-          itemCount: sortedKeys.length,
-          itemBuilder: (context, index) {
-            final dateKey = sortedKeys[index];
-            final requestsForDate = groupedRequests[dateKey]!;
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Today",
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF333333),
-                    ),
-                  ),
+    for (var request in displayRequests) {
+      final requestDate = DateTime(
+        request.requestTime.year,
+        request.requestTime.month,
+        request.requestTime.day,
+      );
+      String dateKey;
+      if (requestDate.isAtSameMomentAs(today)) {
+        dateKey = 'Today';
+      } else if (requestDate.isAtSameMomentAs(yesterday)) {
+        dateKey = 'Yesterday';
+      } else {
+        dateKey = DateFormat('dd/MM/yyyy').format(request.requestTime);
+      }
+      groupedRequests.putIfAbsent(dateKey, () => []).add(request);
+    }
 
-                  Divider(),
+    final sortedKeys = groupedRequests.keys.toList();
+    sortedKeys.sort((a, b) {
+      if (a == 'Today') return -1;
+      if (b == 'Today') return 1;
+      if (a == 'Yesterday') return -1;
+      if (b == 'Yesterday') return 1;
+      try {
+        final dateA = DateFormat('dd/MM/yyyy').parse(a);
+        final dateB = DateFormat('dd/MM/yyyy').parse(b);
+        return dateB.compareTo(dateA);
+      } catch (e) {
+        return 0;
+      }
+    });
 
-                  ...requestsForDate.map(
-                    (request) => HousekeepingRequestCard(request: request),
-                  ),
-                ],
+    return ListView.builder(
+      itemCount: sortedKeys.length,
+      itemBuilder: (context, index) {
+        final dateKey = sortedKeys[index];
+        final requestsForDate = groupedRequests[dateKey]!;
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                dateKey,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontFamily: "Fustat",
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF333333),
+                ),
               ),
-            );
-          },
+              const SizedBox(height: 12),
+              ...requestsForDate.map(
+                (request) => HousekeepingRequestCard(request: request),
+              ),
+            ],
+          ),
         );
       },
     );
@@ -96,18 +94,26 @@ class HousekeepingList extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
-              color: const Color(0xFFE3F2FD),
+              color: const Color(0xFFE3F2F4),
               shape: BoxShape.circle,
-              border: Border.all(color: const Color(0xFFBBDEFB), width: 2),
+              border: Border.all(color: const Color(0xFFD9EEFB), width: 2),
             ),
-            child: CustomSvgIcon(assetPath: AppSvgIcons.whiteCleaningBucket),
+            child: const CustomSvgIcon(
+              assetPath: AppSvgIcons.cleaningBucketBlack,
+              height: 22,
+              width: 22,
+            ),
           ),
           const SizedBox(height: 16),
           const Text(
-            'No requests ',
-            style: TextStyle(fontSize: 16, color: Color(0xFF9E9E9E)),
+            'No housekeeping requests available',
+            style: TextStyle(
+              fontSize: 14,
+              fontFamily: "Fustat",
+              color: Color(0xFF9EA3A8),
+            ),
           ),
         ],
       ),

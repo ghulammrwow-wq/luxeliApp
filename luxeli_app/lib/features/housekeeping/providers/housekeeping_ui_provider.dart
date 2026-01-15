@@ -18,10 +18,29 @@ class HousekeepingUIProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Confirm Sheet UI State
+  bool _isItemsExpanded = true;
+  bool _isDeliveryExpanded = true;
+
+  bool get isItemsExpanded => _isItemsExpanded;
+  bool get isDeliveryExpanded => _isDeliveryExpanded;
+
+  void toggleItemsExpanded() {
+    _isItemsExpanded = !_isItemsExpanded;
+    notifyListeners();
+  }
+
+  void toggleDeliveryExpanded() {
+    _isDeliveryExpanded = !_isDeliveryExpanded;
+    notifyListeners();
+  }
+
   // Reset UI states
   void resetModalState() {
     _selectedCleaningType = 'Full room';
     _selectedTime = '09:00 AM';
+    _isItemsExpanded = true;
+    _isDeliveryExpanded = true;
     notifyListeners();
   }
 }

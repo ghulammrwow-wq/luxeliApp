@@ -95,3 +95,17 @@ class HousekeepingRequest {
     );
   }
 }
+
+class HousekeepingItem {
+  final String id;
+  final String title;
+  final String category;
+  final String imageUrl;
+
+  HousekeepingItem({
+    required this.id,
+    required this.title,
+    required this.category,
+    required this.imageUrl,
+  });
+}

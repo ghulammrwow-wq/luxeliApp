@@ -39,10 +39,14 @@ class CleaningServicesScreen extends StatelessWidget {
                         topLeft: Radius.circular(30),
                         topRight: Radius.circular(30),
                       ),
-                      child: Consumer<CleaningServiceProvider>(
-                        builder: (context, provider, child) {
+                      child: Builder(
+                        builder: (context) {
+                          final provider = context
+                              .watch<CleaningServiceProvider>();
                           if (provider.isLoading) {
-                            return Center(child: CircularProgressIndicator());
+                            return const Center(
+                              child: CircularProgressIndicator(),
+                            );
                           }
 
                           if (provider.services.isEmpty) {
@@ -59,7 +63,7 @@ class CleaningServicesScreen extends StatelessWidget {
                           }
 
                           return ListView.builder(
-                            padding: EdgeInsets.all(20),
+                            padding: const EdgeInsets.all(20),
                             itemCount: provider.services.length,
                             itemBuilder: (context, index) {
                               return _buildServiceCard(

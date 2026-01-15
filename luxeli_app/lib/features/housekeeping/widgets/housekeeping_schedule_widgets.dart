@@ -9,55 +9,52 @@ class ScheduleSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<CleaningRequestProvider>(
-      builder: (context, provider, _) {
-        return Container(
-          decoration: BoxDecoration(
-            color: const Color(0xFFF5F5F5),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    final provider = context.watch<CleaningRequestProvider>();
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFFF5F5F5),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    'Schedule section',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF1A1A1A),
-                    ),
-                  ),
-                  const Icon(
-                    Icons.keyboard_arrow_up,
-                    size: 20,
-                    color: Color(0xFF666666),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
               const Text(
-                'Choose your preferred cleaning time for one day or set it for multiple days.',
+                'Schedule section',
                 style: TextStyle(
-                  fontSize: 12,
-                  color: Color(0xFF666666),
-                  height: 1.4,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF1A1A1A),
                 ),
               ),
-              const SizedBox(height: 16),
-              ...List.generate(provider.schedules.length, (index) {
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: ScheduleItem(index: index),
-                );
-              }),
+              const Icon(
+                Icons.keyboard_arrow_up,
+                size: 20,
+                color: Color(0xFF666666),
+              ),
             ],
           ),
-        );
-      },
+          const SizedBox(height: 12),
+          const Text(
+            'Choose your preferred cleaning time for one day or set it for multiple days.',
+            style: TextStyle(
+              fontSize: 12,
+              color: Color(0xFF666666),
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 16),
+          ...List.generate(provider.schedules.length, (index) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: ScheduleItem(index: index),
+            );
+          }),
+        ],
+      ),
     );
   }
 }

@@ -2,11 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:luxeli_app/shared_widgets/custom_button.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
+import 'package:luxeli_app/shared_widgets/providers/filter_ui_provider.dart';
 
 class CustomFilterDialog extends StatelessWidget {
   const CustomFilterDialog({super.key});
 
   static Future<void> show(BuildContext context) {
+    final housekeepingProvider = Provider.of<HousekeepingProvider>(
+      context,
+      listen: false,
+    );
+    final filterUI = Provider.of<FilterUIProvider>(context, listen: false);
+
+    // Initialize temporary UI state from the actual provider state
+    filterUI.initialize(
+      housekeepingProvider.filterStatus,
+      housekeepingProvider.filterDate,
+    );
+
     return showDialog(
       context: context,
       builder: (context) => const CustomFilterDialog(),
@@ -15,55 +28,164 @@ class CustomFilterDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<HousekeepingProvider>(context, listen: false);
-    return _DialogContent(
-      initialStatus: provider.filterStatus,
-      initialDate: provider.filterDate,
+    final filterUI = Provider.of<FilterUIProvider>(context);
+
+    return Dialog(
+      alignment: Alignment.bottomCenter,
+      insetPadding: const EdgeInsets.all(20),
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: Container(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildHeader(context),
+            const SizedBox(height: 24),
+            _buildStatusField(context, filterUI),
+            const SizedBox(height: 20),
+            _buildDateField(context, filterUI),
+            const SizedBox(height: 24),
+            _buildApplyButton(context, filterUI),
+          ],
+        ),
+      ),
     );
   }
-}
 
-class _DialogContent extends StatefulWidget {
-  final String? initialStatus;
-  final DateTime? initialDate;
-
-  const _DialogContent({this.initialStatus, this.initialDate});
-
-  @override
-  State<_DialogContent> createState() => _DialogContentState();
-}
-
-class _DialogContentState extends State<_DialogContent> {
-  String? selectedStatus;
-  DateTime? selectedDate;
-  final List<String> statusOptions = ['Pending', 'Completed'];
-
-  @override
-  void initState() {
-    super.initState();
-    selectedStatus = widget.initialStatus;
-    selectedDate = widget.initialDate;
+  Widget _buildHeader(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        const Spacer(),
+        const Text(
+          'Filter',
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: Colors.black,
+          ),
+        ),
+        const Spacer(),
+        GestureDetector(
+          onTap: () => Navigator.pop(context),
+          child: const Icon(Icons.close, color: Colors.black54, size: 24),
+        ),
+      ],
+    );
   }
 
-  Future<void> _selectDate(BuildContext context) async {
+  Widget _buildStatusField(BuildContext context, FilterUIProvider filterUI) {
+    return GestureDetector(
+      onTap: () => _showStatusPicker(context, filterUI),
+      child: AbsorbPointer(
+        child: TextFormField(
+          decoration: _inputDecoration(
+            label: 'Status',
+            hint: 'Select',
+            suffixIcon: Icons.keyboard_arrow_down,
+          ),
+          controller: TextEditingController(
+            text: filterUI.selectedStatus ?? '',
+          ),
+          style: const TextStyle(fontSize: 14, color: Colors.black87),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDateField(BuildContext context, FilterUIProvider filterUI) {
+    return GestureDetector(
+      onTap: () => _selectDate(context, filterUI),
+      child: AbsorbPointer(
+        child: TextFormField(
+          decoration: _inputDecoration(
+            label: 'Date',
+            hint: '15/09/2025',
+            suffixIcon: Icons.calendar_today,
+          ),
+          controller: TextEditingController(
+            text: filterUI.selectedDate != null
+                ? _formatDate(filterUI.selectedDate!)
+                : '',
+          ),
+          style: const TextStyle(fontSize: 14, color: Colors.black87),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildApplyButton(BuildContext context, FilterUIProvider filterUI) {
+    return SizedBox(
+      width: double.infinity,
+      child: CustomButton(
+        text: "Apply",
+        onPressed: () {
+          Provider.of<HousekeepingProvider>(
+            context,
+            listen: false,
+          ).setFilters(filterUI.selectedStatus, filterUI.selectedDate);
+          Navigator.pop(context);
+        },
+      ),
+    );
+  }
+
+  InputDecoration _inputDecoration({
+    required String label,
+    required String hint,
+    required IconData suffixIcon,
+  }) {
+    return InputDecoration(
+      labelText: label,
+      labelStyle: const TextStyle(
+        color: Color(0xFF666666),
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+      ),
+      hintText: hint,
+      hintStyle: const TextStyle(color: Color(0xFF999999), fontSize: 14),
+      filled: true,
+      fillColor: const Color(0xFFF8F9FA),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: Color(0xFFE9EAEC)),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: Color(0xFFE9EAEC)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: Color(0xFFE9EAEC)),
+      ),
+      suffixIcon: Icon(
+        suffixIcon,
+        color: Colors.black54,
+        size: suffixIcon == Icons.calendar_today ? 18 : 24,
+      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+    );
+  }
+
+  Future<void> _selectDate(
+    BuildContext context,
+    FilterUIProvider filterUI,
+  ) async {
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: selectedDate ?? DateTime.now(),
+      initialDate: filterUI.selectedDate ?? DateTime.now(),
       firstDate: DateTime(2000),
       lastDate: DateTime(2100),
     );
-    if (picked != null && picked != selectedDate) {
-      setState(() {
-        selectedDate = picked;
-      });
+    if (picked != null) {
+      filterUI.setDate(picked);
     }
   }
 
-  String _formatDate(DateTime date) {
-    return "${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}";
-  }
-
-  void _showStatusPicker(BuildContext context) {
+  void _showStatusPicker(BuildContext context, FilterUIProvider filterUI) {
+    final List<String> statusOptions = ['Pending', 'Completed'];
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -78,9 +200,7 @@ class _DialogContentState extends State<_DialogContent> {
               return ListTile(
                 title: Text(status, style: const TextStyle(fontSize: 16)),
                 onTap: () {
-                  setState(() {
-                    selectedStatus = status;
-                  });
+                  filterUI.setStatus(status);
                   Navigator.pop(context);
                 },
               );
@@ -91,162 +211,7 @@ class _DialogContentState extends State<_DialogContent> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      alignment: Alignment.bottomCenter,
-      insetPadding: const EdgeInsets.all(20),
-      backgroundColor: Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      child: Container(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Spacer(),
-                const Text(
-                  'Filter',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.black,
-                  ),
-                ),
-                Spacer(),
-                GestureDetector(
-                  onTap: () => Navigator.pop(context),
-                  child: const Icon(
-                    Icons.close,
-                    color: Colors.black54,
-                    size: 24,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-
-            // Status TextField
-            GestureDetector(
-              onTap: () => _showStatusPicker(context),
-              child: AbsorbPointer(
-                child: TextFormField(
-                  decoration: InputDecoration(
-                    labelText: 'Status',
-                    labelStyle: const TextStyle(
-                      color: Color(0xFF666666),
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    hintText: 'Select',
-                    hintStyle: const TextStyle(
-                      color: Color(0xFF999999),
-                      fontSize: 14,
-                    ),
-                    filled: true,
-                    fillColor: const Color(0xFFF8F9FA),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: Color(0xFFE9EAEC)),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: Color(0xFFE9EAEC)),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: Color(0xFFE9EAEC)),
-                    ),
-                    suffixIcon: const Icon(
-                      Icons.keyboard_arrow_down,
-                      color: Colors.black54,
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 14,
-                    ),
-                  ),
-                  controller: TextEditingController(text: selectedStatus ?? ''),
-                  style: const TextStyle(fontSize: 14, color: Colors.black87),
-                ),
-              ),
-            ),
-            const SizedBox(height: 20),
-
-            // Date TextField
-            GestureDetector(
-              onTap: () => _selectDate(context),
-              child: AbsorbPointer(
-                child: TextFormField(
-                  decoration: InputDecoration(
-                    labelText: 'Date',
-                    labelStyle: const TextStyle(
-                      color: Color(0xFF666666),
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    hintText: '15/09/2025',
-                    hintStyle: const TextStyle(
-                      color: Color(0xFF999999),
-                      fontSize: 14,
-                    ),
-                    filled: true,
-                    fillColor: const Color(0xFFF8F9FA),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: Color(0xFFE9EAEC)),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: Color(0xFFE9EAEC)),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: Color(0xFFE9EAEC)),
-                    ),
-                    suffixIcon: const Icon(
-                      Icons.calendar_today,
-                      size: 18,
-                      color: Colors.black54,
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 14,
-                    ),
-                  ),
-                  controller: TextEditingController(
-                    text: selectedDate != null
-                        ? _formatDate(selectedDate!)
-                        : '',
-                  ),
-                  style: const TextStyle(fontSize: 14, color: Colors.black87),
-                ),
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            // Apply Button
-            SizedBox(
-              width: double.infinity,
-              child: CustomButton(
-                text: "Apply",
-                onPressed: () {
-                  // Save to provider
-                  Provider.of<HousekeepingProvider>(
-                    context,
-                    listen: false,
-                  ).setFilters(selectedStatus, selectedDate);
-                  Navigator.pop(context);
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+  String _formatDate(DateTime date) {
+    return "${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}";
   }
 }

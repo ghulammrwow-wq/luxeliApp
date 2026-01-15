@@ -14,6 +14,7 @@ class AddRequestOptionsModal extends StatelessWidget {
       alignment: Alignment.bottomCenter,
       insetPadding: const EdgeInsets.all(20),
       backgroundColor: Colors.white,
+      elevation: 0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       child: Container(
         padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
@@ -78,13 +79,7 @@ class AddRequestOptionsModal extends StatelessWidget {
                     title: 'Items needed',
                     onTap: () {
                       Navigator.of(context).pop(); // Close the modal
-
-                      showDialog(
-                        context: context,
-                        builder: (context) => const ItemsNeededSheet(
-                          serviceTitle: 'Housekeeping',
-                        ),
-                      );
+                      ItemsNeededSheet.show(context, 'Housekeeping');
                     },
                   ),
                 ),

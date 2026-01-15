@@ -13,7 +13,14 @@ import 'package:luxeli_app/features/bookings/providers/booking_provider.dart';
 import 'package:luxeli_app/features/specials/providers/specials_provider.dart';
 import 'package:luxeli_app/features/activities/providers/activities_provider.dart';
 import 'package:luxeli_app/features/delivery/providers/delivery_provider.dart';
+import 'package:luxeli_app/features/housekeeping/providers/housekeeping_items_provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_ui_provider.dart';
+import 'package:luxeli_app/features/laundry/providers/laundry_ui_provider.dart';
+import 'package:luxeli_app/features/requests/providers/request_ui_provider.dart';
+import 'package:luxeli_app/features/get_started/providers/case2_ui_provider.dart';
+import 'package:luxeli_app/features/get_started/providers/scanner_ui_provider.dart';
+import 'package:luxeli_app/shared_widgets/providers/filter_ui_provider.dart';
+import 'package:luxeli_app/shared_widgets/providers/flushbar_ui_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import '../core/constants/app_config.dart';
@@ -32,11 +39,18 @@ class AppMultiProvider {
       ChangeNotifierProvider(create: (_) => NotificationsProvider()),
       ChangeNotifierProvider(create: (_) => ProfileProvider()),
       ChangeNotifierProvider(create: (_) => HousekeepingProvider()),
+      ChangeNotifierProvider(create: (_) => HousekeepingItemsProvider()),
       ChangeNotifierProvider(create: (_) => BookingProvider()),
       ChangeNotifierProvider(create: (_) => SpecialsProvider()),
       ChangeNotifierProvider(create: (_) => ActivitiesProvider()),
       ChangeNotifierProvider(create: (_) => DeliveryProvider()),
       ChangeNotifierProvider(create: (_) => HousekeepingUIProvider()),
+      ChangeNotifierProvider(create: (_) => FilterUIProvider()),
+      ChangeNotifierProvider(create: (_) => LaundryUIProvider()),
+      ChangeNotifierProvider(create: (_) => RequestUIProvider()),
+      ChangeNotifierProvider(create: (_) => ScannerUIProvider()),
+      ChangeNotifierProvider(create: (_) => Case2UIProvider()),
+      ChangeNotifierProvider(create: (_) => FlushbarUIProvider()),
     ];
   }
 }

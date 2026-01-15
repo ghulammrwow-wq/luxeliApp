@@ -94,69 +94,33 @@ class QRScannerProvider extends ChangeNotifier {
   /// Process QR code data
   Future<void> processQRCode(String qrData) async {
     try {
-      debugPrint('Processing QR code data: $qrData');
-
       _isScanning = false;
       _isLoading = true;
       _scanStatus = ScanStatus.processing;
       _errorMessage = null;
       notifyListeners();
 
-      // Step 1: Parse QR data
       _qrScanResult = await _parseQRData(qrData);
 
-      // Logging scanned QR data
-      debugPrint('--------------------------------------------------');
-      debugPrint('🔍 SCANNED QR DATA:');
-      debugPrint('   👉 Room ID:   ${_qrScanResult!.roomId}');
-      debugPrint('   👉 Room Name: ${_qrScanResult!.roomName}');
-      debugPrint('   👉 Partner ID: ${_qrScanResult!.partnerId ?? "N/A"}');
-      if (_qrScanResult!.additionalData != null) {
-        debugPrint('   👉 Extra:     ${_qrScanResult!.additionalData}');
-      }
-      debugPrint('--------------------------------------------------');
+      debugPrint(
+        '🔍 SCANNED: ${_qrScanResult!.roomName} (${_qrScanResult!.roomId})',
+      );
 
       final partnerId = _qrScanResult?.partnerId ?? '';
+      await _fetchRoomData(partnerId, _qrScanResult!.roomId);
 
-      if (partnerId.isEmpty) {
+      if (_scannedRoom != null) {
         debugPrint(
-          '⚠️ partnerId missing in QR. Attempting to fetch by Room ID only...',
+          '🏨 ROOM: ${_scannedRoom!.roomName} (${_scannedRoom!.statusText})',
         );
       }
 
-      // Step 2: Fetch room data using roomId + partnerId
-      await _fetchRoomData(partnerId, _qrScanResult!.roomId);
-
-      // Logging room fetch
-      if (_scannedRoom != null) {
-        debugPrint('--------------------------------------------------');
-        debugPrint('🏨 FETCHED ROOM DATA:');
-        debugPrint('   👉 Room ID:     ${_scannedRoom!.roomId}');
-        debugPrint('   👉 Room Name:   ${_scannedRoom!.roomName}');
-        debugPrint('   👉 Status:      ${_scannedRoom!.statusText}');
-        debugPrint('   👉 Is Occupied: ${_scannedRoom!.isOccupied}');
-        debugPrint('   👉 FULL DATA:   ${_scannedRoom!.toJson()}');
-        debugPrint('--------------------------------------------------');
-      }
-
-      // Step 3: Fetch guest if room is occupied
       await _fetchGuestForRoom();
 
-      // Logging guest fetch
       if (_assignedGuest != null) {
-        debugPrint('--------------------------------------------------');
-        debugPrint('👤 FETCHED GUEST DATA:');
-        debugPrint('   👉 Name:      ${_assignedGuest!.guestName}');
-        debugPrint('   👉 Check-in:  ${_assignedGuest!.formattedCheckIn}');
-        debugPrint('   👉 Check-out: ${_assignedGuest!.formattedCheckOut}');
-        debugPrint('--------------------------------------------------');
-      } else if (_scannedRoom?.isOccupied == true) {
-        debugPrint('⚠️ Room is occupied but NO GUEST data found.');
-      } else {
-        debugPrint('✅ Room is available.');
+        debugPrint('👤 GUEST: ${_assignedGuest!.guestName}');
       }
 
-      // Extraction of token/ID which might be the Guest_JWT_Token
       final responseData = _qrScanResult?.additionalData;
       _roomToken =
           responseData?['token']?.toString() ??
@@ -164,9 +128,6 @@ class QRScannerProvider extends ChangeNotifier {
 
       _scanStatus = ScanStatus.success;
       _isLoading = false;
-      debugPrint(
-        'QR code processing completed successfully. Token found: ${_roomToken != null}',
-      );
       notifyListeners();
     } catch (e) {
       debugPrint('Error processing QR code: $e');

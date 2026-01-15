@@ -32,8 +32,9 @@ class LatestServicesSection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          Consumer<HomeProvider>(
-            builder: (context, provider, child) {
+          Builder(
+            builder: (context) {
+              final provider = context.watch<HomeProvider>();
               return SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 physics: const BouncingScrollPhysics(),

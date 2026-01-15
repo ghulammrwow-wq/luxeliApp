@@ -10,117 +10,112 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final qrProvider = context.watch<QRScannerProvider>();
+    final guest = qrProvider.assignedGuest;
+    final room = qrProvider.scannedRoom;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8F8F8),
-      body: Consumer<QRScannerProvider>(
-        builder: (context, qrProvider, _) {
-          final guest = qrProvider.assignedGuest;
-          final room = qrProvider.scannedRoom;
-
-          return Stack(
-            children: [
-              _buildBackground(),
-              SafeArea(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildHeader(context, qrProvider),
-                    Expanded(
-                      child: Container(
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(30),
-                            topRight: Radius.circular(30),
-                          ),
-                        ),
-                        child: SingleChildScrollView(
-                          padding: const EdgeInsets.symmetric(vertical: 12.0),
-                          child: Column(
-                            children: [
-                              ProfileListItem(
-                                icon: AppSvgIcons.userCircle,
-                                title: 'Name',
-                                value: guest?.guestName ?? 'Guest Name',
-                              ),
-                              const ProfileDivider(),
-                              ProfileListItem(
-                                icon: AppSvgIcons.calling,
-                                title: 'Phone Number',
-                                value: guest?.guestPhone ?? '+212/56486234',
-                              ),
-                              const ProfileDivider(),
-                              ProfileListItem(
-                                icon: AppSvgIcons.mail,
-                                title: 'Email Address',
-                                value: guest?.guestEmail ?? 'Email@gmail.com',
-                              ),
-                              const ProfileDivider(),
-                              ProfileListItem(
-                                icon: AppSvgIcons.hotel,
-                                title: 'Hotel',
-                                value: room?.roomName != null
-                                    ? 'Luxeli Hotel'
-                                    : 'Hotel name',
-                              ),
-                              const ProfileDivider(),
-                              ProfileListItem(
-                                icon: AppSvgIcons.housekeeping,
-                                title: 'Room Number',
-                                value: room?.roomName ?? '304',
-                              ),
-                              const ProfileDivider(),
-                              ProfileListItem(
-                                icon: AppSvgIcons.blackClock,
-                                title: 'Check-in',
-                                value:
-                                    guest?.formattedCheckIn ??
-                                    'Jan 15, 10:30 AM',
-                              ),
-                              const ProfileDivider(),
-                              ProfileListItem(
-                                icon: AppSvgIcons.blackClock,
-                                title: 'Check-out',
-                                value:
-                                    guest?.formattedCheckOut ??
-                                    'Jan 15, 10:30 AM',
-                              ),
-                              const ProfileDivider(),
-                              ProfileLanguageItem(
-                                icon: AppSvgIcons.language,
-                                title: 'Language',
-                                selectedValue: 'English',
-                                onChanged: (val) {},
-                              ),
-                              const ProfileDivider(),
-                              const ProfileNotificationItem(
-                                icon: AppSvgIcons.bell,
-                                title: 'Notifications',
-                              ),
-                              const ProfileDivider(),
-                              ProfileListItem(
-                                icon: AppSvgIcons.term,
-                                title: 'Terms & Conditions',
-                                onTap: () {},
-                              ),
-                              const ProfileDivider(),
-                              ProfileListItem(
-                                icon: AppSvgIcons.privacy,
-                                title: 'Privacy Policy',
-                                onTap: () {},
-                              ),
-                              const SizedBox(height: 32),
-                            ],
-                          ),
-                        ),
+      body: Stack(
+        children: [
+          _buildBackground(),
+          SafeArea(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildHeader(context, qrProvider),
+                Expanded(
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(30),
+                        topRight: Radius.circular(30),
                       ),
                     ),
-                  ],
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(vertical: 12.0),
+                      child: Column(
+                        children: [
+                          ProfileListItem(
+                            icon: AppSvgIcons.userCircle,
+                            title: 'Name',
+                            value: guest?.guestName ?? 'Guest Name',
+                          ),
+                          const ProfileDivider(),
+                          ProfileListItem(
+                            icon: AppSvgIcons.calling,
+                            title: 'Phone Number',
+                            value: guest?.guestPhone ?? '+212/56486234',
+                          ),
+                          const ProfileDivider(),
+                          ProfileListItem(
+                            icon: AppSvgIcons.mail,
+                            title: 'Email Address',
+                            value: guest?.guestEmail ?? 'Email@gmail.com',
+                          ),
+                          const ProfileDivider(),
+                          ProfileListItem(
+                            icon: AppSvgIcons.hotel,
+                            title: 'Hotel',
+                            value: room?.roomName != null
+                                ? 'Luxeli Hotel'
+                                : 'Hotel name',
+                          ),
+                          const ProfileDivider(),
+                          ProfileListItem(
+                            icon: AppSvgIcons.housekeeping,
+                            title: 'Room Number',
+                            value: room?.roomName ?? '304',
+                          ),
+                          const ProfileDivider(),
+                          ProfileListItem(
+                            icon: AppSvgIcons.blackClock,
+                            title: 'Check-in',
+                            value:
+                                guest?.formattedCheckIn ?? 'Jan 15, 10:30 AM',
+                          ),
+                          const ProfileDivider(),
+                          ProfileListItem(
+                            icon: AppSvgIcons.blackClock,
+                            title: 'Check-out',
+                            value:
+                                guest?.formattedCheckOut ?? 'Jan 15, 10:30 AM',
+                          ),
+                          const ProfileDivider(),
+                          ProfileLanguageItem(
+                            icon: AppSvgIcons.language,
+                            title: 'Language',
+                            selectedValue: 'English',
+                            onChanged: (val) {},
+                          ),
+                          const ProfileDivider(),
+                          const ProfileNotificationItem(
+                            icon: AppSvgIcons.bell,
+                            title: 'Notifications',
+                          ),
+                          const ProfileDivider(),
+                          ProfileListItem(
+                            icon: AppSvgIcons.term,
+                            title: 'Terms & Conditions',
+                            onTap: () {},
+                          ),
+                          const ProfileDivider(),
+                          ProfileListItem(
+                            icon: AppSvgIcons.privacy,
+                            title: 'Privacy Policy',
+                            onTap: () {},
+                          ),
+                          const SizedBox(height: 32),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ],
-          );
-        },
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

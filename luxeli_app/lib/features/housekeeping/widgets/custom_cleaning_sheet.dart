@@ -82,31 +82,26 @@ class RequestCleaningBottomSheet extends StatelessWidget {
   }
 
   Widget _buildSendButton(BuildContext context) {
-    return Consumer<CleaningRequestProvider>(
-      builder: (context, provider, _) {
-        return SizedBox(
-          width: double.infinity,
-          child: ElevatedButton(
-            onPressed: () => provider.sendRequest(context),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF001F3F),
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-              elevation: 0,
-            ),
-            child: const Text(
-              'Send request',
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-                color: Colors.white,
-              ),
-            ),
+    final provider = context.watch<CleaningRequestProvider>();
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: () => provider.sendRequest(context),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF001F3F),
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          elevation: 0,
+        ),
+        child: const Text(
+          'Send request',
+          style: TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }

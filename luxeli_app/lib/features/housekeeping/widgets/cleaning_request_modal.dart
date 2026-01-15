@@ -9,6 +9,7 @@ import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
 import 'package:luxeli_app/core/routes/app_routes.dart';
 import 'package:luxeli_app/core/constants/app_svg_icons.dart';
 import 'package:luxeli_app/shared_widgets/custom_flushbar.dart';
+import 'package:luxeli_app/shared_widgets/custom_button.dart';
 import 'dart:math';
 
 class CleaningRequestModal extends StatelessWidget {
@@ -103,6 +104,7 @@ class CleaningRequestModal extends StatelessWidget {
       alignment: Alignment.center,
       insetPadding: const EdgeInsets.all(20),
       backgroundColor: Colors.white,
+      elevation: 0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
@@ -110,13 +112,14 @@ class CleaningRequestModal extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildHeader(),
+            _buildHeader(context),
             const SizedBox(height: 12),
             const Text(
               'Cleaning type',
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
+                fontFamily: "Fustat",
                 color: Color(0xFF333333),
               ),
             ),
@@ -126,26 +129,10 @@ class CleaningRequestModal extends StatelessWidget {
             if (uiProvider.selectedCleaningType == 'Full room')
               _buildTimeSelection(uiProvider, availableTimes),
             const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: submitCleaningRequest,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0A3B78),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
-                child: const Text(
-                  'Confirm',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
+            CustomButton(
+              label: 'Confirm',
+              onPressed: submitCleaningRequest,
+              isLoading: Provider.of<HousekeepingProvider>(context).isLoading,
             ),
           ],
         ),
@@ -153,11 +140,11 @@ class CleaningRequestModal extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader() {
-    return const Row(
+  Widget _buildHeader(BuildContext context) {
+    return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
+        const Text(
           '15/09/2025',
           style: TextStyle(
             fontSize: 18,
@@ -166,7 +153,17 @@ class CleaningRequestModal extends StatelessWidget {
             color: Color(0xFF333333),
           ),
         ),
-        Icon(Icons.close, color: Color(0xFF757575)),
+        GestureDetector(
+          onTap: () => Navigator.pop(context),
+          child: Container(
+            padding: const EdgeInsets.all(6),
+            decoration: const BoxDecoration(
+              color: Color(0xFFF6F7F8),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.close, size: 20, color: Color(0xFF8A9096)),
+          ),
+        ),
       ],
     );
   }
@@ -247,7 +244,7 @@ class CleaningRequestModal extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? const Color(0xFFE3F2FD)
+                        ? const Color(0xFFD9EEFB)
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -255,9 +252,10 @@ class CleaningRequestModal extends StatelessWidget {
                     time,
                     style: TextStyle(
                       fontSize: 16,
+                      fontFamily: "Fustat",
                       fontWeight: isSelected
-                          ? FontWeight.bold
-                          : FontWeight.normal,
+                          ? FontWeight.w700
+                          : FontWeight.w400,
                       color: isSelected
                           ? const Color(0xFF0A3B78)
                           : const Color(0xFF333333),
@@ -283,7 +281,8 @@ class CleaningRequestModal extends StatelessWidget {
       child: Text(
         time,
         style: const TextStyle(
-          fontSize: 16,
+          fontSize: 14,
+          fontFamily: "Fustat",
           fontWeight: FontWeight.w500,
           color: Color(0xFF333333),
         ),

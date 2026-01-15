@@ -27,15 +27,16 @@ class HomeScreen extends StatelessWidget {
               },
             ),
           ),
-          Positioned(
-            top: 70,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Consumer<QRScannerProvider>(
-                builder: (context, qrProvider, _) {
-                  final guestName = qrProvider.assignedGuest?.guestName;
-                  return RichText(
+          Builder(
+            builder: (context) {
+              final qrProvider = context.watch<QRScannerProvider>();
+              final guestName = qrProvider.assignedGuest?.guestName;
+              return Positioned(
+                top: 70,
+                left: 0,
+                right: 0,
+                child: Center(
+                  child: RichText(
                     text: TextSpan(
                       style: const TextStyle(
                         fontSize: 13,
@@ -53,17 +54,17 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                  );
-                },
-              ),
-            ),
+                  ),
+                ),
+              );
+            },
           ),
           Column(
             children: [
-              SizedBox(height: 100),
+              const SizedBox(height: 100),
               Expanded(
                 child: Container(
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(30),
@@ -71,23 +72,23 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.only(
+                    borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(30),
                       topRight: Radius.circular(30),
                     ),
                     child: SingleChildScrollView(
-                      physics: BouncingScrollPhysics(),
+                      physics: const BouncingScrollPhysics(),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           ContentHeader(),
-                          SizedBox(height: 16),
+                          const SizedBox(height: 16),
                           ActivityCardsSection(),
-                          SizedBox(height: 20),
+                          const SizedBox(height: 20),
                           LatestServicesSection(),
-                          SizedBox(height: 20),
+                          const SizedBox(height: 20),
                           MostRequestedSection(),
-                          SizedBox(height: 100),
+                          const SizedBox(height: 100),
                         ],
                       ),
                     ),
@@ -96,12 +97,13 @@ class HomeScreen extends StatelessWidget {
               ),
             ],
           ),
-          Consumer<HomeProvider>(
-            builder: (context, provider, child) {
+          Builder(
+            builder: (context) {
+              final provider = context.watch<HomeProvider>();
               if (provider.showOnboarding) {
-                return Positioned.fill(child: OnboardingOverlay());
+                return const Positioned.fill(child: OnboardingOverlay());
               }
-              return SizedBox.shrink();
+              return const SizedBox.shrink();
             },
           ),
         ],

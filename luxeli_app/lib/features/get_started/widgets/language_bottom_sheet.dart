@@ -52,58 +52,52 @@ class LanguageBottomSheet extends StatelessWidget {
   }
 
   Widget _buildLanguageOptions(BuildContext context) {
-    return Consumer<LanguageProvider>(
-      builder: (context, provider, child) {
-        return Column(
-          children: provider.languages.map((language) {
-            return Material(
-              color: language.isSelected
-                  ? const Color(0xFF003366).withAlpha(25)
-                  : Colors.transparent,
-              borderRadius: BorderRadius.circular(12),
-              child: InkWell(
-                onTap: () {
-                  provider.selectLanguage(language.code);
-                },
-                borderRadius: BorderRadius.circular(12),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      ClipOval(
-                        child: SizedBox(
-                          width: 40,
-                          height: 40,
-                          child: Center(
-                            child: Text(
-                              language.flagEmoji,
-                              style: const TextStyle(fontSize: 28),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Center(
+    final provider = context.watch<LanguageProvider>();
+    return Column(
+      children: provider.languages.map((language) {
+        return Material(
+          color: language.isSelected
+              ? const Color(0xFF003366).withAlpha(25)
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(12),
+          child: InkWell(
+            onTap: () {
+              provider.selectLanguage(language.code);
+            },
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ClipOval(
+                    child: SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: Center(
                         child: Text(
-                          language.name,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w500,
-                          ),
+                          language.flagEmoji,
+                          style: const TextStyle(fontSize: 28),
                         ),
                       ),
-                    ],
+                    ),
                   ),
-                ),
+                  const SizedBox(width: 12),
+                  Center(
+                    child: Text(
+                      language.name,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            );
-          }).toList(),
+            ),
+          ),
         );
-      },
+      }).toList(),
     );
   }
 

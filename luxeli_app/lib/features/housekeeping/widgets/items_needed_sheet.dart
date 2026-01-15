@@ -1,203 +1,192 @@
 import 'package:flutter/material.dart';
-import 'package:luxeli_app/shared_widgets/custom_flushbar.dart';
 import 'package:provider/provider.dart';
-import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
-import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
-import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
-import 'dart:math';
+import 'package:luxeli_app/features/housekeeping/providers/housekeeping_items_provider.dart';
+import 'package:luxeli_app/shared_widgets/custom_text_field.dart';
+import 'package:luxeli_app/shared_widgets/custom_button.dart';
+import 'package:luxeli_app/features/bookings/views/booking_screen.dart'; // For BookingBottomSheetHeader
+import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_item_card.dart';
+import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_confirm_sheet.dart';
 
-class ItemsNeededSheet extends StatefulWidget {
+class ItemsNeededSheet extends StatelessWidget {
   final String serviceTitle;
   const ItemsNeededSheet({super.key, required this.serviceTitle});
 
-  @override
-  State<ItemsNeededSheet> createState() => _ItemsNeededSheetState();
-}
-
-class _ItemsNeededSheetState extends State<ItemsNeededSheet> {
-  final List<String> _items = [];
-  final TextEditingController _itemController = TextEditingController();
-
-  @override
-  void dispose() {
-    _itemController.dispose();
-    super.dispose();
-  }
-
-  void _addItem() {
-    final text = _itemController.text.trim();
-    if (text.isNotEmpty) {
-      setState(() {
-        _items.add(text);
-        _itemController.clear();
-      });
-    }
-  }
-
-  void _removeItem(int index) {
-    setState(() {
-      _items.removeAt(index);
-    });
-  }
-
-  void _sendRequest() {
-    if (_items.isEmpty) {
-      CustomFlushbar.showError(
-        context,
-        title: 'Error',
-        message: 'Please add at least one item',
-      );
-      return;
-    }
-
-    final random = Random();
-    final String requestId = (random.nextInt(90000) + 10000).toString();
-    final qrProvider = Provider.of<QRScannerProvider>(context, listen: false);
-
-    final newRequest = HousekeepingRequest(
-      id: requestId,
-      serviceType: widget.serviceTitle,
-      requestTime: DateTime.now(),
-      roomId: qrProvider.scannedRoom?.roomId,
-      partnerId: qrProvider.scannedRoom?.partnerId,
-      roomName: qrProvider.scannedRoom?.roomName,
-      guestName: qrProvider.assignedGuest?.guestName,
-      guestPhone: qrProvider.assignedGuest?.guestPhone,
-      notes: 'Items requested: ${_items.join(", ")}',
+  static void show(BuildContext context, String title) {
+    context.read<HousekeepingItemsProvider>().clearSelection();
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => ItemsNeededSheet(serviceTitle: title),
     );
-
-    Provider.of<HousekeepingProvider>(context, listen: false)
-        .addRequest(newRequest)
-        .then((_) {
-          if (mounted) {
-            Navigator.pop(context);
-            CustomFlushbar.showSuccess(
-              context,
-              title: 'Success',
-              message: 'Request sent successfully',
-            );
-          }
-        })
-        .catchError((e) {
-          if (mounted) {
-            CustomFlushbar.showError(
-              context,
-              title: 'Error',
-              message: 'Failed to send request',
-            );
-          }
-        });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(24),
-          topRight: Radius.circular(24),
-        ),
-      ),
-      padding: const EdgeInsets.all(20),
-      margin: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+    final itemsProvider = Provider.of<HousekeepingItemsProvider>(context);
+
+    return SizedBox(
+      height: MediaQuery.of(context).size.height * 0.9,
       child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Items needed - ${widget.serviceTitle}',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              IconButton(
-                icon: const Icon(Icons.close),
-                onPressed: () => Navigator.pop(context),
-              ),
-            ],
+          BookingBottomSheetHeader(
+            title: "Items needed",
+            onClose: () => Navigator.pop(context),
           ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _itemController,
-                  decoration: InputDecoration(
-                    hintText: 'Add an item (e.g. Towels, Water)',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    "Request items",
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: "Fustat",
+                      color: Color(0xFF111111),
                     ),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 16),
                   ),
-                  onSubmitted: (_) => _addItem(),
-                ),
-              ),
-              const SizedBox(width: 8),
-              IconButton(
-                icon: const Icon(
-                  Icons.add_circle,
-                  color: Color(0xFF0A3B78),
-                  size: 32,
-                ),
-                onPressed: _addItem,
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          if (_items.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 20),
-              child: Center(
-                child: Text(
-                  'No items added yet',
-                  style: TextStyle(color: Colors.grey),
-                ),
-              ),
-            )
-          else
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 200),
-              child: ListView.builder(
-                shrinkWrap: true,
-                itemCount: _items.length,
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    title: Text(_items[index]),
-                    trailing: IconButton(
-                      icon: const Icon(
-                        Icons.remove_circle_outline,
-                        color: Colors.red,
-                      ),
-                      onPressed: () => _removeItem(index),
+                  const SizedBox(height: 4),
+                  const Text(
+                    "Select the items you need for your room comfort.",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontFamily: "Fustat",
+                      color: Color(0xFF9EA3A8),
                     ),
-                  );
-                },
+                  ),
+                  const SizedBox(height: 24),
+
+                  // Search Bar
+                  CustomTextField(
+                    hintText: "Search items...",
+                    suffixIcon: const Icon(
+                      Icons.search,
+                      color: Color(0xFF9EA3A8),
+                    ),
+                    onChanged: (val) => itemsProvider.setSearchText(val),
+                  ),
+                  const SizedBox(height: 24),
+
+                  // Categories
+                  _buildCategoryList(itemsProvider),
+                  const SizedBox(height: 24),
+
+                  // Items Grid
+                  GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                          childAspectRatio: 0.8,
+                        ),
+                    itemCount: itemsProvider.filteredItems.length,
+                    itemBuilder: (context, index) {
+                      return HousekeepingItemCard(
+                        item: itemsProvider.filteredItems[index],
+                      );
+                    },
+                  ),
+                ],
               ),
             ),
-          const SizedBox(height: 24),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: _sendRequest,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF0A3B78),
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+          ),
+
+          // Bottom Summary
+          if (itemsProvider.totalItemCount > 0)
+            _buildBottomSummary(context, itemsProvider),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCategoryList(HousekeepingItemsProvider provider) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: provider.categories.map((cat) {
+          final isSelected = provider.activeCategory == cat;
+          return Padding(
+            padding: const EdgeInsets.only(right: 10),
+            child: GestureDetector(
+              onTap: () => provider.setCategory(cat),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: isSelected
+                      ? const Color(0xFF0A3B78)
+                      : const Color(0xFFF6F7F8),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  cat,
+                  style: TextStyle(
+                    fontFamily: "Fustat",
+                    fontWeight: FontWeight.w600,
+                    color: isSelected ? Colors.white : const Color(0xFF8A9096),
+                  ),
                 ),
               ),
-              child: const Text(
-                'Send request',
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  Widget _buildBottomSummary(
+    BuildContext context,
+    HousekeepingItemsProvider provider,
+  ) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(top: BorderSide(color: Color(0xFFF1F1F1))),
+      ),
+      child: Row(
+        children: [
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "X${provider.totalItemCount.toString().padLeft(2, '0')} Items",
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  fontFamily: "Fustat",
+                  color: Color(0xFF111111),
+                ),
+              ),
+              const Text(
+                "Selected",
                 style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                  fontFamily: "Fustat",
+                  color: Color(0xFF9EA3A8),
                 ),
               ),
+            ],
+          ),
+          const SizedBox(width: 24),
+          Expanded(
+            child: CustomButton(
+              onPressed: () {
+                HousekeepingConfirmSheet.show(context);
+              },
+              label: "Request items",
             ),
           ),
         ],

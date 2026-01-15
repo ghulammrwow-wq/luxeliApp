@@ -126,8 +126,9 @@ class ConfirmInfoScreen extends StatelessWidget {
           border: Border.all(color: const Color(0xFFE9EAEC)),
         ),
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-        child: Consumer<QRScannerProvider>(
-          builder: (context, provider, child) {
+        child: Builder(
+          builder: (context) {
+            final provider = context.watch<QRScannerProvider>();
             final guest = provider.assignedGuest;
 
             if (guest == null) {

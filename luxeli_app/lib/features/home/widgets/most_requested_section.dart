@@ -46,12 +46,13 @@ class MostRequestedSection extends StatelessWidget {
   }
 
   Widget _buildCategoryTabs() {
-    return Consumer<HomeProvider>(
-      builder: (context, provider, child) {
+    return Builder(
+      builder: (context) {
+        final provider = context.watch<HomeProvider>();
         return Container(
-          padding: EdgeInsets.all(6),
+          padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: Color(0xFFFBFAFA),
+            color: const Color(0xFFFBFAFA),
             borderRadius: BorderRadius.circular(16), // Rounded corners
           ),
           child: SingleChildScrollView(
@@ -66,7 +67,7 @@ class MostRequestedSection extends StatelessWidget {
                   onTap: () =>
                       provider.setSelectedCategory(ServiceCategory.bookings),
                 ),
-                SizedBox(width: 6),
+                const SizedBox(width: 6),
                 _buildCategoryTab(
                   context,
                   label: 'Housekeeping',
@@ -76,7 +77,7 @@ class MostRequestedSection extends StatelessWidget {
                     ServiceCategory.housekeeping,
                   ),
                 ),
-                SizedBox(width: 6),
+                const SizedBox(width: 6),
                 _buildCategoryTab(
                   context,
                   label: 'Activities',
@@ -85,7 +86,7 @@ class MostRequestedSection extends StatelessWidget {
                   onTap: () =>
                       provider.setSelectedCategory(ServiceCategory.activities),
                 ),
-                SizedBox(width: 6),
+                const SizedBox(width: 6),
                 _buildCategoryTab(
                   context,
                   label: 'On',
@@ -109,9 +110,9 @@ class MostRequestedSection extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? Color(0xffe9eaec) : Colors.white,
+          color: isSelected ? const Color(0xffe9eaec) : Colors.white,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected
@@ -134,8 +135,9 @@ class MostRequestedSection extends StatelessWidget {
   }
 
   Widget _buildServiceItems() {
-    return Consumer<HomeProvider>(
-      builder: (context, provider, child) {
+    return Builder(
+      builder: (context) {
+        final provider = context.watch<HomeProvider>();
         return Row(
           children: provider.serviceItems.map((item) {
             return Expanded(

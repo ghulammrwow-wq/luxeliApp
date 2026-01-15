@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/request_provider.dart';
+import '../providers/request_ui_provider.dart';
 
 class RequestAppBar extends StatelessWidget {
   const RequestAppBar({super.key});
@@ -26,7 +27,11 @@ class RequestAppBar extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  context.read<RequestProvider>().toggleFilterModal();
+                  final requestProvider = context.read<RequestProvider>();
+                  context.read<RequestUIProvider>().initialize(
+                    requestProvider.currentFilter,
+                  );
+                  requestProvider.toggleFilterModal();
                 },
                 child: Container(
                   width: 36,

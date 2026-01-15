@@ -4,9 +4,11 @@ import 'package:luxeli_app/features/get_started/model/language_model.dart';
 class LanguageProvider extends ChangeNotifier {
   List<LanguageModel> _languages = [];
   String? _selectedLanguageCode;
+  bool _languageDialogShown = false;
 
   List<LanguageModel> get languages => _languages;
   String? get selectedLanguageCode => _selectedLanguageCode;
+  bool get languageDialogShown => _languageDialogShown;
 
   LanguageModel? get selectedLanguage {
     if (_selectedLanguageCode == null) return null;
@@ -49,7 +51,10 @@ class LanguageProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void confirmLanguageSelection() {
-  
+  void setLanguageDialogShown(bool shown) {
+    _languageDialogShown = shown;
+    notifyListeners();
   }
+
+  void confirmLanguageSelection() {}
 }

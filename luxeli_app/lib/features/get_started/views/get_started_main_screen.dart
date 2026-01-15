@@ -12,26 +12,21 @@ class GetStartedMainScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<GetStartedScreenProvider>(
-      builder: (context, appProvider, child) {
-        switch (appProvider.currentScreen) {
-          case AppScreen.connection:
-            return const ConnectionScreen();
-          case AppScreen.scanner:
-            return ScannerScreen();
-          case AppScreen.confirmation:
-            return const ConfirmInfoScreen();
-          case AppScreen.home:
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              Navigator.of(context).pushReplacementNamed('/home');
-            });
-            return const Scaffold(
-              body: Center(child: CircularProgressIndicator()),
-            );
-          default:
-            return const GetStartedScreen();
-        }
-      },
-    );
+    final appProvider = context.watch<GetStartedScreenProvider>();
+    switch (appProvider.currentScreen) {
+      case AppScreen.connection:
+        return const ConnectionScreen();
+      case AppScreen.scanner:
+        return ScannerScreen();
+      case AppScreen.confirmation:
+        return const ConfirmInfoScreen();
+      case AppScreen.home:
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          Navigator.of(context).pushReplacementNamed('/home');
+        });
+        return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      default:
+        return const GetStartedScreen();
+    }
   }
 }

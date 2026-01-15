@@ -14,74 +14,71 @@ class MainScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<HomeProvider>(
-      builder: (context, homeProvider, child) {
-        final int selectedIndex = homeProvider.selectedBottomNavIndex;
-        Widget screen;
-        switch (selectedIndex) {
-          case 0:
-            screen = HomeScreen();
-            break;
-          case 1:
-            screen = RequestScreen();
-            break;
-          case 2:
-            screen = HomeScreen();
-            break;
-          case 3:
-            screen = SupportScreen();
-            break;
-          case 4:
-            screen = ProfileScreen();
-            break;
-          default:
-            screen = HomeScreen();
-        }
+    final homeProvider = context.watch<HomeProvider>();
+    final int selectedIndex = homeProvider.selectedBottomNavIndex;
+    Widget screen;
+    switch (selectedIndex) {
+      case 0:
+        screen = HomeScreen();
+        break;
+      case 1:
+        screen = RequestScreen();
+        break;
+      case 2:
+        screen = HomeScreen();
+        break;
+      case 3:
+        screen = SupportScreen();
+        break;
+      case 4:
+        screen = ProfileScreen();
+        break;
+      default:
+        screen = HomeScreen();
+    }
 
-        return Scaffold(
-          body: screen,
-          bottomNavigationBar: homeProvider.showOnboarding
-              ? null
-              : Container(
-                  height: 60,
-                  decoration: const BoxDecoration(color: Colors.white),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      _buildNavItem(
-                        context,
-                        AppSvgIcons.home04,
-                        'Home',
-                        0,
-                        homeProvider,
-                      ),
-                      _buildNavItem(
-                        context,
-                        AppSvgIcons.file02,
-                        'Requests',
-                        1,
-                        homeProvider,
-                      ),
-                      _buildCenterButton(context, homeProvider),
-                      _buildNavItem(
-                        context,
-                        AppSvgIcons.statusError,
-                        'Support',
-                        3,
-                        homeProvider,
-                      ),
-                      _buildNavItem(
-                        context,
-                        AppSvgIcons.userCircle,
-                        'Profile',
-                        4,
-                        homeProvider,
-                      ),
-                    ],
+    return Scaffold(
+      body: screen,
+      bottomNavigationBar: homeProvider.showOnboarding
+          ? null
+          : Container(
+              height: 60,
+              decoration: const BoxDecoration(color: Colors.white),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _buildNavItem(
+                    context,
+                    AppSvgIcons.home04,
+                    'Home',
+                    0,
+                    homeProvider,
                   ),
-                ),
-        );
-      },
+                  _buildNavItem(
+                    context,
+                    AppSvgIcons.file02,
+                    'Requests',
+                    1,
+                    homeProvider,
+                  ),
+                  _buildCenterButton(context, homeProvider),
+                  _buildNavItem(
+                    context,
+                    AppSvgIcons.statusError,
+                    'Support',
+                    3,
+                    homeProvider,
+                  ),
+                  _buildNavItem(
+                    context,
+                    AppSvgIcons.userCircle,
+                    'Profile',
+                    4,
+                    homeProvider,
+                  ),
+                ],
+              ),
+            ),
     );
   }
 

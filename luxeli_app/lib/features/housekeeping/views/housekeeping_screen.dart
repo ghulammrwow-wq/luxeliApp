@@ -143,7 +143,11 @@ class HousekeepingScreen extends StatelessWidget {
           const SizedBox(height: 16),
           const Text(
             'No requests available',
-            style: TextStyle(fontSize: 16, color: Color(0xFF9E9E9E)),
+            style: TextStyle(
+              fontSize: 16,
+              fontFamily: "Fustat",
+              color: Color(0xFF9EA3A8),
+            ),
           ),
         ],
       ),

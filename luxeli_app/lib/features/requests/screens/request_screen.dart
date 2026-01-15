@@ -37,8 +37,11 @@ class RequestScreen extends StatelessWidget {
                         topLeft: Radius.circular(30),
                         topRight: Radius.circular(30),
                       ),
-                      child: Consumer<RequestProvider>(
-                        builder: (context, provider, child) {
+                      child: Builder(
+                        builder: (context) {
+                          final provider = Provider.of<RequestProvider>(
+                            context,
+                          );
                           if (provider.errorMessage != null) {
                             return _buildErrorState(provider);
                           }
@@ -56,8 +59,9 @@ class RequestScreen extends StatelessWidget {
               ],
             ),
           ),
-          Consumer<RequestProvider>(
-            builder: (context, provider, child) {
+          Builder(
+            builder: (context) {
+              final provider = Provider.of<RequestProvider>(context);
               if (provider.showFilterModal) {
                 return RequestFilterModal();
               }

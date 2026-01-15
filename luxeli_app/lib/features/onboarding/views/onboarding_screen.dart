@@ -7,31 +7,72 @@ import '../widgets/onboarding_skip_button.dart';
 import '../widgets/language_selection_dailog.dart';
 import '../../get_started/providers/language_provider.dart';
 
-class OnboardingScreen extends StatefulWidget {
+class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
   @override
-  State<OnboardingScreen> createState() => _OnboardingScreenState();
-}
+  Widget build(BuildContext context) {
+    final onboardingProvider = Provider.of<OnboardingProvider>(context);
+    final languageProvider = Provider.of<LanguageProvider>(context);
 
-class _OnboardingScreenState extends State<OnboardingScreen> {
-  @override
-  void initState() {
-    super.initState();
+    // Initial check and show language dialog
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final onboardingProvider = context.read<OnboardingProvider>();
-      onboardingProvider.initializePageController();
-      _showLanguageDialog();
+      if (!languageProvider.languageDialogShown) {
+        _showLanguageDialog(context, languageProvider);
+      }
     });
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Stack(
+        children: [
+          PageView.builder(
+            controller: onboardingProvider.pageController,
+            onPageChanged: (index) {
+              onboardingProvider.setCurrentPage(index);
+            },
+            itemCount: onboardingProvider.totalPages,
+            itemBuilder: (context, index) {
+              return OnboardingPageContent(
+                onboardingData: onboardingProvider.onboardingPages[index],
+              );
+            },
+          ),
+          Positioned(
+            left: 20,
+            bottom: 30,
+            child: SafeArea(
+              child: OnboardingPageIndicator(
+                currentPage: onboardingProvider.currentPage,
+                totalPages: onboardingProvider.totalPages,
+              ),
+            ),
+          ),
+          Positioned(
+            right: 20,
+            bottom: 20,
+            child: SafeArea(
+              child: OnboardingSkipButton(
+                isLastPage: onboardingProvider.isLastPage,
+                onSkip: () => _handleSkip(context, onboardingProvider),
+                onNext: () => _handleNext(context, onboardingProvider),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
-  void _showLanguageDialog() {
-    final languageProvider = context.read<LanguageProvider>();
-    // Initialize languages if not already
+  void _showLanguageDialog(
+    BuildContext context,
+    LanguageProvider languageProvider,
+  ) {
     if (languageProvider.languages.isEmpty) {
       languageProvider.initializeLanguages();
     }
 
+    languageProvider.setLanguageDialogShown(true);
     LanguageSelectionDialog.show(context).then((selectedCode) {
       if (selectedCode != null) {
         languageProvider.selectLanguage(selectedCode);
@@ -39,73 +80,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     });
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: Consumer<OnboardingProvider>(
-        builder: (context, provider, child) {
-          return Stack(
-            children: [
-              PageView.builder(
-                controller: provider.pageController,
-                onPageChanged: (index) {
-                  provider.setCurrentPage(index);
-                },
-                itemCount: provider.totalPages,
-                itemBuilder: (context, index) {
-                  return OnboardingPageContent(
-                    onboardingData: provider.onboardingPages[index],
-                  );
-                },
-              ),
-              Positioned(
-                left: 20,
-                bottom: 30,
-                child: SafeArea(
-                  child: OnboardingPageIndicator(
-                    currentPage: provider.currentPage,
-                    totalPages: provider.totalPages,
-                  ),
-                ),
-              ),
-              Positioned(
-                right: 20,
-                bottom: 20,
-                child: SafeArea(
-                  child: OnboardingSkipButton(
-                    isLastPage: provider.isLastPage,
-                    onSkip: () {
-                      if (provider.isLastPage) {
-                        provider.completeOnboarding();
-                        if (context.mounted) {
-                          Navigator.of(
-                            context,
-                          ).pushReplacementNamed('/get-started');
-                        }
-                      } else {
-                        provider.skipToEnd();
-                      }
-                    },
-                    onNext: () {
-                      if (provider.isLastPage) {
-                        provider.completeOnboarding();
-                        if (context.mounted) {
-                          Navigator.of(
-                            context,
-                          ).pushReplacementNamed('/get-started');
-                        }
-                      } else {
-                        provider.nextPage();
-                      }
-                    },
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
-      ),
-    );
+  void _handleSkip(BuildContext context, OnboardingProvider provider) {
+    if (provider.isLastPage) {
+      provider.completeOnboarding();
+      Navigator.of(context).pushReplacementNamed('/get-started');
+    } else {
+      provider.skipToEnd();
+    }
+  }
+
+  void _handleNext(BuildContext context, OnboardingProvider provider) {
+    if (provider.isLastPage) {
+      provider.completeOnboarding();
+      Navigator.of(context).pushReplacementNamed('/get-started');
+    } else {
+      provider.nextPage();
+    }
   }
 }

@@ -9,8 +9,9 @@ class HousekeepingRequestCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isPending = request.status == 'Pending';
-    final isItemsNeeded = request.serviceType == 'Items needed';
+    final isPending =
+        request.status.toLowerCase() == 'pending' ||
+        request.status.toLowerCase() == 'new';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -22,11 +23,11 @@ class HousekeepingRequestCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'ID : ${request.id.substring(0, 5)}',
+                  'ID : ${request.id.length > 5 ? request.id.substring(0, 5) : request.id}',
                   style: const TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    fontFamily: 'Poppins',
+                    fontWeight: FontWeight.w600,
+                    fontFamily: 'Fustat',
                     color: Color(0xFF333333),
                   ),
                 ),
@@ -35,17 +36,15 @@ class HousekeepingRequestCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
-                    fontFamily: 'Poppins',
-                    color: Color(0xFF666666),
+                    fontFamily: 'Fustat',
+                    color: Color(0xFF9EA3A8),
                   ),
                 ),
               ],
             ),
-
             _buildStatusTag(request.status),
           ],
         ),
-
         const SizedBox(height: 12),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -53,45 +52,24 @@ class HousekeepingRequestCard extends StatelessWidget {
             const Text(
               'Request type',
               style: TextStyle(
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: FontWeight.w500,
-                fontFamily: 'Poppins',
+                fontFamily: 'Fustat',
                 color: Color(0xFF666666),
               ),
             ),
             Text(
               request.serviceType,
               style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
-                fontFamily: 'Poppins',
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                fontFamily: 'Fustat',
                 color: Color(0xFF333333),
               ),
             ),
           ],
         ),
-
-        if (isItemsNeeded) ...[
-          const SizedBox(height: 4),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
-              Text(
-                'Items',
-                style: TextStyle(fontSize: 14, color: Color(0xFF666666)),
-              ),
-              Text(
-                'x2', // Placeholder for item count
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF333333),
-                ),
-              ),
-            ],
-          ),
-        ],
-        const SizedBox(height: 8),
+        const SizedBox(height: 16),
         Row(
           children: [
             Expanded(
@@ -99,18 +77,18 @@ class HousekeepingRequestCard extends StatelessWidget {
                 onPressed: () {},
                 style: OutlinedButton.styleFrom(
                   foregroundColor: const Color(0xFF333333),
-                  side: const BorderSide(color: Color(0xFFE0E0E0)),
+                  side: const BorderSide(color: Color(0xFFE9EAEC)),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
                 child: const Text(
                   'View details',
                   style: TextStyle(
-                    fontSize: 13,
-                    fontFamily: 'Poppins',
-                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    fontFamily: 'Fustat',
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
@@ -121,19 +99,20 @@ class HousekeepingRequestCard extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () {},
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.red,
+                    backgroundColor: const Color(0xFFFFEBEE),
+                    elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   child: const Text(
                     'Cancel request',
                     style: TextStyle(
-                      fontSize: 13,
-                      fontFamily: 'Poppins',
-                      fontWeight: FontWeight.w500,
-                      color: Colors.white,
+                      fontSize: 14,
+                      fontFamily: 'Fustat',
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFFD32F2F),
                     ),
                   ),
                 ),
@@ -141,9 +120,9 @@ class HousekeepingRequestCard extends StatelessWidget {
             ],
           ],
         ),
-
-        const Divider(),
-        const SizedBox(height: 8),
+        const SizedBox(height: 16),
+        const Divider(height: 1, color: Color(0xFFF1F1F1)),
+        const SizedBox(height: 16),
       ],
     );
   }
@@ -152,22 +131,23 @@ class HousekeepingRequestCard extends StatelessWidget {
     Color backgroundColor;
     Color textColor;
 
-    switch (status) {
-      case 'Pending':
+    switch (status.toLowerCase()) {
+      case 'pending':
+      case 'new':
         backgroundColor = const Color(0xFFFFF3E0); // Light orange
-        textColor = Colors.orange;
+        textColor = const Color(0xFFEF6C00);
         break;
-      case 'Completed':
+      case 'completed':
         backgroundColor = const Color(0xFFE8F5E9); // Light green
-        textColor = Colors.green;
+        textColor = const Color(0xFF2E7D32);
         break;
-      case 'Cancelled':
+      case 'cancelled':
         backgroundColor = const Color(0xFFFFEBEE); // Light red
-        textColor = Colors.red;
+        textColor = const Color(0xFFC62828);
         break;
       default:
-        backgroundColor = Colors.grey.shade200;
-        textColor = Colors.grey.shade700;
+        backgroundColor = const Color(0xFFF5F5F5);
+        textColor = const Color(0xFF616161);
     }
 
     return Container(
@@ -181,6 +161,7 @@ class HousekeepingRequestCard extends StatelessWidget {
         style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.bold,
+          fontFamily: 'Fustat',
           color: textColor,
         ),
       ),

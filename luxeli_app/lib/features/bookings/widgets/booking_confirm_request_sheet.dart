@@ -29,7 +29,7 @@ class BookingConfirmRequestSheet extends StatelessWidget {
 
     if (booking == null) return const SizedBox.shrink();
 
-    return Container(
+    return SizedBox(
       height: MediaQuery.of(context).size.height * 0.95,
       child: Column(
         children: [
@@ -118,13 +118,21 @@ class BookingConfirmRequestSheet extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: Image.asset(
+            child: Image.network(
               booking.serviceImage,
               width: 64,
               height: 64,
               fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) =>
-                  Container(width: 64, height: 64, color: Colors.grey.shade100),
+              errorBuilder: (context, error, stackTrace) => Container(
+                width: 64,
+                height: 64,
+                color: Colors.grey.shade100,
+                child: const Icon(
+                  Icons.broken_image,
+                  size: 20,
+                  color: Colors.grey,
+                ),
+              ),
             ),
           ),
           const SizedBox(width: 16),

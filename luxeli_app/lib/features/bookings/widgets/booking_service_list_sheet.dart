@@ -33,7 +33,8 @@ class BookingServiceListSheet extends StatelessWidget {
         id: 'serv-1',
         serviceId: 'serv-1',
         serviceName: 'Spa & Wellness',
-        serviceImage: 'assets/service.jpg',
+        serviceImage:
+            'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&w=800',
         serviceDescription: 'Relax and rejuvenate with our signature massage.',
         price: 20.0,
         bookingDate: DateTime.now(),
@@ -47,7 +48,8 @@ class BookingServiceListSheet extends StatelessWidget {
         id: 'serv-2',
         serviceId: 'serv-2',
         serviceName: 'Fine Dining',
-        serviceImage: 'assets/service.jpg',
+        serviceImage:
+            'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&w=800',
         serviceDescription: 'Experience culinary excellence at our buffet.',
         price: 0.0,
         bookingDate: DateTime.now(),
@@ -61,7 +63,8 @@ class BookingServiceListSheet extends StatelessWidget {
         id: 'serv-3',
         serviceId: 'serv-3',
         serviceName: 'Guided Tours',
-        serviceImage: 'assets/service.jpg',
+        serviceImage:
+            'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&w=800',
         serviceDescription: 'Explore the hidden gems of the city with us.',
         price: 20.0,
         bookingDate: DateTime.now(),
@@ -75,7 +78,8 @@ class BookingServiceListSheet extends StatelessWidget {
         id: 'serv-4',
         serviceId: 'serv-4',
         serviceName: 'Gym Session',
-        serviceImage: 'assets/service.jpg',
+        serviceImage:
+            'https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&w=800',
         serviceDescription: 'Keep fit with our state-of-the-art facilities.',
         price: 20.0,
         bookingDate: DateTime.now(),
@@ -94,7 +98,7 @@ class BookingServiceListSheet extends StatelessWidget {
           );
     }).toList();
 
-    return Container(
+    return SizedBox(
       height: MediaQuery.of(context).size.height * 0.9,
       child: Column(
         children: [

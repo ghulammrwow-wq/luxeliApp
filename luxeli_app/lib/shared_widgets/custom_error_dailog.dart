@@ -32,7 +32,6 @@ class CustomErrorDialog extends StatelessWidget {
             children: [
               CustomSvgIcon(
                 assetPath: AppSvgIcons.statusError,
-                // ignore: deprecated_member_use
                 color: Colors.redAccent,
                 width: 80,
                 height: 80,

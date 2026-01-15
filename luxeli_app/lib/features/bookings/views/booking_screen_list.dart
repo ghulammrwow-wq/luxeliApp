@@ -16,8 +16,6 @@ class BookingScreenList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bookingProvider = Provider.of<BookingProvider>(context);
-
-    // Fetch bookings if not already initialized
     if (!bookingProvider.isInitialized && !bookingProvider.isLoading) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         bookingProvider.fetchBookings();

@@ -78,9 +78,7 @@ class BookingRequestList extends StatelessWidget {
                 onViewDetails: () {
                   BookingDetailView.show(context, booking);
                 },
-                onCancel: () {
-                  // TODO: Implement cancel logic
-                },
+                onCancel: () {},
               ),
             ),
           ],

@@ -57,7 +57,8 @@ class ActivitiesProvider with ChangeNotifier {
         id: 'ACT-001',
         activityId: 'yoga-1',
         activityName: 'Beach Yoga',
-        activityImage: 'assets/images/onboarding/activity1.jpg',
+        activityImage:
+            'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&w=800',
         activityDescription:
             'Start your day with a peaceful yoga session by the sea.',
         price: 25.0,
@@ -72,7 +73,8 @@ class ActivitiesProvider with ChangeNotifier {
         id: 'ACT-002',
         activityId: 'tour-1',
         activityName: 'City Heritage Tour',
-        activityImage: 'assets/images/onboarding/activity2.jpg',
+        activityImage:
+            'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&w=800',
         activityDescription:
             'Discover the rich history and culture of the city.',
         price: 45.0,

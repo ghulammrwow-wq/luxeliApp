@@ -74,12 +74,8 @@ class SpecialRequestList extends StatelessWidget {
             ...requestsForDate.map(
               (request) => SpecialRequestCard(
                 request: request,
-                onViewDetails: () {
-                  // TODO: Implement details view
-                },
-                onCancel: () {
-                  // TODO: Implement cancel logic
-                },
+                onViewDetails: () {},
+                onCancel: () {},
               ),
             ),
           ],

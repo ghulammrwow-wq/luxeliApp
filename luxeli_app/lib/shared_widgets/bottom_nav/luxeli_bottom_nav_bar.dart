@@ -14,7 +14,7 @@ class LuxeliBottomNavBar extends StatelessWidget {
       width: 388.96,
       height: 78.32,
       padding: const EdgeInsets.only(top: 8.32),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: Colors.white,
         border: Border.fromBorderSide(
           BorderSide(
@@ -23,14 +23,6 @@ class LuxeliBottomNavBar extends StatelessWidget {
             color: Color(0xFFF5F2F1),
           ),
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Color(0x4CD0D9E5),
-            blurRadius: 30,
-            offset: Offset(0, 4),
-            spreadRadius: 0,
-          ),
-        ],
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

@@ -103,13 +103,6 @@ class _RequestLaundryModalState extends State<RequestLaundryModal> {
                                     : const Color(0xFFEAEAEA),
                                 width: selected ? 2 : 1,
                               ),
-                              boxShadow: [
-                                if (selected)
-                                  BoxShadow(
-                                    color: Color(0x220A3B78),
-                                    blurRadius: 4,
-                                  ),
-                              ],
                             ),
                             child: Stack(
                               children: [

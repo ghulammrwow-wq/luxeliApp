@@ -27,7 +27,7 @@ class DeliveryConfirmRequestSheet extends StatelessWidget {
     final provider = Provider.of<DeliveryProvider>(context);
     final cartItems = provider.cart.values.toList();
 
-    return Container(
+    return SizedBox(
       height: MediaQuery.of(context).size.height * 0.95,
       child: Column(
         children: [
@@ -75,6 +75,17 @@ class DeliveryConfirmRequestSheet extends StatelessWidget {
                               width: 64,
                               height: 64,
                               fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  Container(
+                                    width: 64,
+                                    height: 64,
+                                    color: Colors.grey.shade200,
+                                    child: const Icon(
+                                      Icons.broken_image,
+                                      size: 20,
+                                      color: Colors.grey,
+                                    ),
+                                  ),
                             ),
                           ),
                           const SizedBox(width: 16),

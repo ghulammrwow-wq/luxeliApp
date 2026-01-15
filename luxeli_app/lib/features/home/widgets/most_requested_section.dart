@@ -51,7 +51,7 @@ class MostRequestedSection extends StatelessWidget {
         return Container(
           padding: EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: Color(0xFFFBFAFA), 
+            color: Color(0xFFFBFAFA),
             borderRadius: BorderRadius.circular(16), // Rounded corners
           ),
           child: SingleChildScrollView(
@@ -119,15 +119,6 @@ class MostRequestedSection extends StatelessWidget {
                 : Colors.black.withValues(alpha: 0.1),
             width: 1,
           ),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.06),
-                    blurRadius: 8,
-                    offset: Offset(0, 2),
-                  ),
-                ]
-              : null,
         ),
         child: Text(
           label,

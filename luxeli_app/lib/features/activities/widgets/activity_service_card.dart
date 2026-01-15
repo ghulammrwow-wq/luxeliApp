@@ -29,7 +29,7 @@ class ActivityServiceCard extends StatelessWidget {
                   borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(16),
                   ),
-                  child: Image.asset(
+                  child: Image.network(
                     activity.activityImage,
                     fit: BoxFit.cover,
                     width: double.infinity,

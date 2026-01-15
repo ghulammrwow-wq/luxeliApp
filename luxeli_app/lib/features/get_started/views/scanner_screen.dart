@@ -58,8 +58,9 @@ class ScannerScreen extends StatelessWidget {
   }
 
   Widget _buildCameraLayer(QRScannerProvider provider) {
-    if (provider.controller == null)
+    if (provider.controller == null) {
       return const Center(child: CircularProgressIndicator());
+    }
 
     return MobileScanner(
       controller: provider.controller!,

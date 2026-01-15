@@ -13,7 +13,7 @@ class BookingServiceDetailCard extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
-          child: Image.asset(
+          child: Image.network(
             booking.serviceImage,
             fit: BoxFit.cover,
             width: double.infinity,

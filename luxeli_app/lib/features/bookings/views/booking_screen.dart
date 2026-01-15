@@ -114,16 +114,7 @@ class BookingScreen extends StatelessWidget {
   Widget _buildBottomBar(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, -5),
-          ),
-        ],
-      ),
+      decoration: const BoxDecoration(color: Colors.white),
       child: CustomButton(
         onPressed: () => BookingServiceListSheet.show(context),
         label: "Create new booking request",

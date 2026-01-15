@@ -39,17 +39,9 @@ class ServiceScreen extends StatelessWidget {
                   Row(
                     children: [
                       Container(
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                           color: Colors.white,
                           shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withAlpha(25),
-                              spreadRadius: 1,
-                              blurRadius: 5,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
                         ),
                         child: IconButton(
                           icon: const Icon(Icons.arrow_back),
@@ -104,12 +96,6 @@ class ServiceScreen extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.grey.withAlpha(25),
-                                blurRadius: 6,
-                              ),
-                            ],
                           ),
                           child: Center(
                             child: Icon(
@@ -169,6 +155,7 @@ class ServiceScreen extends StatelessWidget {
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
+                            elevation: 0,
                             child: Padding(
                               padding: const EdgeInsets.all(12),
                               child: Column(
@@ -265,6 +252,7 @@ class ServiceScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             padding: const EdgeInsets.symmetric(vertical: 16),
+            elevation: 0,
           ),
           child: const Text(
             'Add new request',

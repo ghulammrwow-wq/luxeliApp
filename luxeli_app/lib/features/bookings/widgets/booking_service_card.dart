@@ -29,7 +29,7 @@ class BookingServiceCard extends StatelessWidget {
                   borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(16),
                   ),
-                  child: Image.asset(
+                  child: Image.network(
                     booking.serviceImage,
                     fit: BoxFit.cover,
                     width: double.infinity,

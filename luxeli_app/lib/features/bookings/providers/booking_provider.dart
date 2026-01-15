@@ -121,7 +121,8 @@ class BookingProvider extends ChangeNotifier {
           id: 'BK-9921',
           serviceId: 'serv-1',
           serviceName: 'Spa & Wellness',
-          serviceImage: 'assets/service.jpg',
+          serviceImage:
+              'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&w=800',
           serviceDescription:
               'Relax and rejuvenate with our signature massage.',
           price: 85.0,

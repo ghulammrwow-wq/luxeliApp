@@ -25,8 +25,7 @@ class DeliveryProvider with ChangeNotifier {
     DeliveryItem(
       id: 'food-1',
       name: 'Classic Margherita',
-      image:
-          'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&w=800',
+      image: 'assets/images/header/delivery.png',
       description: 'Tomato sauce, fresh mozzarella, basil, and olive oil.',
       price: 15.0,
       category: 'Popular',
@@ -35,8 +34,7 @@ class DeliveryProvider with ChangeNotifier {
     DeliveryItem(
       id: 'food-2',
       name: 'Spaghetti Carbonara',
-      image:
-          'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&w=800',
+      image: 'assets/images/header/delivery.png',
       description: 'Egg, pecorino romano, guanciale, and black pepper.',
       price: 18.0,
       category: 'Main Dish',
@@ -45,8 +43,7 @@ class DeliveryProvider with ChangeNotifier {
     DeliveryItem(
       id: 'food-3',
       name: 'Truffle Burger',
-      image:
-          'https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&w=800',
+      image: 'assets/images/header/delivery.png',
       description: 'Brioche bun, wagyu beef, truffle aioli, and swiss cheese.',
       price: 22.0,
       category: 'Popular',

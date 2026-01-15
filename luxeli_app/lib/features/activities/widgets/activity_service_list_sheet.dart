@@ -33,7 +33,8 @@ class ActivityServiceListSheet extends StatelessWidget {
         id: 'yoga-1',
         activityId: 'yoga-1',
         activityName: 'Beach Yoga',
-        activityImage: 'assets/images/onboarding/activity1.jpg',
+        activityImage:
+            'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&w=800',
         activityDescription:
             'Start your day with a peaceful yoga session by the sea.',
         price: 25.0,
@@ -48,7 +49,8 @@ class ActivityServiceListSheet extends StatelessWidget {
         id: 'tour-1',
         activityId: 'tour-1',
         activityName: 'City Heritage Tour',
-        activityImage: 'assets/images/onboarding/activity2.jpg',
+        activityImage:
+            'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&w=800',
         activityDescription:
             'Discover the rich history and culture of the city.',
         price: 45.0,
@@ -63,7 +65,8 @@ class ActivityServiceListSheet extends StatelessWidget {
         id: 'surf-1',
         activityId: 'surf-1',
         activityName: 'Surfing Lesson',
-        activityImage: 'assets/images/onboarding/activity3.jpg',
+        activityImage:
+            'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&w=800',
         activityDescription:
             'Learn to ride the waves with professional instructors.',
         price: 60.0,
@@ -83,7 +86,7 @@ class ActivityServiceListSheet extends StatelessWidget {
           );
     }).toList();
 
-    return Container(
+    return SizedBox(
       height: MediaQuery.of(context).size.height * 0.9,
       child: Column(
         children: [

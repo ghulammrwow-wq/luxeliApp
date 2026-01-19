@@ -61,6 +61,7 @@ dependencies:
   url_launcher: ^6.2.4
   flutter_intl_phone_field: ^0.0.7
   dio: ^5.9.0
+  shared_preferences: ^2.5.2
   
 
 dev_dependencies:

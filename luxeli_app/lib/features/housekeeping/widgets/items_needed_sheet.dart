@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_items_provider.dart';
+import 'package:luxeli_app/features/housekeeping/providers/items_needed_provider.dart';
 import 'package:luxeli_app/shared_widgets/custom_text_field.dart';
 import 'package:luxeli_app/shared_widgets/custom_button.dart';
 import 'package:luxeli_app/features/bookings/views/booking_screen.dart'; // For BookingBottomSheetHeader
 import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_item_card.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_confirm_sheet.dart';
 
-class ItemsNeededSheet extends StatelessWidget {
+class ItemsNeededSheet extends StatefulWidget {
   final String serviceTitle;
   const ItemsNeededSheet({super.key, required this.serviceTitle});
 
@@ -25,8 +26,34 @@ class ItemsNeededSheet extends StatelessWidget {
   }
 
   @override
+  State<ItemsNeededSheet> createState() => _ItemsNeededSheetState();
+}
+
+class _ItemsNeededSheetState extends State<ItemsNeededSheet> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _fetchItems();
+    });
+  }
+
+  Future<void> _fetchItems() async {
+    final itemsNeededProvider = context.read<ItemsNeededProvider>();
+    final housekeepingItemsProvider = context.read<HousekeepingItemsProvider>();
+
+    await itemsNeededProvider.fetchItems();
+
+    // Update the housekeeping provider with fetched items
+    housekeepingItemsProvider.setAvailableItems(itemsNeededProvider.items);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final itemsProvider = Provider.of<HousekeepingItemsProvider>(context);
+    final itemsNeededProvider = context.watch<ItemsNeededProvider>();
+
+    // Use the housekeeping provider for UI state (selection, filtering)
+    final housekeepingProvider = context.watch<HousekeepingItemsProvider>();
 
     return SizedBox(
       height: MediaQuery.of(context).size.height * 0.9,
@@ -36,79 +63,98 @@ class ItemsNeededSheet extends StatelessWidget {
             title: "Items needed",
             onClose: () => Navigator.pop(context),
           ),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    "Request items",
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w700,
-                      fontFamily: "Fustat",
-                      color: Color(0xFF111111),
+          if (itemsNeededProvider.isLoading)
+            const Expanded(child: Center(child: CircularProgressIndicator()))
+          else if (itemsNeededProvider.error != null)
+            Expanded(
+              child: Center(
+                child: Text(
+                  'Error: ${itemsNeededProvider.error}',
+                  style: const TextStyle(color: Colors.red),
+                ),
+              ),
+            )
+          else
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      "Request items",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        fontFamily: "Fustat",
+                        color: Color(0xFF111111),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    "Select the items you need for your room comfort.",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontFamily: "Fustat",
-                      color: Color(0xFF9EA3A8),
+                    const SizedBox(height: 4),
+                    const Text(
+                      "Select the items you need for your room comfort.",
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontFamily: "Fustat",
+                        color: Color(0xFF9EA3A8),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 24),
+                    const SizedBox(height: 24),
 
-                  // Search Bar
-                  CustomTextField(
-                    hintText: "Search items...",
-                    suffixIcon: const Icon(
-                      Icons.search,
-                      color: Color(0xFF9EA3A8),
+                    // Search Bar
+                    CustomTextField(
+                      hintText: "Search items...",
+                      suffixIcon: const Icon(
+                        Icons.search,
+                        color: Color(0xFF9EA3A8),
+                      ),
+                      onChanged: (val) =>
+                          housekeepingProvider.setSearchText(val),
                     ),
-                    onChanged: (val) => itemsProvider.setSearchText(val),
-                  ),
-                  const SizedBox(height: 24),
+                    const SizedBox(height: 24),
 
-                  // Categories
-                  _buildCategoryList(itemsProvider),
-                  const SizedBox(height: 24),
+                    // Categories
+                    _buildCategoryList(housekeepingProvider),
+                    const SizedBox(height: 24),
 
-                  // Items Grid
-                  GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: 0.8,
-                        ),
-                    itemCount: itemsProvider.filteredItems.length,
-                    itemBuilder: (context, index) {
-                      return HousekeepingItemCard(
-                        item: itemsProvider.filteredItems[index],
-                      );
-                    },
-                  ),
-                ],
+                    // Items Grid
+                    GridView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                            childAspectRatio: 0.8,
+                          ),
+                      itemCount: housekeepingProvider.filteredItems.length,
+                      itemBuilder: (context, index) {
+                        return HousekeepingItemCard(
+                          item: housekeepingProvider.filteredItems[index],
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
 
           // Bottom Summary
-          if (itemsProvider.totalItemCount > 0)
-            _buildBottomSummary(context, itemsProvider),
+          if (!itemsNeededProvider.isLoading &&
+              housekeepingProvider.totalItemCount > 0)
+            _buildBottomSummary(context, housekeepingProvider),
         ],
       ),
     );
   }
 
   Widget _buildCategoryList(HousekeepingItemsProvider provider) {
+    if (provider.categories.isEmpty) return const SizedBox();
+
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(

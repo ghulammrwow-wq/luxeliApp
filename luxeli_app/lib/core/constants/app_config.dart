@@ -57,6 +57,7 @@ class AppConfig {
   /// -------------------
   String publicRoomVerify(String partnerId, String roomId) =>
       '$apiUrl/api/partner/public/room?partnerId=$partnerId&roomId=$roomId';
+  String get requestsManagement => '$apiUrl/api/partner/requests-management';
   String get roomRequests => '$apiUrl/api/partner/housekeeping-requests';
   String guestById(String id) => '$apiUrl/api/partner/guests/$id';
   String get guests => '$apiUrl/api/partner/guests';

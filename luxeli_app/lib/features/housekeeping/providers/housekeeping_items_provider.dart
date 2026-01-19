@@ -13,7 +13,7 @@ class HousekeepingItemsProvider with ChangeNotifier {
   TimeOfDay _startTime = const TimeOfDay(hour: 15, minute: 0);
   TimeOfDay _endTime = const TimeOfDay(hour: 15, minute: 30);
 
-  final List<String> _categories = [
+  List<String> _categories = [
     "All",
     "Bathroom",
     "Bedroom",
@@ -21,96 +21,7 @@ class HousekeepingItemsProvider with ChangeNotifier {
     "Living Room",
   ];
 
-  final List<HousekeepingItem> _availableItems = [
-    // Bathroom
-    HousekeepingItem(
-      id: "b1",
-      title: "Fresh Towels",
-      category: "Bathroom",
-      imageUrl:
-          "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800",
-    ),
-    HousekeepingItem(
-      id: "b2",
-      title: "Toiletries Kit",
-      category: "Bathroom",
-      imageUrl:
-          "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?q=80&w=800",
-    ),
-    HousekeepingItem(
-      id: "b3",
-      title: "Bath Mat",
-      category: "Bathroom",
-      imageUrl:
-          "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800",
-    ),
-    // Bedroom
-    HousekeepingItem(
-      id: "br1",
-      title: "Pillow Case",
-      category: "Bedroom",
-      imageUrl:
-          "https://images.unsplash.com/photo-1629949009765-40f74d06f131?q=80&w=800",
-    ),
-    HousekeepingItem(
-      id: "br2",
-      title: "Extra Blanket",
-      category: "Bedroom",
-      imageUrl:
-          "https://images.unsplash.com/photo-1580302521144-187e7423e91f?q=80&w=800",
-    ),
-    HousekeepingItem(
-      id: "br3",
-      title: "Bedsheet Set",
-      category: "Bedroom",
-      imageUrl:
-          "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=800",
-    ),
-    // Kitchen
-    HousekeepingItem(
-      id: "k1",
-      title: "Drinking Water",
-      category: "Kitchen",
-      imageUrl:
-          "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?q=80&w=800",
-    ),
-    HousekeepingItem(
-      id: "k2",
-      title: "Tea & Coffee",
-      category: "Kitchen",
-      imageUrl:
-          "https://images.unsplash.com/photo-1544787210-2213d4b68420?q=80&w=800",
-    ),
-    HousekeepingItem(
-      id: "k3",
-      title: "Cutlery Set",
-      category: "Kitchen",
-      imageUrl:
-          "https://images.unsplash.com/photo-1543362906-acfc16c67564?q=80&w=800",
-    ),
-    // Living Room
-    HousekeepingItem(
-      id: "l1",
-      title: "TV Remote",
-      category: "Living Room",
-      imageUrl:
-          "https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=800",
-    ),
-    HousekeepingItem(
-      id: "l2",
-      title: "Tissues Box",
-      category: "Living Room",
-      imageUrl:
-          "https://images.unsplash.com/photo-1584622781564-1d987f7333c1?q=80&w=800",
-    ),
-    HousekeepingItem(
-      id: "l3",
-      title: "Air Freshener",
-      category: "Living Room",
-      imageUrl:
-          "https://images.unsplash.com/photo-1617503752587-97d2103a96ea?q=80&w=800",
-    ),
-  ];
+  List<HousekeepingItem> _availableItems = [];
 
   // Getters
   Map<String, int> get selectedItems => _selectedItems;
@@ -188,6 +99,26 @@ class HousekeepingItemsProvider with ChangeNotifier {
     _activeCategory = "All";
     _searchText = "";
     _highlightedItemId = null;
+    notifyListeners();
+  }
+
+  void setAvailableItems(List<HousekeepingItem> items) {
+    _availableItems = items;
+
+    // Dynamically update categories
+    final Set<String> uniqueCategories = {'All'};
+    for (var item in items) {
+      uniqueCategories.add(item.category);
+    }
+    _categories.clear();
+    _categories.addAll(
+      uniqueCategories.toList()..sort((a, b) {
+        if (a == 'All') return -1;
+        if (b == 'All') return 1;
+        return a.compareTo(b);
+      }),
+    );
+
     notifyListeners();
   }
 }

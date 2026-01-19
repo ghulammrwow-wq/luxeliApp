@@ -8,6 +8,7 @@ import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
 import 'package:luxeli_app/features/specials/providers/specials_provider.dart';
 import 'package:luxeli_app/features/bookings/providers/booking_provider.dart';
+import 'package:luxeli_app/features/housekeeping/providers/items_needed_provider.dart';
 
 class ConfirmInfoScreen extends StatelessWidget {
   const ConfirmInfoScreen({super.key});
@@ -244,6 +245,19 @@ class ConfirmInfoScreen extends StatelessWidget {
                     listen: false,
                   );
                   bookingProvider.setAccessToken(qrProvider.roomToken);
+
+                  // Set token for ItemsNeededProvider
+                  final itemsNeededProvider = Provider.of<ItemsNeededProvider>(
+                    context,
+                    listen: false,
+                  );
+                  itemsNeededProvider.setAccessToken(qrProvider.roomToken);
+                  // Fix: Also set partnerId so we can fetch items later
+                  if (qrProvider.scannedRoom?.partnerId != null) {
+                    itemsNeededProvider.setPartnerId(
+                      qrProvider.scannedRoom!.partnerId,
+                    );
+                  }
 
                   Navigator.of(context).pop();
                   Navigator.pushReplacementNamed(context, '/home');

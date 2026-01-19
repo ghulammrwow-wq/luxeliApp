@@ -19,21 +19,24 @@ class GetStartedScreen extends StatelessWidget {
           HotelImagesGrid(),
           SafeArea(
             bottom: false,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SizedBox(height: 218),
-                SizedBox(height: 65),
-                HotelLogo(),
-                SizedBox(height: 20),
-                _buildContent(),
-                Spacer(),
-                _buildPrivacyText(),
-                SizedBox(height: 20),
-                _buildGetStartedButton(context),
-                SizedBox(height: 20),
-                SizedBox(height: 8),
-              ],
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SizedBox(height: 218),
+                  SizedBox(height: 65),
+                  HotelLogo(),
+                  SizedBox(height: 20),
+                  _buildContent(),
+               //   Spacer(),
+                   SizedBox(height: 40),
+                  _buildPrivacyText(),
+                  SizedBox(height: 20),
+                  _buildGetStartedButton(context),
+                  SizedBox(height: 20),
+                  SizedBox(height: 8),
+                ],
+              ),
             ),
           ),
         ],
@@ -46,6 +49,13 @@ class GetStartedScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 31),
       child: Column(
         children: [
+          Image.asset(
+         'assets/images/bluehome.png',   // Apni image ka path yahan dalen
+          height: 78,  // Height according to need
+          width: 55,   // Width according to need
+          fit: BoxFit.contain,
+        ),
+        SizedBox(height: 20),
           Text(
             'Manage Your\nStay in One Tap',
             textAlign: TextAlign.center,

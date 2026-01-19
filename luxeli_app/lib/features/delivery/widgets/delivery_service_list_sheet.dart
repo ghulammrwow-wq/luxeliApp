@@ -137,14 +137,15 @@ class _DeliveryServiceListSheetState extends State<DeliveryServiceListSheet> {
         const Text(
           "Food",
           style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
             fontFamily: "Fustat",
             color: Color(0xFF111111),
           ),
         ),
         Row(
           children: [
+
             // Only show restaurant dropdown if we actually have restaurants data
             // For now provider.restaurants is hardcoded, but if we fetch data, we might need to update this logic
             if (provider.restaurants.isNotEmpty)
@@ -176,6 +177,35 @@ class _DeliveryServiceListSheetState extends State<DeliveryServiceListSheet> {
                             fontWeight: FontWeight.w500,
                             color: Color(0xFF111111),
                           ),
+
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              decoration: BoxDecoration(
+                border: Border.all(color: Color(0xFFF1F1F1)),
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  value:
+                      provider.selectedRestaurantId ??
+                      provider.restaurants.first['id'],
+                  icon: const Icon(
+                    size: 18,
+                    Icons.keyboard_arrow_down,
+                    color: Color(0xFF333333),
+                  ),
+                  items: provider.restaurants.map((rest) {
+                    return DropdownMenuItem<String>(
+                      value: rest['id'],
+                      child: Text(
+                        rest['name']!,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontFamily: "Fustat",
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black54,
+
                         ),
                       );
                     }).toList(),
@@ -225,7 +255,7 @@ class _DeliveryServiceListSheetState extends State<DeliveryServiceListSheet> {
                   vertical: 10,
                 ),
                 decoration: BoxDecoration(
-                  color: isSelected ? Colors.grey : const Color(0xFFF6F7F8),
+                  color: isSelected ? Colors.black12 : const Color(0xFFF6F7F8),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -233,7 +263,8 @@ class _DeliveryServiceListSheetState extends State<DeliveryServiceListSheet> {
                   style: TextStyle(
                     fontFamily: "Fustat",
                     fontWeight: FontWeight.w600,
-                    color: isSelected ? Colors.white : const Color(0xFF666666),
+                    fontSize: 14,
+                    color: isSelected ? Colors.black : const Color(0xFF666666),
                   ),
                 ),
               ),

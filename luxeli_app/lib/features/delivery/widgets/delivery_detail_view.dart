@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:luxeli_app/shared_widgets/custom_button.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/delivery/models/delivery_model.dart';
 import 'package:luxeli_app/features/delivery/providers/delivery_provider.dart';
@@ -16,6 +17,7 @@ class DeliveryDetailView extends StatelessWidget {
       builder: (context) => DeliveryDetailView(request: request),
     );
   }
+  
 
   @override
   Widget build(BuildContext context) {
@@ -30,25 +32,26 @@ class DeliveryDetailView extends StatelessWidget {
           decoration: const BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(20),
-              topRight: Radius.circular(20),
+              topLeft: Radius.circular(16),
+              topRight: Radius.circular(16),
             ),
           ),
           child: Column(
             children: [
               _buildHeader(context),
+              Divider(),
               Expanded(
                 child: ListView(
                   controller: scrollController,
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   children: [
                     _buildRequestInfo(provider),
                     const SizedBox(height: 16),
-                    _buildServiceDetails(provider),
+                    _buildServiceDetails(context, provider),
                   ],
                 ),
               ),
-              _buildBottomIndicator(),
+              // _buildBottomIndicator(),
             ],
           ),
         );
@@ -58,7 +61,7 @@ class DeliveryDetailView extends StatelessWidget {
 
   Widget _buildHeader(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: const BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.only(
@@ -69,20 +72,22 @@ class DeliveryDetailView extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
+          Spacer(),
           const Text(
             'Request details',
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 16,
               fontWeight: FontWeight.w600,
-              fontFamily: "Fustat",
+              fontFamily: "Poppins",
               color: Colors.black,
             ),
           ),
+          Spacer(),
           GestureDetector(
             onTap: () => Navigator.pop(context),
             child: Container(
               padding: const EdgeInsets.all(4),
-              child: const Icon(Icons.close, size: 24, color: Colors.black87),
+              child: const Icon(Icons.close, size: 18, color: Colors.black38),
             ),
           ),
         ],
@@ -93,7 +98,8 @@ class DeliveryDetailView extends StatelessWidget {
   Widget _buildRequestInfo(DeliveryProvider provider) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.grey[50],
+        border: Border.all(color: Colors.grey[300]!),
+        color: Color(0xFF2121211)!.withOpacity(0.01),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -111,7 +117,7 @@ class DeliveryDetailView extends StatelessWidget {
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       fontFamily: "Fustat",
-                      color: Colors.black87,
+                      color: Colors.black,
                     ),
                   ),
                   Icon(
@@ -142,12 +148,21 @@ class DeliveryDetailView extends StatelessWidget {
                   const SizedBox(height: 12),
                   const _StatusHeader(),
                   const SizedBox(height: 8),
-                  _StatusItem(
-                    time: DateFormat(
-                      'dd/MM/yyyy hh:mm a',
-                    ).format(request.updatedAt),
-                    status: request.status,
-                    isPending: request.status.toLowerCase() == 'pending',
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: Colors.grey[300]!),
+                      color: Colors.white,
+                    ),
+                    
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    child: _StatusItem(
+                      time: DateFormat(
+                        'dd/MM/yyyy hh:mm a',
+                      ).format(request.updatedAt),
+                      status: request.status,
+                      isPending: request.status.toLowerCase() == 'pending',
+                    ),
                   ),
                 ],
               ),
@@ -157,28 +172,33 @@ class DeliveryDetailView extends StatelessWidget {
     );
   }
 
-  Widget _buildServiceDetails(DeliveryProvider provider) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.grey[50],
+  Widget _buildServiceDetails(BuildContext context, DeliveryProvider provider) {
+  return Column(
+    children: [
+      // Container 1: Service details header + restaurant name + items
+      Container(
+       decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey[300]!),
+         color: Color(0xFF2121211)!.withOpacity(0.01),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Column(
-        children: [
-          InkWell(
-            onTap: () => provider.toggleServiceDetails(),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Service details header with icon
+            InkWell(
+              onTap: () => provider.toggleServiceDetails(),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text(
-                    'Service details',
+                    'Items',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       fontFamily: "Fustat",
-                      color: Colors.black87,
+                      color: Colors.black,
                     ),
                   ),
                   Icon(
@@ -190,74 +210,103 @@ class DeliveryDetailView extends StatelessWidget {
                 ],
               ),
             ),
-          ),
-          if (provider.isServiceDetailsExpanded)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    request.restaurantName,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: "Fustat",
-                      color: Color(0xFF111111),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  ...request.items.map(
-                    (cartItem) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: _ItemRow(cartItem: cartItem),
-                    ),
-                  ),
-                  const Divider(height: 32, thickness: 1),
-                  _InfoRow(
-                    label: 'Total Price',
-                    value: '${request.totalPrice.toStringAsFixed(0)}\$',
-                  ),
-                  const SizedBox(height: 12),
-                  _InfoRow(
-                    label: 'Schedule Date',
-                    value: DateFormat(
-                      'dd/MM/yyyy',
-                    ).format(request.deliveryDate),
-                  ),
-                  const SizedBox(height: 12),
-                  _InfoRow(label: 'Schedule Time', value: request.timeSlot),
-                  const SizedBox(height: 24),
-                  const Text(
-                    'Additional Notes',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontFamily: "Fustat",
-                      color: Colors.black54,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  _NotesBox(notes: request.customerNotes),
-                ],
+            if (provider.isServiceDetailsExpanded) ...[
+              
+              
+              const SizedBox(height: 16),
+              ...request.items.map(
+                (cartItem) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: _ItemRow(cartItem: cartItem),
+                ),
               ),
-            ),
-        ],
+            ],
+          ],
+        ),
       ),
-    );
-  }
-
-  Widget _buildBottomIndicator() {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      width: 134,
-      height: 5,
-      decoration: BoxDecoration(
-        color: Colors.black,
-        borderRadius: BorderRadius.circular(100),
+      if (provider.isServiceDetailsExpanded) ...[
+        const SizedBox(height: 16),
+        // Container 2: Total prices se neche tak
+        Container(
+          decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey[300]!),
+        color: Color(0xFF2121211)!.withOpacity(0.01),
+        borderRadius: BorderRadius.circular(12),
       ),
-    );
-  }
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+               InkWell(
+                onTap: () => provider.toggleServiceDetails(),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Service details',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: "Fustat",
+                        color: Colors.black,
+                      ),
+                    ),
+                    Icon(
+                      provider.isServiceDetailsExpanded
+                          ? Icons.keyboard_arrow_up
+                          : Icons.keyboard_arrow_down,
+                      color: Colors.black54,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+               _InfoRow(label: 'Pick up', value: 'Lunch'),
+              const SizedBox(height: 12),
+             
+             
+              const Text(
+                'Additional Notes',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontFamily: "Poppins",
+                  color: Colors.black54,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+              const SizedBox(height: 8),
+              _NotesBox(notes: request.customerNotes),
+            ],
+          ),
+        ),
+       const SizedBox(height: 16),
+// Cancel Button
+CustomButton(
+  text: 'Cancel Request',
+  onPressed: () {
+    Navigator.pop(context);
+  },
+  backgroundColor: Color(0xFFFF0D0D),
+  textColor: Colors.white,
+  padding: const EdgeInsets.symmetric(vertical: 16),
+  borderRadius: 8,
+),
+      ],
+    ],
+  );
+  
+}
+  // Widget _buildBottomIndicator() {
+  //   return Container(
+  //     margin: const EdgeInsets.only(bottom: 8),
+  //     width: 134,
+  //     height: 5,
+  //     decoration: BoxDecoration(
+  //       color: Colors.black,
+  //       borderRadius: BorderRadius.circular(100),
+  //     ),
+  //   );
+  // }
 }
 
 class _ItemRow extends StatelessWidget {
@@ -266,58 +315,59 @@ class _ItemRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: Image.asset(
-            cartItem.item.image,
-            width: 50,
-            height: 50,
-            fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) => Container(
+    return Container(
+       decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: Colors.grey[300]!),
+                      color: Colors.white,
+                    ),
+                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.asset(
+              cartItem.item.image,
               width: 50,
               height: 50,
-              color: Colors.grey.shade200,
-              child: const Icon(Icons.broken_image, size: 20),
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Container(
+                width: 50,
+                height: 50,
+                color: Colors.grey.shade200,
+                child: const Icon(Icons.broken_image, size: 20),
+              ),
             ),
           ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                cartItem.item.name,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: "Fustat",
-                  color: Colors.black87,
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  cartItem.item.name,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: "Fustat",
+                    color: Colors.black,
+                  ),
                 ),
-              ),
-              Text(
-                'Qty: ${cartItem.quantity}',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontFamily: "Fustat",
-                  color: Colors.grey[600],
-                ),
-              ),
-            ],
+               
+              ],
+            ),
           ),
+          Text('x${cartItem.quantity} ',
+        style: const TextStyle(
+      fontSize: 14,
+      fontWeight: FontWeight.w700,
+      fontFamily: "Fustat",
+      color: Colors.black,
         ),
-        Text(
-          '${cartItem.total.toStringAsFixed(0)}\$',
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            fontFamily: "Fustat",
-            color: Color(0xFF00A8E8),
-          ),
-        ),
-      ],
+      ),
+        ],
+      ),
     );
   }
 }
@@ -336,8 +386,8 @@ class _InfoRow extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
-            fontSize: 14,
-            fontFamily: "Fustat",
+            fontSize: 13,
+            fontFamily: "Poppins",
             color: Colors.black54,
             fontWeight: FontWeight.w400,
           ),
@@ -347,9 +397,9 @@ class _InfoRow extends StatelessWidget {
           child: Text(
             value,
             style: const TextStyle(
-              fontSize: 14,
+              fontSize: 13,
               fontFamily: "Fustat",
-              color: Colors.black87,
+              color: Colors.black,
               fontWeight: FontWeight.w500,
             ),
             textAlign: TextAlign.right,
@@ -370,8 +420,8 @@ class _StatusHeader extends StatelessWidget {
         Text(
           'Status',
           style: TextStyle(
-            fontSize: 14,
-            fontFamily: "Fustat",
+            fontSize: 13,
+            fontFamily: "Poppins",
             color: Colors.black54,
             fontWeight: FontWeight.w400,
           ),
@@ -401,9 +451,9 @@ class _StatusItem extends StatelessWidget {
           child: Text(
             time,
             style: const TextStyle(
-              fontSize: 13,
-              fontFamily: "Fustat",
-              color: Colors.black87,
+              fontSize: 12,
+              fontFamily: "Poppins",
+              color: Colors.black54,
               fontWeight: FontWeight.w400,
             ),
           ),
@@ -419,12 +469,12 @@ class _StatusItem extends StatelessWidget {
           child: Text(
             status,
             style: TextStyle(
-              fontSize: 13,
-              fontFamily: "Fustat",
+              fontSize: 12,
+              fontFamily: "Poppins",
               color: isPending
                   ? const Color(0xFFFF9800)
                   : const Color(0xFF2196F3),
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w400,
             ),
           ),
         ),

@@ -145,9 +145,7 @@ class _DeliveryServiceListSheetState extends State<DeliveryServiceListSheet> {
         ),
         Row(
           children: [
-
             // Only show restaurant dropdown if we actually have restaurants data
-            // For now provider.restaurants is hardcoded, but if we fetch data, we might need to update this logic
             if (provider.restaurants.isNotEmpty)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -162,8 +160,8 @@ class _DeliveryServiceListSheetState extends State<DeliveryServiceListSheet> {
                         provider.selectedRestaurantId ??
                         provider.restaurants.first['id'],
                     icon: const Icon(
-                      size: 18,
                       Icons.keyboard_arrow_down,
+                      size: 18,
                       color: Color(0xFF333333),
                     ),
                     items: provider.restaurants.map((rest) {
@@ -175,37 +173,8 @@ class _DeliveryServiceListSheetState extends State<DeliveryServiceListSheet> {
                             fontSize: 14,
                             fontFamily: "Fustat",
                             fontWeight: FontWeight.w500,
-                            color: Color(0xFF111111),
+                            color: Colors.black54,
                           ),
-
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              decoration: BoxDecoration(
-                border: Border.all(color: Color(0xFFF1F1F1)),
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton<String>(
-                  value:
-                      provider.selectedRestaurantId ??
-                      provider.restaurants.first['id'],
-                  icon: const Icon(
-                    size: 18,
-                    Icons.keyboard_arrow_down,
-                    color: Color(0xFF333333),
-                  ),
-                  items: provider.restaurants.map((rest) {
-                    return DropdownMenuItem<String>(
-                      value: rest['id'],
-                      child: Text(
-                        rest['name']!,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontFamily: "Fustat",
-                          fontWeight: FontWeight.w500,
-                          color: Colors.black54,
-
                         ),
                       );
                     }).toList(),
@@ -216,7 +185,6 @@ class _DeliveryServiceListSheetState extends State<DeliveryServiceListSheet> {
                 ),
               ),
             const SizedBox(width: 12),
-
             GestureDetector(
               onTap: () => provider.toggleSearch(),
               child: Container(

@@ -249,6 +249,7 @@ class ActivityConfirmRequestSheet extends StatelessWidget {
         timeSlot: provider.selectedTime!.format(context),
         customerNotes: "",
         status: "Pending",
+        category: activity.category,
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
       );

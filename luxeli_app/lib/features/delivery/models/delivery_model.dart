@@ -16,6 +16,19 @@ class DeliveryItem {
     required this.category,
     required this.restaurantId,
   });
+
+  factory DeliveryItem.fromJson(Map<String, dynamic> json) {
+    return DeliveryItem(
+      id: json['id'] as String? ?? json['_id'] as String? ?? '',
+      name:
+          json['name'] as String? ?? json['title'] as String? ?? 'Unknown Item',
+      image: json['image'] as String? ?? 'https://via.placeholder.com/150',
+      description: json['description'] as String? ?? '',
+      price: (json['price'] as num? ?? 0).toDouble(),
+      category: json['category'] as String? ?? 'All',
+      restaurantId: json['restaurantId'] as String? ?? '',
+    );
+  }
 }
 
 class CartItem {

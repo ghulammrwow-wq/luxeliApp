@@ -98,6 +98,33 @@ class ApiClient {
     }
   }
 
+  /// PATCH request
+  Future<ApiResponse> patch(
+    String endpoint, {
+    Map<String, dynamic>? body,
+    Map<String, String>? headers,
+  }) async {
+    try {
+      final url = Uri.parse(_buildUrl(endpoint));
+      debugPrint('PATCH Request: $url');
+
+      final response = await http.patch(
+        url,
+        headers: _getHeaders(additionalHeaders: headers),
+        body: body != null ? jsonEncode(body) : null,
+      );
+
+      return _handleResponse(response);
+    } catch (e) {
+      debugPrint('PATCH request failed: $e');
+      return ApiResponse(
+        success: false,
+        statusCode: 0,
+        error: 'Network error: ${e.toString()}',
+      );
+    }
+  }
+
   /// PUT request
   Future<ApiResponse> put(
     String endpoint, {

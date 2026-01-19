@@ -9,6 +9,7 @@ class Booking {
   final String timeSlot;
   final String customerNotes;
   final String status;
+  final String category;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -23,6 +24,7 @@ class Booking {
     required this.timeSlot,
     required this.customerNotes,
     required this.status,
+    required this.category,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -40,6 +42,7 @@ class Booking {
       timeSlot: json['timeSlot'] as String,
       customerNotes: json['customerNotes'] as String,
       status: json['status'] as String,
+      category: json['category'] as String? ?? 'All',
       createdAt: DateTime.parse(json['createdAt'] as String),
       updatedAt: DateTime.parse(json['updatedAt'] as String),
     );
@@ -58,6 +61,7 @@ class Booking {
       'timeSlot': timeSlot,
       'customerNotes': customerNotes,
       'status': status,
+      'category': category,
       'createdAt': createdAt.toIso8601String(),
       'updatedAt': updatedAt.toIso8601String(),
     };

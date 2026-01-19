@@ -47,4 +47,86 @@ class ItemsNeededService {
       rethrow;
     }
   }
+
+  Future<Map<String, dynamic>> createRequest(
+    Map<String, dynamic> requestData,
+  ) async {
+    try {
+      final endpoint = _apiClient.config.requestsManagement;
+      debugPrint('Creating Request at: $endpoint with data: $requestData');
+
+      final response = await _apiClient.post(endpoint, body: requestData);
+
+      if (response.success) {
+        return response.data;
+      } else {
+        throw Exception(response.error ?? 'Failed to create request');
+      }
+    } catch (e) {
+      debugPrint('Failed to create request: $e');
+      rethrow;
+    }
+  }
+
+  Future<List<dynamic>> fetchRequests() async {
+    try {
+      final endpoint = _apiClient.config.requestsManagement;
+      debugPrint('Fetching Requests list from: $endpoint');
+
+      final response = await _apiClient.get(endpoint);
+
+      if (response.success && response.data != null) {
+        final data = response.data;
+        if (data is Map && data['requests'] is List) {
+          return data['requests'];
+        } else if (data is List) {
+          return data;
+        }
+        if (data is Map && data['data'] is List) return data['data'];
+
+        return [];
+      }
+      return [];
+    } catch (e) {
+      debugPrint('Failed to fetch requests: $e');
+      rethrow;
+    }
+  }
+
+  Future<Map<String, dynamic>> fetchRequestDetails(String id) async {
+    try {
+      final endpoint = '${_apiClient.config.requestsManagement}/$id';
+      debugPrint('Fetching Request Details from: $endpoint');
+
+      final response = await _apiClient.get(endpoint);
+
+      if (response.success) {
+        return response.data;
+      } else {
+        throw Exception(response.error ?? 'Failed to fetch request details');
+      }
+    } catch (e) {
+      debugPrint('Failed to fetch request details: $e');
+      rethrow;
+    }
+  }
+
+  Future<void> updateRequestStatus(String id, String status) async {
+    try {
+      final endpoint = '${_apiClient.config.requestsManagement}/$id/status';
+      debugPrint('Updating Request Status at: $endpoint to $status');
+
+      final response = await _apiClient.patch(
+        endpoint,
+        body: {'status': status},
+      );
+
+      if (!response.success) {
+        throw Exception(response.error ?? 'Failed to update status');
+      }
+    } catch (e) {
+      debugPrint('Failed to update status: $e');
+      rethrow;
+    }
+  }
 }

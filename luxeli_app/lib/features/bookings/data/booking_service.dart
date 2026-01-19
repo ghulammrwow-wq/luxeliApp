@@ -3,12 +3,12 @@ import '../models/booking_model.dart';
 class BookingService {
   // In a real app, you would use a proper HTTP client and handle errors
   // For now, we'll simulate API calls with delays
-  
+
   // Get all bookings for a user
   Future<List<Booking>> getBookings(String userId) async {
     // Simulate network delay
     await Future.delayed(const Duration(milliseconds: 500));
-    
+
     // For demo purposes, return some mock data
     return [
       Booking(
@@ -22,6 +22,7 @@ class BookingService {
         timeSlot: '10:00 AM - 12:00 PM',
         customerNotes: 'Please focus on the kitchen and bathrooms',
         status: 'Confirmed',
+        category: 'Cleaning',
         createdAt: DateTime.now().subtract(const Duration(days: 1)),
         updatedAt: DateTime.now().subtract(const Duration(hours: 12)),
       ),
@@ -36,30 +37,31 @@ class BookingService {
         timeSlot: '2:00 PM - 4:00 PM',
         customerNotes: 'Separate colors from whites',
         status: 'Pending',
+        category: 'Laundry',
         createdAt: DateTime.now().subtract(const Duration(days: 2)),
         updatedAt: DateTime.now().subtract(const Duration(days: 2)),
       ),
     ];
   }
-  
+
   // Create a new booking
   Future<Booking> createBooking(Booking booking) async {
     // Simulate network delay
     await Future.delayed(const Duration(milliseconds: 500));
-    
+
     // For demo purposes, return the booking with an ID
     return booking.copyWith(id: '3');
   }
-  
+
   // Update a booking
   Future<Booking> updateBooking(Booking booking) async {
     // Simulate network delay
     await Future.delayed(const Duration(milliseconds: 500));
-    
+
     // For demo purposes, return the booking
     return booking;
   }
-  
+
   // Cancel a booking
   Future<void> cancelBooking(String bookingId) async {
     // Simulate network delay
@@ -80,6 +82,7 @@ extension BookingCopyWith on Booking {
     String? timeSlot,
     String? customerNotes,
     String? status,
+    String? category,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -94,6 +97,7 @@ extension BookingCopyWith on Booking {
       timeSlot: timeSlot ?? this.timeSlot,
       customerNotes: customerNotes ?? this.customerNotes,
       status: status ?? this.status,
+      category: category ?? this.category,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:convert';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_items_provider.dart';
@@ -98,7 +99,6 @@ class HousekeepingConfirmSheet extends StatelessWidget {
               onPressed: () =>
                   _handleSendRequest(context, provider, itemsProvider),
               label: "Send request",
-              isLoading: provider.isLoading,
             ),
           ),
         ],
@@ -182,7 +182,7 @@ class HousekeepingConfirmSheet extends StatelessWidget {
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: Image.network(item.imageUrl, fit: BoxFit.cover),
+              child: _buildImage(item.imageUrl),
             ),
           ),
           const SizedBox(width: 16),
@@ -419,57 +419,119 @@ class HousekeepingConfirmSheet extends StatelessWidget {
     );
   }
 
-  void _handleSendRequest(
+  Future<void> _handleSendRequest(
     BuildContext context,
     HousekeepingProvider provider,
     HousekeepingItemsProvider itemsProvider,
-  ) {
+  ) async {
     final qrProvider = Provider.of<QRScannerProvider>(context, listen: false);
     final selectedItems = itemsProvider.selectedItems;
 
-    final List<String> itemNames = [];
+    // Construct Payload for Requests Management API
+    final List<Map<String, dynamic>> itemsPayload = [];
     selectedItems.forEach((itemId, quantity) {
       final item = itemsProvider.availableItems.firstWhere(
         (i) => i.id == itemId,
       );
-      itemNames.add("${item.title} (x$quantity)");
+      itemsPayload.add({
+        'id': item.id,
+        'title': item.title,
+        'quantity': quantity,
+      });
     });
 
-    final String deliveryNotes =
-        "Method: ${itemsProvider.deliveryMethod}, Window: ${itemsProvider.startTime.format(context)} - ${itemsProvider.endTime.format(context)}, Priority: ${itemsProvider.priority}";
+    final String deliveryMethod =
+        itemsProvider.deliveryMethod; // e.g., Drop at door
+    final String timeWindow =
+        "${itemsProvider.startTime.format(context)} - ${itemsProvider.endTime.format(context)}";
+    final String priority = itemsProvider.priority;
 
-    final newRequest = HousekeepingRequest(
-      id: "HK-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}",
-      serviceType: "Items needed",
-      requestTime: DateTime.now(),
-      roomId: qrProvider.scannedRoom?.roomId,
-      partnerId: qrProvider.scannedRoom?.partnerId,
-      roomName: qrProvider.scannedRoom?.roomName,
-      guestName: qrProvider.assignedGuest?.guestName,
-      guestPhone: qrProvider.assignedGuest?.guestPhone,
-      notes: 'Items: ${itemNames.join(", ")}\n$deliveryNotes',
-      items: selectedItems,
+    final String roomNameVal =
+        qrProvider.scannedRoom?.roomName ?? 'Unknown Room';
+
+    // Map existing UI fields to new API structure
+    final Map<String, dynamic> requestPayload = {
+      'items': itemsPayload,
+      'deliveryDetails': {
+        'address': '$roomNameVal ($deliveryMethod)',
+        'contact': qrProvider.assignedGuest?.guestPhone ?? '',
+        'preferredTime': timeWindow,
+        'instructions': 'Priority: $priority',
+      },
+      // Pass other context data if needed by backend, merging fields
+      'partnerId': qrProvider.scannedRoom?.partnerId,
+      'roomId': qrProvider.scannedRoom?.roomId,
+      'status': 'pending',
+    };
+
+    try {
+      await provider.addItemsNeededRequest(requestPayload);
+
+      itemsProvider.clearSelection();
+
+      if (!context.mounted) return;
+
+      // Close Confirm and Items Needed sheets
+      Navigator.of(context).pop(); // Pops Confirm Sheet
+      Navigator.of(context).pop(); // Pops Items Needed Sheet
+
+      CustomFlushbar.showSuccess(
+        context,
+        title: 'Success',
+        message: 'Housekeeping request sent successfully',
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+      CustomFlushbar.showError(
+        context,
+        title: 'Error',
+        message: 'Failed to send request: $e',
+      );
+    }
+  }
+
+  Widget _buildImage(String imageUrl) {
+    // 1. Handle Base64 Image
+    if (imageUrl.startsWith('data:image')) {
+      try {
+        final base64String = imageUrl.split(',').last;
+        return Image.memory(
+          base64Decode(base64String),
+          width: double.infinity,
+          height: double.infinity,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => _buildPlaceholder(),
+        );
+      } catch (e) {
+        return _buildPlaceholder();
+      }
+    }
+
+    // 2. Handle Network Image with Headers (to bypass 403)
+    return Image.network(
+      imageUrl,
+      width: double.infinity,
+      height: double.infinity,
+      fit: BoxFit.cover,
+      headers: const {
+        'User-Agent':
+            'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Mobile Safari/537.36',
+        'Accept': '*/*',
+        'Referer': 'https://png.pngtree.com/',
+      },
+      errorBuilder: (context, error, stackTrace) {
+        debugPrint('Image Load Error for $imageUrl: $error');
+        return _buildPlaceholder();
+      },
     );
+  }
 
-    provider
-        .addRequest(newRequest)
-        .then((_) {
-          itemsProvider.clearSelection();
-          Navigator.of(context).popUntil(
-            (route) => route.isFirst,
-          ); // Should go back to housekeeping screen
-          CustomFlushbar.showSuccess(
-            context,
-            title: 'Success',
-            message: 'Housekeeping request sent successfully',
-          );
-        })
-        .catchError((e) {
-          CustomFlushbar.showError(
-            context,
-            title: 'Error',
-            message: 'Failed to send request',
-          );
-        });
+  Widget _buildPlaceholder() {
+    return Container(
+      color: Colors.grey[200],
+      child: const Center(
+        child: Icon(Icons.cleaning_services, color: Colors.grey, size: 40),
+      ),
+    );
   }
 }

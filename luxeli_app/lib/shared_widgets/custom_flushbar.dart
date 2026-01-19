@@ -77,6 +77,18 @@ class CustomFlushbar {
   ) {
     final overlay = Overlay.of(context);
     late OverlayEntry overlayEntry;
+    bool isRemoved = false;
+
+    void removeEntry() {
+      if (isRemoved) return;
+      isRemoved = true;
+      try {
+        overlayEntry.remove();
+      } catch (e) {
+        // Ignore if already removed or detached
+        debugPrint('CustomFlushbar remove error: $e');
+      }
+    }
 
     overlayEntry = OverlayEntry(
       builder: (context) => _FlushbarWidget(
@@ -84,7 +96,7 @@ class CustomFlushbar {
         message: message,
         backgroundColor: color,
         icon: icon,
-        onDismiss: () => overlayEntry.remove(),
+        onDismiss: removeEntry,
         duration: duration,
       ),
     );

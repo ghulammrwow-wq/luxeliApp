@@ -5,7 +5,6 @@ import 'package:luxeli_app/features/requests/screens/request_screen.dart';
 import 'package:luxeli_app/features/support/support_screen.dart';
 import 'package:luxeli_app/features/profile/views/profile_screen.dart';
 import 'package:luxeli_app/features/home/providers/home_provider.dart';
-import 'package:luxeli_app/features/housekeeping/widgets/add_request_options_modal.dart';
 import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
 import 'package:luxeli_app/core/constants/app_svg_icons.dart';
 
@@ -130,12 +129,12 @@ class MainScreen extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         // Open the Add Request options modal for housekeeping (bottom sheet)
-        showModalBottomSheet(
-          context: context,
-          backgroundColor: Colors.transparent,
-          isScrollControlled: true,
-          builder: (context) => const AddRequestOptionsModal(),
-        );
+        // showModalBottomSheet(
+        //   context: context,
+        //   backgroundColor: Colors.transparent,
+        //   isScrollControlled: true,
+        //   builder: (context) => const AddRequestOptionsModal(),
+        // );
       },
       child: Container(
         width: 53.73,

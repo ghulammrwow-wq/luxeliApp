@@ -250,6 +250,7 @@ class BookingConfirmRequestSheet extends StatelessWidget {
         timeSlot: provider.selectedTime!.format(context),
         customerNotes: "",
         status: "Pending",
+        category: booking.category,
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
       );

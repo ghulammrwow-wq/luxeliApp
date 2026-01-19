@@ -130,6 +130,7 @@ class BookingProvider extends ChangeNotifier {
           timeSlot: '10:00 AM',
           customerNotes: 'Please use unscented oils.',
           status: 'Confirmed',
+          category: 'Spa',
           createdAt: DateTime.now(),
           updatedAt: DateTime.now(),
         ),

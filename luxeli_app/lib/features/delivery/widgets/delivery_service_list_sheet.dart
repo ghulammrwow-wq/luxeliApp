@@ -3,11 +3,13 @@ import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/delivery/providers/delivery_provider.dart';
 import 'package:luxeli_app/features/delivery/widgets/delivery_service_card.dart';
 import 'package:luxeli_app/features/delivery/widgets/delivery_confirm_request_sheet.dart';
-import 'package:luxeli_app/features/bookings/views/booking_screen.dart'; // For BookingBottomSheetHeader and BookingStepIndicator
+import 'package:luxeli_app/features/bookings/views/booking_screen.dart';
+import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
 import 'package:luxeli_app/shared_widgets/custom_text_field.dart';
 import 'package:luxeli_app/shared_widgets/custom_button.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-class DeliveryServiceListSheet extends StatelessWidget {
+class DeliveryServiceListSheet extends StatefulWidget {
   const DeliveryServiceListSheet({super.key});
 
   static void show(BuildContext context) {
@@ -24,21 +26,37 @@ class DeliveryServiceListSheet extends StatelessWidget {
   }
 
   @override
+  State<DeliveryServiceListSheet> createState() =>
+      _DeliveryServiceListSheetState();
+}
+
+class _DeliveryServiceListSheetState extends State<DeliveryServiceListSheet> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final qrProvider = context.read<QRScannerProvider>();
+      final provider = context.read<DeliveryProvider>();
+
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('auth_token');
+
+      if (token != null) {
+        provider.setAccessToken(token);
+      }
+
+      final partnerId = qrProvider.scannedRoom?.partnerId;
+      if (partnerId != null) {
+        provider.setPartnerId(partnerId);
+        provider.fetchDeliveryRequests();
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final provider = Provider.of<DeliveryProvider>(context);
-
-    final filteredItems = provider.menuItems.where((item) {
-      final matchesRestaurant =
-          item.restaurantId ==
-          (provider.selectedRestaurantId ?? provider.restaurants.first['id']);
-      final matchesCategory =
-          provider.selectedCategory == "All" ||
-          item.category == provider.selectedCategory;
-      final matchesSearch =
-          provider.searchText.isEmpty ||
-          item.name.toLowerCase().contains(provider.searchText.toLowerCase());
-      return matchesRestaurant && matchesCategory && matchesSearch;
-    }).toList();
+    final filteredItems = provider.filteredItems;
 
     return SizedBox(
       height: MediaQuery.of(context).size.height * 0.9,
@@ -46,44 +64,64 @@ class DeliveryServiceListSheet extends StatelessWidget {
         children: [
           const BookingBottomSheetHeader(title: "Request food"),
           Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const BookingStepIndicator(
-                    title: "Order your meal",
-                    subtitle:
-                        "Browse restaurant menus and add your favorite dishes.",
-                    step: 1,
-                  ),
-                  const SizedBox(height: 24),
-                  const Divider(
-                    height: 1,
-                    thickness: 1,
-                    color: Color(0xFFF1F1F1),
-                  ),
-                  const SizedBox(height: 24),
-
-                  _buildRestaurantAndSearchRow(provider),
-
-                  if (provider.isSearchVisible) ...[
-                    const SizedBox(height: 16),
-                    CustomTextField(
-                      label: "Search menu",
-                      hintText: "Enter dish name...",
-                      onChanged: (val) => provider.setSearchText(val),
+            child: provider.isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : provider.error != null
+                ? Center(
+                    child: Text(
+                      'Error: ${provider.error}',
+                      style: const TextStyle(color: Colors.red),
                     ),
-                  ],
+                  )
+                : SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const BookingStepIndicator(
+                          title: "Order your meal",
+                          subtitle:
+                              "Browse restaurant menus and add your favorite dishes.",
+                          step: 1,
+                        ),
+                        const SizedBox(height: 24),
+                        const Divider(
+                          height: 1,
+                          thickness: 1,
+                          color: Color(0xFFF1F1F1),
+                        ),
+                        const SizedBox(height: 24),
 
-                  const SizedBox(height: 24),
-                  _buildCategoryList(provider),
+                        _buildRestaurantAndSearchRow(provider),
 
-                  const SizedBox(height: 24),
-                  _buildItemGrid(filteredItems),
-                ],
-              ),
-            ),
+                        if (provider.isSearchVisible) ...[
+                          const SizedBox(height: 16),
+                          CustomTextField(
+                            label: "Search menu",
+                            hintText: "Enter dish name...",
+                            onChanged: (val) => provider.setSearchText(val),
+                          ),
+                        ],
+
+                        const SizedBox(height: 24),
+                        _buildCategoryList(provider),
+
+                        const SizedBox(height: 24),
+                        if (filteredItems.isEmpty)
+                          const Center(
+                            child: Padding(
+                              padding: EdgeInsets.all(20.0),
+                              child: Text("No items found"),
+                            ),
+                          )
+                        else
+                          _buildItemGrid(filteredItems),
+                      ],
+                    ),
+                  ),
           ),
           if (provider.cartCount > 0) _buildBottomSummary(context, provider),
         ],
@@ -107,6 +145,39 @@ class DeliveryServiceListSheet extends StatelessWidget {
         ),
         Row(
           children: [
+
+            // Only show restaurant dropdown if we actually have restaurants data
+            // For now provider.restaurants is hardcoded, but if we fetch data, we might need to update this logic
+            if (provider.restaurants.isNotEmpty)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                decoration: BoxDecoration(
+                  border: Border.all(color: const Color(0xFFF1F1F1)),
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: DropdownButtonHideUnderline(
+                  child: DropdownButton<String>(
+                    value:
+                        provider.selectedRestaurantId ??
+                        provider.restaurants.first['id'],
+                    icon: const Icon(
+                      size: 18,
+                      Icons.keyboard_arrow_down,
+                      color: Color(0xFF333333),
+                    ),
+                    items: provider.restaurants.map((rest) {
+                      return DropdownMenuItem<String>(
+                        value: rest['id'],
+                        child: Text(
+                          rest['name']!,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontFamily: "Fustat",
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF111111),
+                          ),
+
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               decoration: BoxDecoration(
@@ -134,17 +205,17 @@ class DeliveryServiceListSheet extends StatelessWidget {
                           fontFamily: "Fustat",
                           fontWeight: FontWeight.w500,
                           color: Colors.black54,
+
                         ),
-                      ),
-                    );
-                  }).toList(),
-                  onChanged: (val) {
-                    if (val != null) provider.selectRestaurant(val);
-                  },
+                      );
+                    }).toList(),
+                    onChanged: (val) {
+                      if (val != null) provider.selectRestaurant(val);
+                    },
+                  ),
                 ),
               ),
-            ),
-            SizedBox(width: 12),
+            const SizedBox(width: 12),
 
             GestureDetector(
               onTap: () => provider.toggleSearch(),
@@ -173,7 +244,7 @@ class DeliveryServiceListSheet extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       child: Row(
         children: provider.categories.map((cat) {
-          final isSelected = provider.selectedCategory == cat;
+          final isSelected = provider.activeCategory == cat;
           return Padding(
             padding: const EdgeInsets.only(right: 12),
             child: GestureDetector(
@@ -224,7 +295,7 @@ class DeliveryServiceListSheet extends StatelessWidget {
   Widget _buildBottomSummary(BuildContext context, DeliveryProvider provider) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Colors.white),
+      decoration: const BoxDecoration(color: Colors.white),
       child: Row(
         children: [
           Row(
@@ -234,7 +305,6 @@ class DeliveryServiceListSheet extends StatelessWidget {
                   horizontal: 12,
                   vertical: 8,
                 ),
-
                 child: Text(
                   "X${provider.cartCount}",
                   style: const TextStyle(
@@ -247,7 +317,7 @@ class DeliveryServiceListSheet extends StatelessWidget {
               ),
               const Text(
                 "Items",
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 14,
                   fontFamily: "Fustat",
                   fontWeight: FontWeight.w700,

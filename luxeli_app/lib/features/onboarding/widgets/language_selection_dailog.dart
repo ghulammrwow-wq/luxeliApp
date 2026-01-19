@@ -21,45 +21,45 @@ class LanguageSelectionDialog extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-            const Text(
-              'Choose Your Language',
-              style: TextStyle(
-                fontFamily: "Fustat",
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF1a1a1a),
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            ...provider.languages.map((language) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: _LanguageOption(
-                  flag: language.flagEmoji,
-                  name: language.name,
-                  code: language.code,
-                  isSelected: language.isSelected,
-                  onTap: () {
-                    provider.selectLanguage(language.code);
-                  },
+              const Text(
+                'Choose Your Language',
+                style: TextStyle(
+                  fontFamily: "Fustat",
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF1a1a1a),
                 ),
-              );
-            }),
-
-            const SizedBox(height: 12),
-
-            // Confirm Button
-            CustomButton(
-              text: 'Confirm',
-              onPressed: () {
-                Navigator.pop(context, provider.selectedLanguageCode);
-              },
-              backgroundColor: const Color(0xFF1e3a8a),
-              borderRadius: 12,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-            ),
-          ],
+              ),
+              const SizedBox(height: 24),
+          
+              ...provider.languages.map((language) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: _LanguageOption(
+                    flag: language.flagEmoji,
+                    name: language.name,
+                    code: language.code,
+                    isSelected: language.isSelected,
+                    onTap: () {
+                      provider.selectLanguage(language.code);
+                    },
+                  ),
+                );
+              }),
+          
+              const SizedBox(height: 12),
+          
+              // Confirm Button
+              CustomButton(
+                text: 'Confirm',
+                onPressed: () {
+                  Navigator.pop(context, provider.selectedLanguageCode);
+                },
+                backgroundColor: const Color(0xFF1e3a8a),
+                borderRadius: 12,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+              ),
+            ],
           ),
         ),
       ),

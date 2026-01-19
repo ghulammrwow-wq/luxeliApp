@@ -20,15 +20,17 @@ class OnboardingPageContent extends StatelessWidget {
             top: false,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildButton(),
-                  SizedBox(height: 20),
-                  _buildTitle(),
-                  SizedBox(height: 12),
-                  _buildDescription(),
-                ],
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildButton(),
+                    SizedBox(height: 20),
+                    _buildTitle(),
+                    SizedBox(height: 12),
+                    _buildDescription(),
+                  ],
+                ),
               ),
             ),
           ),

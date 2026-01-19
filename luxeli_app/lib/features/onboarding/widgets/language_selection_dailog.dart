@@ -17,9 +17,10 @@ class LanguageSelectionDialog extends StatelessWidget {
       child: Container(
         width: double.infinity, // Ensure max width
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
             const Text(
               'Choose Your Language',
               style: TextStyle(
@@ -59,6 +60,7 @@ class LanguageSelectionDialog extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 16),
             ),
           ],
+          ),
         ),
       ),
     );

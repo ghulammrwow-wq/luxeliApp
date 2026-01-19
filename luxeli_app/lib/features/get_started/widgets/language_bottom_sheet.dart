@@ -23,16 +23,18 @@ class LanguageBottomSheet extends StatelessWidget {
         top: false,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _buildTitle(),
-              SizedBox(height: 24),
-              _buildLanguageOptions(context),
-              SizedBox(height: 32),
-              _buildConfirmButton(context),
-              SizedBox(height: 8),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _buildTitle(),
+                SizedBox(height: 24),
+                _buildLanguageOptions(context),
+                SizedBox(height: 32),
+                _buildConfirmButton(context),
+                SizedBox(height: 8),
+              ],
+            ),
           ),
         ),
       ),

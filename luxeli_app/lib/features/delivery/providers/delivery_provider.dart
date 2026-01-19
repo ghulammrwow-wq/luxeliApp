@@ -121,7 +121,7 @@ class DeliveryProvider with ChangeNotifier {
         deliveryDate: DateTime.now(),
         timeSlot: '07:00 PM',
         status: 'Delivered',
-        customerNotes: 'No onions please.',
+        customerNotes: 'Qorem ipsum dolor sit amet, consectetur ',
         createdAt: DateTime.now().subtract(const Duration(days: 2)),
         updatedAt: DateTime.now().subtract(const Duration(days: 2)),
       ),

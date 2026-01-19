@@ -26,7 +26,7 @@ class BookingBottomSheetHeader extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
-                  fontFamily: "Fustat",
+                  fontFamily: "Poppins",
                   color: Color(0xFF111111),
                 ),
               ),

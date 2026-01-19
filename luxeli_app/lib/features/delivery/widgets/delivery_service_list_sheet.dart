@@ -99,8 +99,8 @@ class DeliveryServiceListSheet extends StatelessWidget {
         const Text(
           "Food",
           style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
             fontFamily: "Fustat",
             color: Color(0xFF111111),
           ),
@@ -133,7 +133,7 @@ class DeliveryServiceListSheet extends StatelessWidget {
                           fontSize: 14,
                           fontFamily: "Fustat",
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF111111),
+                          color: Colors.black54,
                         ),
                       ),
                     );
@@ -184,7 +184,7 @@ class DeliveryServiceListSheet extends StatelessWidget {
                   vertical: 10,
                 ),
                 decoration: BoxDecoration(
-                  color: isSelected ? Colors.grey : const Color(0xFFF6F7F8),
+                  color: isSelected ? Colors.black12 : const Color(0xFFF6F7F8),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -192,7 +192,8 @@ class DeliveryServiceListSheet extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: "Fustat",
                     fontWeight: FontWeight.w600,
-                    color: isSelected ? Colors.white : const Color(0xFF666666),
+                    fontSize: 14,
+                    color: isSelected ? Colors.black : const Color(0xFF666666),
                   ),
                 ),
               ),

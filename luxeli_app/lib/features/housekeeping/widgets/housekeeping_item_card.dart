@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:convert';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_items_provider.dart';
 import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
@@ -45,12 +46,9 @@ class HousekeepingItemCard extends StatelessWidget {
                     borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(16),
                     ),
-                    child: Image.network(
-                      item.imageUrl,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                    ),
+                    child: _buildImage(item.imageUrl),
                   ),
+
                   if (quantity > 0)
                     Positioned(
                       top: 8,
@@ -93,6 +91,20 @@ class HousekeepingItemCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
+                  if (item.description != null &&
+                      item.description!.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      item.description!,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        fontFamily: "Fustat",
+                        color: Color(0xFF8A9096),
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                   const SizedBox(height: 8),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -140,6 +152,46 @@ class HousekeepingItemCard extends StatelessWidget {
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         child: Icon(icon, size: 16, color: iconColor),
+      ),
+    );
+  }
+
+  Widget _buildImage(String imageUrl) {
+    // 1. Handle Base64 Image
+    if (imageUrl.startsWith('data:image')) {
+      try {
+        final base64String = imageUrl.split(',').last;
+        return Image.memory(
+          base64Decode(base64String),
+          width: double.infinity,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => _buildPlaceholder(),
+        );
+      } catch (e) {
+        return _buildPlaceholder();
+      }
+    }
+
+    // 2. Handle Network Image with Headers (to bypass 403)
+    return Image.network(
+      imageUrl,
+      width: double.infinity,
+      fit: BoxFit.cover,
+      headers: const {
+        'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+        'Accept':
+            'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
+      },
+      errorBuilder: (context, error, stackTrace) => _buildPlaceholder(),
+    );
+  }
+
+  Widget _buildPlaceholder() {
+    return Container(
+      color: Colors.grey[200],
+      child: const Center(
+        child: Icon(Icons.cleaning_services, color: Colors.grey, size: 40),
       ),
     );
   }

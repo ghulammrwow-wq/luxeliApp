@@ -101,11 +101,26 @@ class HousekeepingItem {
   final String title;
   final String category;
   final String imageUrl;
+  final String? description;
 
   HousekeepingItem({
     required this.id,
     required this.title,
     required this.category,
     required this.imageUrl,
+    this.description,
   });
+
+  factory HousekeepingItem.fromJson(Map<String, dynamic> json) {
+    return HousekeepingItem(
+      id: json['_id'] ?? json['id'] ?? '',
+      title: json['title'] ?? json['name'] ?? 'Unknown Item',
+      category: json['category'] ?? 'Other',
+      imageUrl:
+          json['imageUrl'] ??
+          json['image'] ??
+          'https://via.placeholder.com/150',
+      description: json['description'],
+    );
+  }
 }

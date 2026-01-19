@@ -4,10 +4,17 @@ import 'providers/app_provider.dart' as app_provider;
 import 'core/constants/app_config.dart';
 import 'core/routes/app_router.dart';
 
+import 'features/housekeeping/providers/items_needed_provider.dart';
+
 void main() {
   runApp(
     MultiProvider(
-      providers: app_provider.AppMultiProvider.providers(AppConfig.dev),
+      providers: [
+        ...app_provider.AppMultiProvider.providers(AppConfig.dev),
+        ChangeNotifierProvider(
+          create: (_) => ItemsNeededProvider(AppConfig.dev),
+        ),
+      ],
       child: const MyApp(),
     ),
   );

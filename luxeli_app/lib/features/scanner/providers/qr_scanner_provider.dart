@@ -8,6 +8,8 @@ import '../models/guest_model.dart';
 import '../models/qr_scan_result.dart';
 import '../services/room_service.dart';
 import '../services/guest_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../auth/services/auth_service.dart';
 
 /// Scan status enum to track the current state of scanning
 enum ScanStatus { idle, scanning, processing, success, error }
@@ -19,6 +21,7 @@ class QRScannerProvider extends ChangeNotifier {
   // Services
   late final RoomService _roomService;
   late final GuestService _guestService;
+  late final AuthService _authService;
 
   // Camera Controller
   MobileScannerController? _controller;
@@ -61,6 +64,7 @@ class QRScannerProvider extends ChangeNotifier {
     final apiClient = ApiClient(config);
     _roomService = RoomService(apiClient);
     _guestService = GuestService(apiClient);
+    _authService = AuthService(config);
   }
 
   /// Start scanning mode
@@ -119,12 +123,62 @@ class QRScannerProvider extends ChangeNotifier {
 
       if (_assignedGuest != null) {
         debugPrint('👤 GUEST: ${_assignedGuest!.guestName}');
+
+        // ---------- AUTHENTICATION FLOW START (MOVED) ----------
+        // Authenticate using the FETCHED guestId + partnerId/roomId
+        if (_scannedRoom != null) {
+          final pId = _scannedRoom!.partnerId ?? '';
+          final rId = _scannedRoom!.roomId;
+          final gId = _assignedGuest!.guestId;
+
+          if (pId.isNotEmpty && rId.isNotEmpty && gId.isNotEmpty) {
+            debugPrint(
+              'Auth Flow: Authenticating Fetched Guest -> P:$pId, R:$rId, G:$gId',
+            );
+            try {
+              final token = await _authService.authenticateGuest(
+                partnerId: pId,
+                roomId: rId,
+                guestId: gId,
+              );
+
+              if (token != null) {
+                debugPrint('✅ AUTH TOKEN RECEIVED: $token');
+
+                // Store in SharedPreferences
+                final prefs = await SharedPreferences.getInstance();
+                await prefs.setString('auth_token', token);
+                debugPrint('💾 Token stored in SharedPreferences');
+
+                // Assign to provider state
+                _roomToken = token;
+              } else {
+                debugPrint('⚠️ Auth Warning: No token returned from API');
+              }
+            } catch (e) {
+              debugPrint('❌ Auth Error: $e');
+              // We log but maybe don't want to block the entire flow if auth fails?
+              // User: "Handle error cases".
+              // If auth fails, we probably shouldn't proceed to successful state.
+              _errorMessage = "Authentication Failed: ${e.toString()}";
+              _scanStatus = ScanStatus.error;
+              _isLoading = false;
+              notifyListeners();
+              return;
+            }
+          }
+        }
+        // ---------- AUTHENTICATION FLOW END ----------
       }
 
       final responseData = _qrScanResult?.additionalData;
-      _roomToken =
-          responseData?['token']?.toString() ??
-          responseData?['guestToken']?.toString();
+
+      // Fix: Only use token from QR additional data if we haven't already authenticated via API
+      if (_roomToken == null) {
+        _roomToken =
+            responseData?['token']?.toString() ??
+            responseData?['guestToken']?.toString();
+      }
 
       _scanStatus = ScanStatus.success;
       _isLoading = false;

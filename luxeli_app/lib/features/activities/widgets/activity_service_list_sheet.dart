@@ -84,7 +84,7 @@ class _ActivityServiceListSheetState extends State<ActivityServiceListSheet> {
                         const BookingStepIndicator(
                           title: "Choose your activity",
                           subtitle:
-                              "Browse our available options and pick the one that suits your needs.",
+                              "Select and join in just a few taps.",
                           step: 1,
                         ),
                         const SizedBox(height: 24),
@@ -108,12 +108,12 @@ class _ActivityServiceListSheetState extends State<ActivityServiceListSheet> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             const Text(
-                              "Activities",
+                              "Discover activities",
                               style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w700,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
                                 fontFamily: "Fustat",
-                                color: Color(0xFF111111),
+                                color: Colors.black,
                               ),
                             ),
                             GestureDetector(
@@ -126,7 +126,7 @@ class _ActivityServiceListSheetState extends State<ActivityServiceListSheet> {
                                 ),
                                 child: const Icon(
                                   Icons.search,
-                                  size: 20,
+                                  size: 18,
                                   color: Color(0xFF333333),
                                 ),
                               ),

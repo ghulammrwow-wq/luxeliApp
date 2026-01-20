@@ -28,7 +28,7 @@ class NotificationsScreen extends StatelessWidget {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF2F2F2),
+                      color: const Color(0xFF000000)!.withOpacity(0.02),
                       shape: BoxShape.circle,
                       border: Border.all(color: const Color(0xFFE0E0E0), width: 1),
                     ),
@@ -45,9 +45,11 @@ class NotificationsScreen extends StatelessWidget {
                     child: const Text(
                       'Mark as read',
                       style: TextStyle(
-                        color: Color(0xFF7F8C8D), // Grey color
-                        fontSize: 16,
+                        color: Colors.black54, // Grey color
+                        fontSize: 14,
                         fontWeight: FontWeight.w500,
+                        fontFamily: 'Fustat',
+                        
                       ),
                     ),
                   ),
@@ -61,8 +63,9 @@ class NotificationsScreen extends StatelessWidget {
               child: Text(
                 'Notifications',
                 style: TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 32,
+                  fontWeight: FontWeight.w800,
+                  fontFamily: 'Fustat',
                   color: Colors.black,
                 ),
               ),

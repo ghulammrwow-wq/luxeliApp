@@ -40,8 +40,8 @@ class ServiceHeader extends StatelessWidget {
                     Text(
                       backTitle,
                       style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
                         fontFamily: "Fustat",
                         color: Colors.black,
                       ),
@@ -55,7 +55,7 @@ class ServiceHeader extends StatelessWidget {
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
                     fontFamily: "Fustat",
-                    color: Color(0xFF666666),
+                    color: Colors.black,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -65,7 +65,7 @@ class ServiceHeader extends StatelessWidget {
                     fontSize: 12,
                     fontFamily: "Fustat",
                     fontWeight: FontWeight.w400,
-                    color: Colors.grey,
+                    color: Colors.black54,
                   ),
                 ),
               ],

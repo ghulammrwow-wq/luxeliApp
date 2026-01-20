@@ -49,7 +49,7 @@ class SpecialsScreen extends StatelessWidget {
             ServiceHeader(
               backTitle: "Specials",
               title: "Special service",
-              description: "Customized requests tailored to your needs.",
+              description: "Need something special during your stay? Tell us what you’d like.",
               imagePath: AppImages.specialHeader,
               onBack: () {
                 specialsProvider.resetInitialization();
@@ -82,7 +82,7 @@ class SpecialsScreen extends StatelessWidget {
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
                               fontFamily: "Fustat",
-                              color: Color(0xFF333333),
+                              color: Colors.black,
                             ),
                           ),
                           Container(
@@ -161,8 +161,13 @@ class SpecialsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           const Text(
-            'No special requests available',
-            style: TextStyle(fontSize: 16, color: Color(0xFF9E9E9E)),
+            'No requests available',
+            style: TextStyle(
+              fontSize: 14, 
+              color: Colors.black54,
+              fontFamily: "Fustat",
+              fontWeight: FontWeight.w400,
+            ),
           ),
         ],
       ),
@@ -186,6 +191,7 @@ class _AddSpecialRequestModal extends StatelessWidget {
         ),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 16),
+      
       child: Padding(
         padding: EdgeInsets.only(
           bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -202,7 +208,8 @@ class _AddSpecialRequestModal extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
-                    fontFamily: "Fustat",
+                    fontFamily: "Poppins",
+                    color: Colors.black,
                   ),
                 ),
                 const Spacer(),
@@ -212,11 +219,19 @@ class _AddSpecialRequestModal extends StatelessWidget {
                 ),
               ],
             ),
+          //  const SizedBox(height: 16),
+          const  Divider(
+              
+              height: 1,
+              thickness: 0.5,
+              color: Colors.black26,
+            ),
+            const SizedBox(height: 16),
 
             Text(
               'Tell us what you need, and our team will take care of it.',
               style: TextStyle(
-                color: Colors.grey,
+                color: Colors.black54,
                 fontFamily: "Fustat",
                 fontSize: 16,
                 fontWeight: FontWeight.w400,
@@ -276,6 +291,7 @@ class _AddSpecialRequestModal extends StatelessWidget {
             const SizedBox(height: 16),
           ],
         ),
+        
       ),
     );
   }

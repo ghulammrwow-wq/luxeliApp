@@ -34,6 +34,9 @@ class BookingDetailView extends StatelessWidget {
               topRight: Radius.circular(20),
             ),
           ),
+
+
+          
           child: Column(
             children: [
               _buildHeader(context),
@@ -56,39 +59,50 @@ class BookingDetailView extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(20),
-          topRight: Radius.circular(20),
+ Widget _buildHeader(BuildContext context) {
+  return Container(
+    decoration: const BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(20),
+        topRight: Radius.circular(20),
+      ),
+    ),
+    child: Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Request details',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: "Poppins",
+                  color: Colors.black,
+                ),
+              ),
+              GestureDetector(
+                onTap: () => Navigator.pop(context),
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  child: const Icon(Icons.close, size: 20, color: Colors.black54),
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const Text(
-            'Request details',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-              fontFamily: "Fustat",
-              color: Colors.black,
-            ),
-          ),
-          GestureDetector(
-            onTap: () => Navigator.pop(context),
-            child: Container(
-              padding: const EdgeInsets.all(4),
-              child: const Icon(Icons.close, size: 24, color: Colors.black87),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+        const Divider(
+          height: 1,
+          thickness: 0.5,
+          color: Colors.black26,
+        ),
+      ],
+    ),
+  );
+}
 
   Widget _buildRequestInfo(BookingProvider provider) {
     return Container(
@@ -111,7 +125,7 @@ class BookingDetailView extends StatelessWidget {
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       fontFamily: "Fustat",
-                      color: Colors.black87,
+                      color: Colors.black,
                     ),
                   ),
                   Icon(
@@ -178,7 +192,7 @@ class BookingDetailView extends StatelessWidget {
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       fontFamily: "Fustat",
-                      color: Colors.black87,
+                      color: Colors.black,
                     ),
                   ),
                   Icon(
@@ -252,7 +266,7 @@ class _ServiceSummaryCard extends StatelessWidget {
         border: Border.all(color: Colors.grey[200]!),
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(6),
@@ -277,19 +291,20 @@ class _ServiceSummaryCard extends StatelessWidget {
                 Text(
                   booking.serviceName,
                   style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
                     fontFamily: "Fustat",
-                    color: Colors.black87,
+                    color: Colors.black,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   booking.serviceDescription,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w400,
                     fontFamily: "Fustat",
-                    color: Colors.grey[600],
+                    color: Colors.black54,
                     height: 1.4,
                   ),
                   maxLines: 2,
@@ -328,8 +343,8 @@ class _InfoRow extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
-            fontSize: 14,
-            fontFamily: "Fustat",
+            fontSize: 13,
+            fontFamily: "Poppins",
             color: Colors.black54,
             fontWeight: FontWeight.w400,
           ),
@@ -339,9 +354,9 @@ class _InfoRow extends StatelessWidget {
           child: Text(
             value,
             style: const TextStyle(
-              fontSize: 14,
-              fontFamily: "Fustat",
-              color: Colors.black87,
+              fontSize: 13,
+              fontFamily: "Poppins",
+              color: Colors.black,
               fontWeight: FontWeight.w500,
             ),
             textAlign: TextAlign.right,
@@ -362,8 +377,8 @@ class _StatusHeader extends StatelessWidget {
         Text(
           'Status',
           style: TextStyle(
-            fontSize: 14,
-            fontFamily: "Fustat",
+            fontSize: 13,
+            fontFamily: "Poppins",
             color: Colors.black54,
             fontWeight: FontWeight.w400,
           ),
@@ -387,40 +402,49 @@ class _StatusItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: Text(
-            time,
-            style: const TextStyle(
-              fontSize: 13,
-              fontFamily: "Fustat",
-              color: Colors.black87,
-              fontWeight: FontWeight.w400,
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Color(0xFF0000000)!.withOpacity(0.00),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.grey[200]!),
+        
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              time,
+              style: const TextStyle(
+                fontSize: 12,
+                fontFamily: "Poppins",
+                color: Colors.black54,
+                fontWeight: FontWeight.w400,
+              ),
             ),
           ),
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: isPending
-                ? const Color(0xFFFFF4E6)
-                : const Color(0xFFE8F5FF),
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Text(
-            status,
-            style: TextStyle(
-              fontSize: 13,
-              fontFamily: "Fustat",
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            decoration: BoxDecoration(
               color: isPending
-                  ? const Color(0xFFFF9800)
-                  : const Color(0xFF2196F3),
-              fontWeight: FontWeight.w500,
+                  ? const Color(0xFFFFF4E6)
+                  : const Color(0xFF5647E0)!.withOpacity(0.08),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Text(
+              status,
+              style: TextStyle(
+                fontSize: 12,
+                fontFamily: "Poppins",
+                color: isPending
+                    ? const Color(0xFFFF9800)
+                    : const Color(0xFF5647E0),
+                fontWeight: FontWeight.w400,
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -442,9 +466,10 @@ class _NotesBox extends StatelessWidget {
       child: Text(
         notes.isEmpty ? "No additional notes." : notes,
         style: TextStyle(
-          fontSize: 14,
-          fontFamily: "Fustat",
-          color: Colors.grey[700],
+          fontSize: 12,
+          fontFamily: "Poppins",
+          fontWeight: FontWeight.w400,
+          color: Colors.black,
           height: 1.5,
         ),
       ),

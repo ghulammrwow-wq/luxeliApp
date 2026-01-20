@@ -21,9 +21,18 @@ class LaundryServiceSelector extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+         const Divider(
+      color: Colors.black12,
+      thickness: 0.5,
+    ),
         const Text(
           'Select your services',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+             fontSize: 16,
+             fontFamily: 'Fustat',
+             
+             ),
         ),
         const SizedBox(height: 16),
         GridView.builder(
@@ -43,11 +52,13 @@ class LaundryServiceSelector extends StatelessWidget {
               onTap: () => uiProvider.setSelectedService(index),
               child: Container(
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                 color: selected
+      ? const Color(0xFF56C6FF).withOpacity(0.08)// light blue background (8%)
+      : const Color(0xFF0000000)!.withOpacity(0.06),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: selected
-                        ? const Color(0xFF0A3B78)
+                        ? const Color(0xFF56C6FF)
                         : const Color(0xFFEAEAEA),
                     width: selected ? 2 : 1,
                   ),
@@ -66,7 +77,12 @@ class LaundryServiceSelector extends StatelessWidget {
                           const SizedBox(height: 8),
                           Text(
                             service['label'],
-                            style: const TextStyle(fontWeight: FontWeight.w500),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12,
+                              fontFamily: 'Fustat',
+                              color: Colors.black,
+                            ),
                           ),
                         ],
                       ),
@@ -75,23 +91,23 @@ class LaundryServiceSelector extends StatelessWidget {
                       top: 8,
                       right: 8,
                       child: Container(
-                        width: 20,
-                        height: 20,
+                        width: 12,
+                        height: 12,
                         decoration: BoxDecoration(
                           color: Colors.white,
                           border: Border.all(
                             color: selected
-                                ? const Color(0xFF0A3B78)
-                                : const Color(0xFFEAEAEA),
-                            width: selected ? 2 : 1,
+                                ? const Color(0xFF56C6FF)
+                                : const Color(0xFF99A1AF),
+                            width: selected ? 1 : 1,
                           ),
                           shape: BoxShape.circle,
                         ),
                         child: selected
                             ? const Icon(
-                                Icons.check,
-                                size: 14,
-                                color: Color(0xFF0A3B78),
+                                Icons.circle,
+                                size: 8,
+                                color: Color(0xFF56C6FF),
                               )
                             : null,
                       ),

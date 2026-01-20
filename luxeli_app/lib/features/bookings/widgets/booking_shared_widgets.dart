@@ -27,7 +27,7 @@ class BookingBottomSheetHeader extends StatelessWidget {
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   fontFamily: "Poppins",
-                  color: Color(0xFF111111),
+                  color: Colors.black,
                 ),
               ),
               const Spacer(),
@@ -41,7 +41,7 @@ class BookingBottomSheetHeader extends StatelessWidget {
                   ),
                   child: const Icon(
                     Icons.close,
-                    size: 20,
+                    size: 18,
                     color: Color(0xFF8A9096),
                   ),
                 ),
@@ -82,7 +82,7 @@ class BookingStepIndicator extends StatelessWidget {
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
                   fontFamily: "Fustat",
-                  color: Color(0xFF333333),
+                  color: Colors.black,
                 ),
               ),
               const SizedBox(height: 4),
@@ -104,8 +104,8 @@ class BookingStepIndicator extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             SizedBox(
-              width: 54,
-              height: 54,
+              width: 50,
+              height: 50,
               child: CircularProgressIndicator(
                 value: step / 2,
                 strokeWidth: 4,

@@ -66,7 +66,7 @@ class ActivitiesScreen extends StatelessWidget {
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
                               fontFamily: "Fustat",
-                              color: Color(0xFF333333),
+                              color: Colors.black,
                             ),
                           ),
                           Container(
@@ -131,12 +131,12 @@ class ActivitiesScreen extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           const Text(
-            "No activities yet",
+            "No requests available",
             style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
               fontFamily: "Fustat",
-              color: Color(0xFF111111),
+              color: Colors.black54,
             ),
           ),
           const SizedBox(height: 8),
@@ -145,7 +145,8 @@ class ActivitiesScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 14,
               fontFamily: "Fustat",
-              color: Color(0xFF9EA3A8),
+              fontWeight: FontWeight.w400,
+              color: Colors.black54,
             ),
           ),
         ],

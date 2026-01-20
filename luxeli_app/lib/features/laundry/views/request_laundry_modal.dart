@@ -26,10 +26,11 @@ class RequestLaundryModal extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _buildHeader(context),
+              const Divider(),
               const SizedBox(height: 8),
               _buildSubtitle(),
               const SizedBox(height: 16),
-              const Divider(),
+             
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 24),
                 child: LaundryServiceSelector(),
@@ -63,7 +64,12 @@ class RequestLaundryModal extends StatelessWidget {
           const SizedBox(width: 40),
           const Text(
             'Request laundry',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              fontFamily: 'Fustat',
+              color: Colors.black,
+            ),
           ),
           IconButton(
             icon: const Icon(Icons.close),
@@ -79,7 +85,11 @@ class RequestLaundryModal extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 24),
       child: Text(
         'Choose your preferred service and let us handle the rest.',
-        style: TextStyle(color: Colors.grey),
+        style: TextStyle(color: Colors.black54,
+        fontFamily: 'Fustat',
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
+        ),
       ),
     );
   }

@@ -12,9 +12,19 @@ class LaundryScheduleSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+         const Divider(
+      color: Colors.black12,
+      thickness: 0.5,
+    ),
+   
         const Text(
           'Pick up',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          style: TextStyle(
+            fontWeight: FontWeight.w600, 
+            fontSize: 16,
+            fontFamily: 'Fustat',
+            color: Colors.black,
+          ),
         ),
         const SizedBox(height: 8),
         _buildDropdown(
@@ -43,21 +53,33 @@ class LaundryScheduleSection extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFFF8F8F8),
+        color: const Color(0xFF0000000)!.withOpacity(0.06),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFEAEAEA)),
       ),
       child: DropdownButtonHideUnderline(
+
         child: DropdownButton<String>(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          icon: const Icon(Icons.keyboard_arrow_down),
+          hint: const Text('Select'),
           value: value,
           isExpanded: true,
           items: items
               .map(
                 (e) => DropdownMenuItem(
+                  
                   value: e,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Text(e),
+                   child: Text( e,
+                  style: const TextStyle(
+                   fontSize: 14, // yahan size set karein
+                     fontFamily: 'Poppins',
+                color: Colors.black,
+                fontWeight: FontWeight.w400,
+  ),
+),
                   ),
                 ),
               )

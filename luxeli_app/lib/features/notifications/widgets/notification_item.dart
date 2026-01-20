@@ -24,8 +24,9 @@ class NotificationItem extends StatelessWidget {
                 child: Text(
                   notification.title,
                   style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: "Poppins",
                     color: Colors.black,
                   ),
                 ),
@@ -45,16 +46,20 @@ class NotificationItem extends StatelessWidget {
           Text(
             notification.description,
             style: const TextStyle(
-              fontSize: 15,
-              color: Color(0xFF7F8C8D),
+              fontSize: 13,
+              fontWeight: FontWeight.w300,
+              fontFamily: "Poppins",
+              color: Colors.black54,
             ),
           ),
           const SizedBox(height: 5),
           Text(
             notification.timeAgo,
             style: const TextStyle(
-              fontSize: 13,
-              color: Color(0xFFBDC3C7), 
+              fontSize: 11,
+              fontWeight: FontWeight.w300,
+              fontFamily: "Poppins",
+              color: Colors.black54, 
             ),
           ),
         ],

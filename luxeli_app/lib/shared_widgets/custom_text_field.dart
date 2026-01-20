@@ -38,19 +38,21 @@ class CustomTextField extends StatelessWidget {
       decoration: InputDecoration(
         labelText: label,
         labelStyle: const TextStyle(
-          fontSize: 14,
-          fontFamily: "Fustat",
-          color: Color(0xFF9EA3A8),
+          fontSize: 11,
+          fontFamily: "Font family/font-family-body",
+          fontWeight: FontWeight.w500,
+          color: Colors.black54,
         ),
         hintText: hintText,
         hintStyle: const TextStyle(
           fontSize: 14,
-          fontFamily: "Fustat",
-          color: Color(0xFF9EA3A8),
+          fontFamily: "Poppins",
+          fontWeight: FontWeight.w400,
+          color: Colors.black54,
         ),
         suffixIcon: suffixIcon,
         filled: true,
-        fillColor: const Color(0xFFF6F7F8),
+        fillColor: const Color(0xFF0000000F)!.withOpacity(0.02),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 14,
@@ -58,6 +60,7 @@ class CustomTextField extends StatelessWidget {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
+          
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),

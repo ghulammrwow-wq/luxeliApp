@@ -125,10 +125,10 @@ class BookingProvider extends ChangeNotifier {
               'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&w=800',
           serviceDescription:
               'Relax and rejuvenate with our signature massage.',
-          price: 85.0,
+          price: 20.0,
           bookingDate: DateTime(2025, 8, 20),
           timeSlot: '10:00 AM',
-          customerNotes: 'Please use unscented oils.',
+          customerNotes: 'Qorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit int',
           status: 'Confirmed',
           category: 'Spa',
           createdAt: DateTime.now(),

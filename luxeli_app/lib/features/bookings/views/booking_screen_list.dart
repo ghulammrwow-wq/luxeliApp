@@ -32,7 +32,7 @@ class BookingScreenList extends StatelessWidget {
             ServiceHeader(
               backTitle: "Bookings",
               title: "Booking service",
-              description: "Book your favorite services for a perfect stay.",
+              description: "Discover and book hotel services and experiences.",
               imagePath: AppImages.bookingHeader,
               onBack: () {
                 Navigator.of(context).pop();
@@ -64,7 +64,7 @@ class BookingScreenList extends StatelessWidget {
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
                               fontFamily: "Fustat",
-                              color: Color(0xFF333333),
+                              color: Colors.black,
                             ),
                           ),
                           Container(
@@ -131,9 +131,10 @@ class BookingScreenList extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           const Text(
-            'No booking requests available',
+            'No requests available',
             style: TextStyle(
-              fontSize: 16,
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
               color: Color(0xFF9E9E9E),
               fontFamily: "Fustat",
             ),

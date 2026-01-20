@@ -59,7 +59,7 @@ class CustomButton extends StatelessWidget {
                   buttonLabel,
                   style: TextStyle(
                     fontFamily: "Fustat",
-                    fontSize: fontSize,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: textColor,
                     letterSpacing: 0.5,

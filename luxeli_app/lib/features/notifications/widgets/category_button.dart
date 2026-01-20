@@ -36,8 +36,9 @@ class CategoryButton extends StatelessWidget {
           text,
           style: TextStyle(
             color: isSelected ? const Color(0xFF2C3E50) : const Color(0xFF7F8C8D),
-            fontSize: 15,
-            fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+            fontSize: 14,
+            fontWeight: isSelected ? FontWeight.w500 : FontWeight.w500,
+            fontFamily: "Fustat",
           ),
         ),
       ),

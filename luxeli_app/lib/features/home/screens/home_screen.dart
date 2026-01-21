@@ -46,7 +46,7 @@ class HomeScreen extends StatelessWidget {
                       children: [
                         TextSpan(
                           text: guestName != null ? 'Welcome, ' : 'Welcome to ',
-                          style: TextStyle(color: Colors.grey.shade300),
+                          style: TextStyle(color: Colors.grey.shade500),
                         ),
                         TextSpan(
                           text: guestName ?? 'Château Meridian',

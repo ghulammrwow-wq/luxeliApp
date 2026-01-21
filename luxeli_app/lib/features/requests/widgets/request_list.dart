@@ -21,10 +21,15 @@ class RequestList extends StatelessWidget {
                 'Today',
                 style: TextStyle(
                   fontFamily: 'Fustat',
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.black54,
                 ),
+              ),
+              const SizedBox(height: 6),
+              Divider(
+                color: Colors.black12,
+                thickness: 1,
               ),
               const SizedBox(height: 12),
               ...provider.todayRequests.map((request) {
@@ -36,17 +41,22 @@ class RequestList extends StatelessWidget {
                   ),
                 );
               }),
-              const SizedBox(height: 20),
+              const SizedBox(height: 6),
             ],
             if (provider.yesterdayRequests.isNotEmpty) ...[
               const Text(
                 'Yesterday',
                 style: TextStyle(
                   fontFamily: 'Fustat',
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.black54,
                 ),
+              ),
+              const SizedBox(height: 6),
+              Divider(
+                color: Colors.black12,
+                thickness: 1,
               ),
               const SizedBox(height: 12),
               ...provider.yesterdayRequests.map((request) {

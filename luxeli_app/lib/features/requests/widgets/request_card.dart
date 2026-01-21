@@ -41,7 +41,7 @@ class RequestCard extends StatelessWidget {
                       Text(
                         request.typeText,
                         style: TextStyle(
-                          fontFamily: 'Fustat',
+                          fontFamily: 'Poppins',
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                           color: Colors.black,
@@ -51,7 +51,7 @@ class RequestCard extends StatelessWidget {
                       Text(
                         'ID : ${request.id}',
                         style: TextStyle(
-                          fontFamily: 'Fustat',
+                          fontFamily: 'Plus Jakarta Sans',
                           fontSize: 12,
                           fontWeight: FontWeight.w400,
                           color: Colors.black.withValues(alpha: 0.6),
@@ -61,17 +61,22 @@ class RequestCard extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
                     color: _getStatusBackgroundColor(),
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+      color:  _getStatusBordorColor(), // black border
+      width: 1, // border thickness
+    ),
+                    
                   ),
                   child: Text(
                     request.statusText,
                     style: TextStyle(
-                      fontFamily: 'Fustat',
+                      fontFamily: 'Poppins',
                       fontSize: 12,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w400,
                       color: _getStatusTextColor(),
                     ),
                   ),
@@ -89,7 +94,7 @@ class RequestCard extends StatelessWidget {
                         Text(
                           DateFormat('MMM').format(request.date),
                           style: TextStyle(
-                            fontFamily: 'Fustat',
+                            fontFamily: 'Plus Jakarta Sans',
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
                             color: Colors.black.withValues(alpha: 0.6),
@@ -99,8 +104,8 @@ class RequestCard extends StatelessWidget {
                         Text(
                           firstDetailKey,
                           style: TextStyle(
-                            fontFamily: 'Fustat',
-                            fontSize: 10,
+                            fontFamily: 'Plus Jakarta Sans',
+                            fontSize: 13,
                             fontWeight: FontWeight.w400,
                             color: Colors.black.withValues(alpha: 0.6),
                           ),
@@ -113,18 +118,18 @@ class RequestCard extends StatelessWidget {
                         Text(
                           DateFormat('dd').format(request.date),
                           style: TextStyle(
-                            fontFamily: 'Fustat',
+                            fontFamily: 'Plus Jakarta Sans',
                             fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.black,
+                            fontWeight: FontWeight.w400,
+                            color: Colors.black54,
                           ),
                         ),
                         SizedBox(width: 30),
                         Text(
                           'Request type',
                           style: TextStyle(
-                            fontFamily: 'Fustat',
-                            fontSize: 10,
+                            fontFamily: 'Plus Jakarta Sans',
+                            fontSize: 13,
                             fontWeight: FontWeight.w400,
                             color: Colors.black.withValues(alpha: 0.6),
                           ),
@@ -141,19 +146,19 @@ class RequestCard extends StatelessWidget {
                       Text(
                         DateFormat('dd/MM/yyyy HH:mm a').format(request.date),
                         style: TextStyle(
-                          fontFamily: 'Fustat',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: Colors.black.withValues(alpha: 0.6),
+                          fontFamily: 'Plus Jakarta Sans',
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black,
                         ),
                       ),
                       SizedBox(height: 4),
                       Text(
                         firstDetailValue,
                         style: TextStyle(
-                          fontFamily: 'Fustat',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
+                          fontFamily: 'Plus Jakarta Sans',
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
                           color: Colors.black,
                         ),
                       ),
@@ -164,7 +169,8 @@ class RequestCard extends StatelessWidget {
             ),
             SizedBox(height: 16),
             _buildActionButtons(context),
-            Divider(height: 16, thickness: 1, color: Color(0xFFE0E0E0)),
+            SizedBox(height: 8),
+            Divider(thickness: 1, color: Color(0xFFE0E0E0)),
           ],
         ),
       ),
@@ -190,9 +196,9 @@ class RequestCard extends StatelessWidget {
                 child: Text(
                   'View details',
                   style: TextStyle(
-                    fontFamily: 'Fustat',
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
+                    fontFamily: 'Poppins',
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
                     color: Colors.black,
                   ),
                 ),
@@ -217,9 +223,9 @@ class RequestCard extends StatelessWidget {
                   child: Text(
                     'Cancel request',
                     style: TextStyle(
-                      fontFamily: 'Fustat',
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                      fontFamily: 'Poppins',
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
                       color: Colors.white,
                     ),
                   ),
@@ -318,6 +324,16 @@ class RequestCard extends StatelessWidget {
         return Color(0xFFFF9500);
       case RequestStatus.completed:
         return Color(0xFF00B087);
+      case RequestStatus.cancelled:
+        return Color(0xFFEC1C2C);
+    }
+  }
+    Color _getStatusBordorColor() {
+    switch (request.status) {
+      case RequestStatus.pending:
+        return Color(0xFFD1924F40)!.withOpacity(0.2);
+      case RequestStatus.completed:
+        return Color(0xFF16A34A)!.withOpacity(0.2);
       case RequestStatus.cancelled:
         return Color(0xFFEC1C2C);
     }

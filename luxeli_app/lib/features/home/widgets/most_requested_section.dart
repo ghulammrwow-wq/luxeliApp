@@ -20,8 +20,8 @@ class MostRequestedSection extends StatelessWidget {
               'Most Requested Items',
               style: TextStyle(
                 fontFamily: 'Fustat',
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
                 color: Colors.black,
               ),
             ),
@@ -30,7 +30,7 @@ class MostRequestedSection extends StatelessWidget {
               'See what guests request the most.',
               style: TextStyle(
                 fontFamily: 'Fustat',
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: FontWeight.w400,
                 color: Colors.black.withValues(alpha: 0.6),
               ),
@@ -126,8 +126,9 @@ class MostRequestedSection extends StatelessWidget {
           style: TextStyle(
             fontFamily: 'Fustat',
             fontSize: 14,
-            fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-            color: Colors.black,
+            fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+           // color: Colors.black,
+           color: isSelected ? Colors.black : Colors.black54,
           ),
         ),
       ),

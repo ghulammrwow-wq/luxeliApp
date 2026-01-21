@@ -26,8 +26,8 @@ class LatestServicesSection extends StatelessWidget {
             'Latest Services',
             style: TextStyle(
               fontFamily: 'Fustat',
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
               color: Colors.black,
             ),
           ),
@@ -191,7 +191,7 @@ class LatestServicesSection extends StatelessWidget {
             style: const TextStyle(
               fontFamily: 'Fustat',
               fontSize: 14,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w500,
               color: Colors.black,
             ),
           ),

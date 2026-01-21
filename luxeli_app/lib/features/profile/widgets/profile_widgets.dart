@@ -51,10 +51,10 @@ class ProfileListItem extends StatelessWidget {
               child: Text(
                 title,
                 style: const TextStyle(
-                  fontSize: 15,
-                  color: Color(0xFF222222),
-                  fontWeight: FontWeight.w600,
-                  fontFamily: 'Fustat',
+                  fontSize: 13,
+                  color: Colors.black,
+                  fontWeight: FontWeight.w500,
+                  fontFamily: 'Poppins',
                 ),
               ),
             ),
@@ -62,10 +62,10 @@ class ProfileListItem extends StatelessWidget {
               Text(
                 value!,
                 style: const TextStyle(
-                  fontSize: 14,
-                  color: Color(0xFF9EA3A8),
+                  fontSize: 13,
+                  color: Colors.black54,
                   fontWeight: FontWeight.w400,
-                  fontFamily: 'Fustat',
+                  fontFamily: 'Poppins',
                 ),
               ),
           ],
@@ -106,10 +106,10 @@ class ProfileLanguageItem extends StatelessWidget {
             child: Text(
               title,
               style: const TextStyle(
-                fontSize: 15,
-                color: Color(0xFF222222),
-                fontWeight: FontWeight.w600,
-                fontFamily: 'Fustat',
+                fontSize: 13,
+                color: Colors.black,
+                fontWeight: FontWeight.w500,
+                fontFamily: 'Poppins',
               ),
             ),
           ),
@@ -125,10 +125,10 @@ class ProfileLanguageItem extends StatelessWidget {
                 ),
               ),
               style: const TextStyle(
-                fontSize: 14,
-                color: Color(0xFF9EA3A8),
+                fontSize: 13,
+                color: Colors.black54,
                 fontWeight: FontWeight.w400,
-                fontFamily: 'Fustat',
+                fontFamily: 'Poppins',
               ),
               onChanged: onChanged,
               items: <String>['English', 'Spanish', 'French', 'German']
@@ -174,10 +174,10 @@ class ProfileNotificationItem extends StatelessWidget {
             child: Text(
               title,
               style: const TextStyle(
-                fontSize: 15,
-                color: Color(0xFF222222),
-                fontWeight: FontWeight.w600,
-                fontFamily: 'Fustat',
+                fontSize: 13,
+                color: Colors.black,
+                fontWeight: FontWeight.w500,
+                fontFamily: 'Poppins',
               ),
             ),
           ),

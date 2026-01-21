@@ -170,7 +170,7 @@ class ProfileScreen extends StatelessWidget {
             'Profile',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 34,
+              fontSize: 32,
               fontWeight: FontWeight.w800,
               fontFamily: 'Fustat',
             ),
@@ -195,8 +195,8 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   CustomSvgIcon(
                     assetPath: AppSvgIcons.redLogout,
-                    width: 18,
-                    height: 18,
+                    width: 14,
+                    height: 14,
                   ),
                   SizedBox(width: 8),
                   Text(

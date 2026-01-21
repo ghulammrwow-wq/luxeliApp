@@ -10,7 +10,7 @@ class DeliveryService {
   Future<List<dynamic>> fetchDeliveryRequests(String partnerId) async {
     try {
       final endpoint =
-          '${ApiEndpoints.inRoomDeliveryRequest}?partnerId=$partnerId';
+          '${ApiEndpoints.inRoomDeliveryRequests}?partnerId=$partnerId';
       debugPrint('Fetching Delivery Requests from: $endpoint');
 
       final response = await _apiClient.get(endpoint);

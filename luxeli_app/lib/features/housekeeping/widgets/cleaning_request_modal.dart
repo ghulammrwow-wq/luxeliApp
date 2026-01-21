@@ -10,6 +10,7 @@ import 'package:luxeli_app/core/routes/app_routes.dart';
 import 'package:luxeli_app/core/constants/app_svg_icons.dart';
 import 'package:luxeli_app/shared_widgets/custom_flushbar.dart';
 import 'package:luxeli_app/shared_widgets/custom_button.dart';
+import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
 import 'dart:math';
 
 class CleaningRequestModal extends StatelessWidget {
@@ -34,15 +35,44 @@ class CleaningRequestModal extends StatelessWidget {
       '06:00 PM',
     ];
 
+    Future<void> _selectTime(BuildContext context) async {
+      final TimeOfDay? picked = await showTimePicker(
+        context: context,
+        initialTime: TimeOfDay.now(),
+      );
+      if (picked != null) {
+        final hour = picked.hourOfPeriod == 0 ? 12 : picked.hourOfPeriod;
+        final minute = picked.minute.toString().padLeft(2, '0');
+        final period = picked.period == DayPeriod.am ? 'AM' : 'PM';
+        uiProvider.setSelectedTime(
+          '${hour.toString().padLeft(2, '0')}:$minute $period',
+        );
+      }
+    }
+
+    DateTime _parseSelectedTime(String timeStr) {
+      final now = DateTime.now();
+      try {
+        final parts = timeStr.split(' ');
+        final timeParts = parts[0].split(':');
+        int hour = int.parse(timeParts[0]);
+        final minute = int.parse(timeParts[1]);
+        final isPM = parts[1].toUpperCase() == 'PM';
+
+        if (isPM && hour < 12) hour += 12;
+        if (!isPM && hour == 12) hour = 0;
+
+        return DateTime(now.year, now.month, now.day, hour, minute);
+      } catch (e) {
+        return now;
+      }
+    }
+
     void submitCleaningRequest() {
       try {
         if (uiProvider.selectedCleaningType == 'Custom') {
           Navigator.of(context).pop();
-          CustomFlushbar.showInfo(
-            context,
-            title: 'Info',
-            message: 'Navigating to Custom Cleaning Screen...',
-          );
+          RequestCleaningBottomSheet.show(context);
           return;
         }
 
@@ -53,10 +83,15 @@ class CleaningRequestModal extends StatelessWidget {
           listen: false,
         );
 
+        final selectedDateTime =
+            uiProvider.selectedCleaningType == 'Quick refresh'
+            ? DateTime.now()
+            : _parseSelectedTime(uiProvider.selectedTime);
+
         final newRequest = HousekeepingRequest(
           id: requestId,
           serviceType: uiProvider.selectedCleaningType,
-          requestTime: DateTime.now(),
+          requestTime: selectedDateTime,
           notes: 'Requested for ${uiProvider.selectedTime}',
           roomId: qrProvider.scannedRoom?.roomId,
           partnerId: qrProvider.scannedRoom?.partnerId,
@@ -126,8 +161,14 @@ class CleaningRequestModal extends StatelessWidget {
             const SizedBox(height: 12),
             _buildTypeSelection(context, uiProvider),
             const SizedBox(height: 16),
-            if (uiProvider.selectedCleaningType == 'Full room')
-              _buildTimeSelection(uiProvider, availableTimes),
+            if (uiProvider.selectedCleaningType == 'Full room' ||
+                uiProvider.selectedCleaningType == 'Quick refresh')
+              _buildTimeSelection(
+                context,
+                uiProvider,
+                availableTimes,
+                _selectTime,
+              ),
             const SizedBox(height: 24),
             CustomButton(
               label: 'Confirm',
@@ -208,20 +249,29 @@ class CleaningRequestModal extends StatelessWidget {
   }
 
   Widget _buildTimeSelection(
+    BuildContext context,
     HousekeepingUIProvider uiProvider,
     List<String> times,
+    Function(BuildContext) onSelectTime,
   ) {
     return Column(
       children: [
         Row(
           children: [
-            const Icon(Icons.access_time, color: Color(0xFF757575)),
+            GestureDetector(
+              onTap: () => onSelectTime(context),
+              child: const CustomSvgIcon(
+                assetPath: AppSvgIcons.blackClock,
+                height: 24,
+                width: 24,
+              ),
+            ),
             const SizedBox(width: 8),
             _buildTimeDisplay(uiProvider.selectedTime),
             const SizedBox(width: 12),
             const Icon(Icons.arrow_forward, color: Color(0xFF757575)),
             const SizedBox(width: 12),
-            _buildTimeDisplay('09:30 AM'),
+            _buildTimeDisplay('Add custom'),
           ],
         ),
         const SizedBox(height: 16),

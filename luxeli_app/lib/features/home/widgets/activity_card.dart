@@ -44,7 +44,7 @@ class ActivityCard extends StatelessWidget {
               Text(
                 label,
                 style: TextStyle(
-                  fontFamily: 'Fustat',
+                  fontFamily: 'Poppins',
                   fontSize: 10,
                   fontWeight: FontWeight.w300,
                   color: Colors.black.withValues(alpha: 0.6),
@@ -56,9 +56,9 @@ class ActivityCard extends StatelessWidget {
                 Text(
                   sublabel!,
                   style: TextStyle(
-                    fontFamily: 'Fustat',
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
+                    fontFamily: 'Poppins',
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
                     color: Colors.black,
                   ),
                 ),
@@ -93,9 +93,9 @@ class ActivityCard extends StatelessWidget {
             emptyMessage!,
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Fustat',
+              fontFamily: 'Poppins',
               fontSize: 10,
-              fontWeight: FontWeight.w400,
+              fontWeight: FontWeight.w300,
               color: Colors.black.withValues(alpha: 0.6),
               height: 1.4,
             ),

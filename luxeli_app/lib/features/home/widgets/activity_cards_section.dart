@@ -30,7 +30,7 @@ class ActivityCardsSection extends StatelessWidget {
                           Text(
                             provider.todayActivity.title ?? '',
                             style: const TextStyle(
-                              fontFamily: 'Fustat',
+                              fontFamily: 'Poppins',
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: Colors.black,
@@ -42,9 +42,9 @@ class ActivityCardsSection extends StatelessWidget {
                           Text(
                             provider.todayActivity.subtitle ?? '',
                             style: const TextStyle(
-                              fontFamily: 'Fustat',
+                              fontFamily: 'Poppins',
                               fontSize: 12,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w700,
                               color: Colors.black,
                             ),
                             overflow: TextOverflow.ellipsis,
@@ -73,9 +73,9 @@ class ActivityCardsSection extends StatelessWidget {
                             child: Text(
                               provider.nextCleaning.time ?? '',
                               style: const TextStyle(
-                                fontFamily: 'Fustat',
-                                fontSize: 20,
-                                fontWeight: FontWeight.w700,
+                                fontFamily: 'Poppins',
+                                fontSize: 15.45,
+                                fontWeight: FontWeight.w600,
                                 color: Colors.black,
                               ),
                               overflow: TextOverflow.ellipsis,
@@ -85,9 +85,9 @@ class ActivityCardsSection extends StatelessWidget {
                           Text(
                             'Hours',
                             style: TextStyle(
-                              fontFamily: 'Fustat',
-                              fontSize: 10,
-                              fontWeight: FontWeight.w400,
+                              fontFamily: 'Poppins',
+                              fontSize: 11,
+                              fontWeight: FontWeight.w300,
                               color: Colors.black.withValues(alpha: 0.6),
                             ),
                           ),
@@ -114,26 +114,37 @@ class ActivityCardsSection extends StatelessWidget {
                           Text(
                             provider.foodOrder.status ?? '',
                             style: const TextStyle(
-                              fontFamily: 'Fustat',
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.black,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            '${provider.foodOrder.itemCount ?? 0} Items',
-                            style: const TextStyle(
-                              fontFamily: 'Fustat',
-                              fontSize: 14,
+                              fontFamily: 'Poppins',
+                              fontSize: 11,
                               fontWeight: FontWeight.w500,
                               color: Colors.black,
                             ),
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,
                           ),
+                          const SizedBox(height: 2),
+                          Row(
+  children: [
+    Text(
+      '${provider.foodOrder.itemCount ?? 0}',
+      style: const TextStyle(
+        fontFamily: 'Poppins',
+        fontSize: 15.45,  // Large number
+        fontWeight: FontWeight.w600,
+        color: Colors.black,
+      ),
+    ),
+    Text(
+      ' Items',
+      style: const TextStyle(
+        fontFamily: 'Poppins',
+        fontSize: 11,      // Smaller text
+        fontWeight: FontWeight.w300,
+        color: Colors.black54,
+      ),
+    ),
+  ],
+),
                         ],
                       ),
               ),

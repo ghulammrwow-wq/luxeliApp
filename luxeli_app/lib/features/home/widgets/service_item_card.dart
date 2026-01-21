@@ -49,7 +49,7 @@ class ServiceItemCard extends StatelessWidget {
                     item.isFree ? '0\$' : '${item.price}\$',
                     style: TextStyle(
                       fontFamily: 'Fustat',
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: Colors.white,
                     ),
@@ -78,7 +78,7 @@ class ServiceItemCard extends StatelessWidget {
                     item.description,
                     style: TextStyle(
                       fontFamily: 'Fustat',
-                      fontSize: 12,
+                      fontSize: 11,
                       fontWeight: FontWeight.w400,
                       color: Colors.black.withValues(alpha: 0.6),
                     ),
@@ -102,7 +102,7 @@ class ServiceItemCard extends StatelessWidget {
                           'Request',
                           style: TextStyle(
                             fontFamily: 'Fustat',
-                            fontSize: 14,
+                            fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
                           ),

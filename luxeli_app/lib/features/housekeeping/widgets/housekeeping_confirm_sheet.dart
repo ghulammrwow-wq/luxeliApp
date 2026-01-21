@@ -451,6 +451,7 @@ class HousekeepingConfirmSheet extends StatelessWidget {
 
     // Map existing UI fields to new API structure
     final Map<String, dynamic> requestPayload = {
+      'type': 'item needed', // Added for backend compatibility
       'items': itemsPayload,
       'deliveryDetails': {
         'address': '$roomNameVal ($deliveryMethod)',

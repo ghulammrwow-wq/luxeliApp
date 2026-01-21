@@ -220,22 +220,10 @@ class ServiceScreen extends StatelessWidget {
                 isScrollControlled: true,
                 builder: (context) => const AddRequestOptionsModal(),
               );
-            } else if (lower.contains('delivery')) {
-              // Open items sheet for delivery
-              showModalBottomSheet(
-                context: context,
-                backgroundColor: Colors.transparent,
-                isScrollControlled: true,
-                builder: (context) => ItemsNeededSheet(serviceTitle: title),
-              );
-            } else if (lower.contains('laundry')) {
-              // For laundry, reuse items sheet or open laundry flow
-              showModalBottomSheet(
-                context: context,
-                backgroundColor: Colors.transparent,
-                isScrollControlled: true,
-                builder: (context) => ItemsNeededSheet(serviceTitle: title),
-              );
+            } else if (lower.contains('delivery') ||
+                lower.contains('laundry')) {
+              // Open items sheet using the helper for proper initialization
+              ItemsNeededSheet.show(context, title);
             } else {
               // Default to housekeeping options modal
               showModalBottomSheet(

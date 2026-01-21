@@ -15,6 +15,9 @@ class ApiClient {
     _authToken = token;
   }
 
+  /// Get current auth token
+  String? getAuthToken() => _authToken;
+
   /// Clear authentication token
   void clearAuthToken() {
     _authToken = null;
@@ -30,6 +33,9 @@ class ApiClient {
     if (_authToken != null) {
       headers['Authorization'] = 'Bearer $_authToken';
     }
+
+    // Add partner_id if provided in additionalHeaders or if we want to force it
+    // Some backends expect it in headers
 
     if (additionalHeaders != null) {
       headers.addAll(additionalHeaders);
@@ -52,13 +58,17 @@ class ApiClient {
     Map<String, String>? headers,
   }) async {
     try {
-      final url = Uri.parse(_buildUrl(endpoint));
-      debugPrint('GET Request: $url');
-
-      final response = await http.get(
-        url,
-        headers: _getHeaders(additionalHeaders: headers),
+      debugPrint(
+        'ApiClient: Fetching with stored token (relying on JWT for IDs)',
       );
+
+      final url = Uri.parse(_buildUrl(endpoint));
+      final requestHeaders = _getHeaders(additionalHeaders: headers);
+
+      debugPrint('GET Request: $url');
+      debugPrint('GET Headers: $requestHeaders');
+
+      final response = await http.get(url, headers: requestHeaders);
 
       return _handleResponse(response);
     } catch (e) {
@@ -78,12 +88,17 @@ class ApiClient {
     Map<String, String>? headers,
   }) async {
     try {
+      debugPrint('ApiClient: POST relying on JWT for IDs');
       final url = Uri.parse(_buildUrl(endpoint));
+      final requestHeaders = _getHeaders(additionalHeaders: headers);
+
       debugPrint('POST Request: $url');
+      debugPrint('POST Headers: $requestHeaders');
+      debugPrint('POST Body: ${body != null ? jsonEncode(body) : "null"}');
 
       final response = await http.post(
         url,
-        headers: _getHeaders(additionalHeaders: headers),
+        headers: requestHeaders,
         body: body != null ? jsonEncode(body) : null,
       );
 

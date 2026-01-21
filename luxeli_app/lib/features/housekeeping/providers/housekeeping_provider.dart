@@ -1,18 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
-import 'package:dio/dio.dart';
 import 'package:luxeli_app/core/constants/api_endpoints.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/services/api_client.dart';
+import '../../../core/constants/app_config.dart';
+import 'package:luxeli_app/features/housekeeping/services/housekeeping_service.dart';
 
 class HousekeepingProvider with ChangeNotifier {
   final List<HousekeepingRequest> _requests = [];
-  final Dio _dio = Dio();
+  late final ApiClient _apiClient;
+  late final HousekeepingServiceFactory _serviceFactory;
   bool _isLoading = false;
   String? _error;
   bool _isInitialized = false;
-  String? _accessToken;
 
   String? _filterStatus;
   DateTime? _filterDate;
+
+  HousekeepingProvider(AppConfig config) : _apiClient = ApiClient(config) {
+    _serviceFactory = HousekeepingServiceFactory(_apiClient);
+  }
 
   // Getters
   List<HousekeepingRequest> get requests => _requests;
@@ -23,7 +30,9 @@ class HousekeepingProvider with ChangeNotifier {
   DateTime? get filterDate => _filterDate;
 
   void setAccessToken(String? token) {
-    _accessToken = token;
+    if (token != null) {
+      _apiClient.setAuthToken(token);
+    }
   }
 
   void resetInitialization() {
@@ -31,155 +40,38 @@ class HousekeepingProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> fetchRequests({
-    String? roomId,
-    String? partnerId,
-    bool forceRefresh = false,
-  }) async {
-    if (_isInitialized && _error == null && !forceRefresh) return;
-
-    // Do not set isLoading to true if it's a forced refresh after an action
-    // to avoid flickering or if we want to show a specific loading state elsewhere.
-    // However, if called directly, we might want to show loading.
-    // For this flow, we control isLoading in the wrapper method (addItemsNeededRequest),
-    // so we can optimistically keep it true there or let this method handle it.
-    // A safe approach for general usage:
-    if (!forceRefresh) {
-      _isLoading = true;
-      notifyListeners();
-    }
-    // If forceRefresh is true, we assume the caller is handling valid "loading" UI
-    // or we are just silently updating. But since this is a provider pattern,
-    // let's stick to standard behavior unless we want silent update.
-    // Let's keep it simple: always loading state update unless strictly needed otherwise.
-    // Actually, for "Send Request" flow, the UI shows a loader based on provider.isLoading.
-    // So we should be careful not to toggle it off prematurely.
-
-    // Better approach:
-    // If forceRefresh, we might already be "loading".
-    // Let's just set error null.
-    _error = null;
-    // We only notify if we are changing state start.
-    if (!_isLoading) {
-      _isLoading = true;
-      notifyListeners();
-    }
-
-    try {
-      final headers = _accessToken != null
-          ? {'Authorization': 'Bearer $_accessToken'}
-          : null;
-
-      // 1. Fetch Existing Housekeeping Requests
-      final response1 = await _dio.get(
-        ApiEndpoints.housekeepingRequests,
-        queryParameters: {
-          if (roomId != null) 'roomId': roomId,
-          if (partnerId != null) 'partnerId': partnerId,
-        },
-        options: Options(headers: headers),
-      );
-
-      // 2. Fetch New Items Needed Requests
-      final response2 = await _dio.get(
-        ApiEndpoints.requestsManagement,
-        queryParameters: {if (partnerId != null) 'partnerId': partnerId},
-        options: Options(headers: headers),
-      );
-
-      _requests.clear();
-
-      // Process Response 1
-      if (response1.statusCode == 200) {
-        final List<dynamic> data = response1.data['data'] ?? [];
-        _requests.addAll(
-          data.map((json) => HousekeepingRequest.fromJson(json)).toList(),
-        );
-      }
-
-      // Process Response 2 (New API)
-      if (response2.statusCode == 200) {
-        final data = response2.data;
-        List<dynamic> itemsData = [];
-        if (data is Map && data['requests'] is List) {
-          itemsData = data['requests'];
-        } else if (data['data'] is List) {
-          // Handle potential nested structure
-          itemsData = data['data'];
-        }
-
-        final newRequests = itemsData.map((json) {
-          // Adapt new API structure to HousekeepingRequest model
-          // Map 'deliveryDetails' to 'notes' string for display
-          String detailsStr = '';
-          if (json['deliveryDetails'] != null) {
-            final dd = json['deliveryDetails'];
-            detailsStr =
-                'Delivery: ${dd['address'] ?? ''}, ${dd['preferredTime'] ?? ''}';
-          }
-
-          return HousekeepingRequest(
-            id: json['_id'] ?? '',
-            serviceType: 'Items needed', // Distinct type
-            requestTime: json['createdAt'] != null
-                ? DateTime.parse(json['createdAt'])
-                : DateTime.now(),
-            status: json['status'] ?? 'pending',
-            notes: detailsStr.isNotEmpty
-                ? detailsStr
-                : (json['description'] ?? ''),
-            // You might need to map items if HousekeepingRequest supports it generically
-            // HousekeepingRequest constructor has 'items', map it:
-            items: json['items'] != null
-                ? {
-                    for (var item in json['items'])
-                      item['id'] ?? item['_id'] ?? 'unknown':
-                          item['quantity'] ?? 1,
-                  }
-                : null,
-          );
-        }).toList();
-
-        _requests.addAll(newRequests);
-      }
-
-      // Sort merged list by date (newest first)
-      _requests.sort((a, b) => b.requestTime.compareTo(a.requestTime));
-
-      _isInitialized = true;
-    } catch (e) {
-      _error = e.toString();
-    } finally {
-      // Always stop loading
-      _isLoading = false;
-      notifyListeners();
-    }
-  }
-
   Future<void> addRequest(HousekeepingRequest request) async {
     _isLoading = true;
     notifyListeners();
-
     try {
-      final response = await _dio.post(
-        ApiEndpoints.housekeepingRequests,
-        data: request.toJson(),
-        options: Options(
-          headers: _accessToken != null
-              ? {'Authorization': 'Bearer $_accessToken'}
-              : null,
-        ),
-      );
+      final type = request.serviceType.toLowerCase();
 
-      if (response.statusCode == 201 || response.statusCode == 200) {
-        _requests.insert(0, request); // Optimistic update
+      ApiResponse resp;
+      if (type == 'laundry') {
+        resp = await _apiClient.post(
+          ApiEndpoints.laundryRequests,
+          body: request.toJson(),
+        );
+      } else if (type == 'special' || type == 'customized') {
+        resp = await _apiClient.post(
+          ApiEndpoints.customizedServiceRequests,
+          body: request.toJson(),
+        );
+      } else if (type == 'items needed') {
+        resp = await _apiClient.post(
+          ApiEndpoints.requestsManagement,
+          body: request.toJson(),
+        );
       } else {
-        throw Exception('Failed to add request');
+        // Use the new service layer for cleaning requests
+        final service = _serviceFactory.getService(request.serviceType);
+        resp = await service.sendRequest(request.toJson());
       }
+
+      if (!resp.success) throw Exception(resp.error ?? 'Failed to add request');
+      await fetchRequests(forceRefresh: true);
     } catch (e) {
       _error = e.toString();
-      _isLoading = false;
-      notifyListeners();
       rethrow;
     } finally {
       _isLoading = false;
@@ -191,40 +83,143 @@ class HousekeepingProvider with ChangeNotifier {
     _isLoading = true;
     _error = null;
     notifyListeners();
-
     try {
-      final response = await _dio.post(
+      final resp = await _apiClient.post(
         ApiEndpoints.requestsManagement,
-        data: payload,
-        options: Options(
-          headers: _accessToken != null
-              ? {'Authorization': 'Bearer $_accessToken'}
-              : null,
-        ),
+        body: payload,
       );
-
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        // Fetch to refresh properly since structure is complex to map optimistically without response ID.
-        // pass forceRefresh: true to ensure it actually hits the API.
-        await fetchRequests(forceRefresh: true);
-      } else {
-        throw Exception('Failed to add items request: ${response.data}');
-      }
+      if (!resp.success)
+        throw Exception(resp.error ?? 'Failed to add items request');
+      await fetchRequests(forceRefresh: true);
     } catch (e) {
       _error = e.toString();
+      rethrow;
+    } finally {
       _isLoading = false;
       notifyListeners();
-      rethrow;
     }
-    // No finally block here because fetchRequests handles isLoading=false in its finally block.
-    // If we add one here, we might double-notify or conflict.
-    // However, if fetchRequests throws, we need to ensure isLoading is false.
-    // Actually, fetchRequests wraps in try-catch-finally, so it shouldn't throw out unless we rethrow inside it (we don't catch inside fetchRequests? oh we do).
-    // Wait, fetchRequests catches its own errors.
-    // But if fetchRequests fails, we still want the UI to know "add request" succeeded?
-    // Ideally, addRequest success is what matters. Refreshing list failure is secondary.
-    // But if fetchRequests catches errors, this function finishes normally.
-    // So the UI sees isLoading false.
+  }
+
+  Future<void> fetchRequests({
+    String? roomId,
+    String? partnerId,
+    bool forceRefresh = false,
+  }) async {
+    if (_isInitialized && _error == null && !forceRefresh) return;
+
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('auth_token');
+    if (token != null) {
+      _apiClient.setAuthToken(token);
+    }
+
+    _isLoading = true;
+    _error = null;
+    notifyListeners();
+
+    _requests.clear();
+
+    try {
+      // 1. My Housekeeping Requests
+      final resp1 = await _apiClient.get(ApiEndpoints.myHousekeepingRequests);
+      if (resp1.success && resp1.data != null) {
+        final data = resp1.data;
+        List<dynamic> list = [];
+        if (data is Map) {
+          if (data['data'] is Map && data['data']['requests'] is List) {
+            list = data['data']['requests'];
+          } else if (data['data'] is List) {
+            list = data['data'];
+          } else {
+            list = data['requests'] ?? [];
+          }
+        } else if (data is List) {
+          list = data;
+        }
+        _requests.addAll(
+          list.map((json) => HousekeepingRequest.fromJson(json)),
+        );
+      }
+
+      // 2. Items needed (Requests Management)
+      final resp2 = await _apiClient.get(ApiEndpoints.requestsManagement);
+      if (resp2.success && resp2.data != null) {
+        final data = resp2.data;
+        List<dynamic> itemsData = [];
+        if (data is Map) {
+          if (data['data'] is Map) {
+            itemsData = data['data']['requests'] ?? data['data']['data'] ?? [];
+          } else if (data['requests'] is List) {
+            itemsData = data['requests'];
+          } else if (data['data'] is List) {
+            itemsData = data['data'];
+          }
+        } else if (data is List) {
+          itemsData = data;
+        }
+
+        final newRequests = itemsData.map((json) {
+          String detailsStr = '';
+          if (json['deliveryDetails'] != null) {
+            final dd = json['deliveryDetails'];
+            detailsStr =
+                'Delivery: ${dd['address'] ?? ''}, ${dd['preferredTime'] ?? ''}';
+          }
+
+          return HousekeepingRequest(
+            id: json['_id'] ?? '',
+            serviceType: 'Items needed',
+            requestTime: json['createdAt'] != null
+                ? DateTime.parse(json['createdAt'])
+                : DateTime.now(),
+            status: json['status'] ?? 'pending',
+            notes: detailsStr.isNotEmpty
+                ? detailsStr
+                : (json['description'] ?? ''),
+            items: json['items'] != null
+                ? {
+                    for (var item in json['items'])
+                      item['id'] ?? item['_id'] ?? 'unknown':
+                          item['quantity'] ?? 1,
+                  }
+                : null,
+          );
+        }).toList();
+        _requests.addAll(newRequests);
+      }
+
+      // 3 & 4. Laundry & Customized
+      final endpoints = [
+        ApiEndpoints.laundryRequests,
+        ApiEndpoints.customizedServiceRequests,
+      ];
+      for (var ep in endpoints) {
+        final resp = await _apiClient.get(ep);
+        if (resp.success && resp.data != null) {
+          final data = resp.data;
+          List<dynamic> list = [];
+          if (data is Map) {
+            list = data['data'] is List
+                ? data['data']
+                : (data['requests'] ??
+                      (data['data'] is Map ? data['data']['requests'] : []));
+          } else if (data is List) {
+            list = data;
+          }
+          _requests.addAll(
+            list.map((json) => HousekeepingRequest.fromJson(json)),
+          );
+        }
+      }
+
+      _requests.sort((a, b) => b.requestTime.compareTo(a.requestTime));
+      _isInitialized = true;
+    } catch (e) {
+      _error = e.toString();
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 
   Future<void> updateRequestStatus(
@@ -235,30 +230,17 @@ class HousekeepingProvider with ChangeNotifier {
     notifyListeners();
 
     try {
-      final headers = _accessToken != null
-          ? {'Authorization': 'Bearer $_accessToken'}
-          : null;
-
       if (request.serviceType == 'Items needed') {
-        // Use New API
         final endpoint =
             '${ApiEndpoints.requestsManagement}/${request.id}/status';
-        final response = await _dio.patch(
-          endpoint,
-          data: {'status': status},
-          options: Options(headers: headers),
-        );
-
-        if (response.statusCode != 200) {
-          throw Exception('Failed to update status');
-        }
+        final resp = await _apiClient.patch(endpoint, body: {'status': status});
+        if (!resp.success)
+          throw Exception(resp.error ?? 'Failed to update status');
       } else {
-        // Use Legacy API (Assuming standard REST or ignoring if not implemented)
-        // For now, just throwing/skipping if legacy doesn't support it, but implementing for target flow
+        // Handle other request status updates if needed
       }
 
-      // Refresh list to show new status
-      await fetchRequests();
+      await fetchRequests(forceRefresh: true);
     } catch (e) {
       _error = e.toString();
       rethrow;

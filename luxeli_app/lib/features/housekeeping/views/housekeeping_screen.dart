@@ -9,6 +9,7 @@ import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider
 import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_list.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/add_request_options_modal.dart';
 import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
+import 'package:luxeli_app/features/housekeeping/providers/items_needed_provider.dart';
 
 import 'package:luxeli_app/core/constants/app_images.dart';
 
@@ -24,6 +25,19 @@ class HousekeepingScreen extends StatelessWidget {
     if (!housekeepingProvider.isInitialized &&
         !housekeepingProvider.isLoading) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
+        // Sync with ItemsNeededProvider as well
+        final itemsNeededProvider = Provider.of<ItemsNeededProvider>(
+          context,
+          listen: false,
+        );
+        if (qrProvider.roomToken != null) {
+          housekeepingProvider.setAccessToken(qrProvider.roomToken);
+          itemsNeededProvider.setAccessToken(qrProvider.roomToken);
+        }
+        if (qrProvider.scannedRoom?.partnerId != null) {
+          itemsNeededProvider.setPartnerId(qrProvider.scannedRoom?.partnerId);
+        }
+
         housekeepingProvider.fetchRequests(
           roomId: qrProvider.scannedRoom?.roomId,
           partnerId: qrProvider.scannedRoom?.partnerId,

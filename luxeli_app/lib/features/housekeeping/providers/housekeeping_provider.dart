@@ -16,6 +16,8 @@ class HousekeepingProvider with ChangeNotifier {
 
   String? _filterStatus;
   DateTime? _filterDate;
+  bool _isRequestInfoExpanded = true;
+  bool _isServiceDetailsExpanded = true;
 
   HousekeepingProvider(AppConfig config) : _apiClient = ApiClient(config) {
     _serviceFactory = HousekeepingServiceFactory(_apiClient);
@@ -28,6 +30,8 @@ class HousekeepingProvider with ChangeNotifier {
   bool get isInitialized => _isInitialized;
   String? get filterStatus => _filterStatus;
   DateTime? get filterDate => _filterDate;
+  bool get isRequestInfoExpanded => _isRequestInfoExpanded;
+  bool get isServiceDetailsExpanded => _isServiceDetailsExpanded;
 
   void setAccessToken(String? token) {
     if (token != null) {
@@ -259,6 +263,16 @@ class HousekeepingProvider with ChangeNotifier {
   void clearFilters() {
     _filterStatus = null;
     _filterDate = null;
+    notifyListeners();
+  }
+
+  void toggleRequestInfo() {
+    _isRequestInfoExpanded = !_isRequestInfoExpanded;
+    notifyListeners();
+  }
+
+  void toggleServiceDetails() {
+    _isServiceDetailsExpanded = !_isServiceDetailsExpanded;
     notifyListeners();
   }
 }

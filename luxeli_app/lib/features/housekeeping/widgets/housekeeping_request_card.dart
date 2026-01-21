@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
+import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_detail_view.dart';
 
 class HousekeepingRequestCard extends StatelessWidget {
   final HousekeepingRequest request;
@@ -77,52 +78,8 @@ class HousekeepingRequestCard extends StatelessWidget {
             Expanded(
               child: OutlinedButton(
                 onPressed: () {
-                  // View Details Dialog
-                  showDialog(
-                    context: context,
-                    builder: (ctx) => AlertDialog(
-                      title: Text('Request #${request.id.substring(0, 5)}'),
-                      content: SingleChildScrollView(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              'Status: ${request.status}',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            if (request.items != null) ...[
-                              const Text(
-                                'Items:',
-                                style: TextStyle(fontWeight: FontWeight.bold),
-                              ),
-                              ...request.items!.entries.map(
-                                (e) => Text('- ${e.key}: x${e.value}'),
-                              ),
-                              const SizedBox(height: 10),
-                            ],
-                            if (request.notes != null &&
-                                request.notes!.isNotEmpty) ...[
-                              const Text(
-                                'Details:',
-                                style: TextStyle(fontWeight: FontWeight.bold),
-                              ),
-                              Text(request.notes!),
-                            ],
-                          ],
-                        ),
-                      ),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(ctx),
-                          child: const Text('Close'),
-                        ),
-                      ],
-                    ),
-                  );
+                  // View Details - Open full screen detail view
+                  HousekeepingDetailView.show(context, request);
                 },
                 style: OutlinedButton.styleFrom(
                   foregroundColor: const Color(0xFF333333),

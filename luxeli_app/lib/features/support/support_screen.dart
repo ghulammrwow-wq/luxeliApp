@@ -39,15 +39,16 @@ class SupportScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             alignment: Alignment.center,
-            child: Icon(icon, size: 20, color: const Color(0xFF4C5054)),
+            child: Icon(icon, size: 18, color: const Color(0xFF4C5054)),
           ),
           Expanded(
             child: Text(
               text,
               style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: Colors.black87,
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                fontFamily:  'Fustat',
+                color: Colors.black,
               ),
             ),
           ),
@@ -60,7 +61,7 @@ class SupportScreen extends StatelessWidget {
             ),
             child: const Text(
               'Copy',
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w400, fontFamily: 'Fustat', color: Colors.black54,),
             ),
           ),
         ],
@@ -114,8 +115,9 @@ class SupportScreen extends StatelessWidget {
                             child: Text(
                               'Support',
                               style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w800,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                fontFamily: 'Fustat',
                                 color: Colors.black,
                               ),
                             ),

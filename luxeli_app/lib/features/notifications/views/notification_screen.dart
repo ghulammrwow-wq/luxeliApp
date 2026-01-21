@@ -5,7 +5,6 @@ import 'package:luxeli_app/features/notifications/widgets/notification_item.dart
 import 'package:provider/provider.dart';
 import '../models/notification_model.dart';
 
-
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
 
@@ -28,14 +27,20 @@ class NotificationsScreen extends StatelessWidget {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF000000)!.withOpacity(0.02),
+                      color: const Color(0xFF000000).withOpacity(0.02),
                       shape: BoxShape.circle,
-                      border: Border.all(color: const Color(0xFFE0E0E0), width: 1),
+                      border: Border.all(
+                        color: const Color(0xFFE0E0E0),
+                        width: 1,
+                      ),
                     ),
                     child: IconButton(
-                      icon: const Icon(Icons.arrow_back, color: Colors.black, size: 20),
-                      onPressed: () {
-                      },
+                      icon: const Icon(
+                        Icons.arrow_back,
+                        color: Colors.black,
+                        size: 20,
+                      ),
+                      onPressed: () {},
                     ),
                   ),
                   GestureDetector(
@@ -49,7 +54,6 @@ class NotificationsScreen extends StatelessWidget {
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                         fontFamily: 'Fustat',
-                        
                       ),
                     ),
                   ),
@@ -103,7 +107,8 @@ class NotificationsScreen extends StatelessWidget {
                 padding: EdgeInsets.zero, // Remove default padding
                 itemCount: notificationsProvider.notifications.length,
                 itemBuilder: (context, index) {
-                  final notification = notificationsProvider.notifications[index];
+                  final notification =
+                      notificationsProvider.notifications[index];
                   return NotificationItem(notification: notification);
                 },
                 separatorBuilder: (context, index) => const Divider(

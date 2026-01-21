@@ -13,7 +13,7 @@ class HousekeepingItemsProvider with ChangeNotifier {
   TimeOfDay _startTime = const TimeOfDay(hour: 15, minute: 0);
   TimeOfDay _endTime = const TimeOfDay(hour: 15, minute: 30);
 
-  List<String> _categories = [
+  final List<String> _categories = [
     "All",
     "Bathroom",
     "Bedroom",

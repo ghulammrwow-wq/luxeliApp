@@ -174,11 +174,9 @@ class QRScannerProvider extends ChangeNotifier {
       final responseData = _qrScanResult?.additionalData;
 
       // Fix: Only use token from QR additional data if we haven't already authenticated via API
-      if (_roomToken == null) {
-        _roomToken =
-            responseData?['token']?.toString() ??
-            responseData?['guestToken']?.toString();
-      }
+      _roomToken ??=
+          responseData?['token']?.toString() ??
+          responseData?['guestToken']?.toString();
 
       _scanStatus = ScanStatus.success;
       _isLoading = false;

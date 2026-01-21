@@ -24,7 +24,7 @@ class DeliveryConfirmRequestSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<DeliveryProvider>(context);
+    final provider = context.watch<DeliveryProvider>();
     final cartItems = provider.cart.values.toList();
 
     return SizedBox(
@@ -70,7 +70,7 @@ class DeliveryConfirmRequestSheet extends StatelessWidget {
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(8),
-                            child: Image.asset(
+                            child: Image.network(
                               cartItem.item.image,
                               width: 64,
                               height: 64,

@@ -8,12 +8,21 @@ import 'package:luxeli_app/features/bookings/views/booking_screen.dart'; // For 
 import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_item_card.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_confirm_sheet.dart';
 
-class ItemsNeededSheet extends StatefulWidget {
+class ItemsNeededSheet extends StatelessWidget {
   final String serviceTitle;
   const ItemsNeededSheet({super.key, required this.serviceTitle});
 
   static void show(BuildContext context, String title) {
-    context.read<HousekeepingItemsProvider>().clearSelection();
+    final itemsNeededProvider = context.read<ItemsNeededProvider>();
+    final housekeepingItemsProvider = context.read<HousekeepingItemsProvider>();
+
+    housekeepingItemsProvider.clearSelection();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await itemsNeededProvider.fetchItems();
+      housekeepingItemsProvider.setAvailableItems(itemsNeededProvider.items);
+    });
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -26,33 +35,8 @@ class ItemsNeededSheet extends StatefulWidget {
   }
 
   @override
-  State<ItemsNeededSheet> createState() => _ItemsNeededSheetState();
-}
-
-class _ItemsNeededSheetState extends State<ItemsNeededSheet> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _fetchItems();
-    });
-  }
-
-  Future<void> _fetchItems() async {
-    final itemsNeededProvider = context.read<ItemsNeededProvider>();
-    final housekeepingItemsProvider = context.read<HousekeepingItemsProvider>();
-
-    await itemsNeededProvider.fetchItems();
-
-    // Update the housekeeping provider with fetched items
-    housekeepingItemsProvider.setAvailableItems(itemsNeededProvider.items);
-  }
-
-  @override
   Widget build(BuildContext context) {
     final itemsNeededProvider = context.watch<ItemsNeededProvider>();
-
-    // Use the housekeeping provider for UI state (selection, filtering)
     final housekeepingProvider = context.watch<HousekeepingItemsProvider>();
 
     return SizedBox(

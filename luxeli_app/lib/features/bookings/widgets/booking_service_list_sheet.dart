@@ -9,35 +9,17 @@ import 'package:luxeli_app/shared_widgets/custom_text_field.dart';
 import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class BookingServiceListSheet extends StatefulWidget {
+class BookingServiceListSheet extends StatelessWidget {
   const BookingServiceListSheet({super.key});
 
   static void show(BuildContext context) {
-    context.read<BookingProvider>().resetFlow();
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (_) => const BookingServiceListSheet(),
-    );
-  }
+    final provider = context.read<BookingProvider>();
+    final settingProvider = context.read<BookingSettingProvider>();
+    final qrProvider = context.read<QRScannerProvider>();
 
-  @override
-  State<BookingServiceListSheet> createState() =>
-      _BookingServiceListSheetState();
-}
+    provider.resetFlow();
 
-class _BookingServiceListSheetState extends State<BookingServiceListSheet> {
-  @override
-  void initState() {
-    super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final qrProvider = context.read<QRScannerProvider>();
-      final settingProvider = context.read<BookingSettingProvider>();
-
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('auth_token');
 
@@ -51,12 +33,22 @@ class _BookingServiceListSheetState extends State<BookingServiceListSheet> {
         settingProvider.fetchServices();
       }
     });
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => const BookingServiceListSheet(),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<BookingProvider>(context);
-    final settingProvider = Provider.of<BookingSettingProvider>(context);
+    final provider = context.watch<BookingProvider>();
+    final settingProvider = context.watch<BookingSettingProvider>();
     final filteredServices = settingProvider.filteredServices;
 
     return SizedBox(

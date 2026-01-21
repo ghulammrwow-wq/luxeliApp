@@ -10,7 +10,7 @@ class DeliveryProvider with ChangeNotifier {
 
   List<DeliveryRequest> _requests = [];
   bool _isLoading = false;
-  bool _isInitialized = false;
+  final bool _isInitialized = false;
   String? _error;
   String? _partnerId;
 
@@ -121,7 +121,7 @@ class DeliveryProvider with ChangeNotifier {
     try {
       final rawData = await _service.fetchDeliveryRequests(pId);
 
-      if (rawData is List && rawData.isNotEmpty) {
+      if (rawData.isNotEmpty) {
         final firstItem = rawData.first;
         if (firstItem is Map && firstItem.containsKey('restaurantName')) {
           // It's a list of restaurants
@@ -164,42 +164,6 @@ class DeliveryProvider with ChangeNotifier {
     _isLoading = false;
     notifyListeners();
   }
-
-
-
-  void _loadMockRequests() {
-    if (_requests.isNotEmpty) return;
-    _requests.addAll([
-      DeliveryRequest(
-        id: 'DEL-001',
-        restaurantName: 'The Italian Bistro',
-        items: [
-          CartItem(
-            item: DeliveryItem(
-              id: 'pasta-1',
-              name: 'Spaghetti Carbonara',
-              image:
-                  'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&w=800',
-              description:
-                  'Classic pasta with eggs, cheese, pancetta, and pepper.',
-              price: 18.0,
-              category: 'Main Course',
-              restaurantId: 'rest-1',
-            ),
-            quantity: 2,
-          ),
-        ],
-        totalPrice: 36.0,
-        deliveryDate: DateTime.now(),
-        timeSlot: '07:00 PM',
-        status: 'Delivered',
-        customerNotes: 'Qorem ipsum dolor sit amet, consectetur ',
-        createdAt: DateTime.now().subtract(const Duration(days: 2)),
-        updatedAt: DateTime.now().subtract(const Duration(days: 2)),
-      ),
-    ]);
-  }
-
 
   void selectRestaurant(String id) {
     if (_selectedRestaurantId != id) {

@@ -131,11 +131,11 @@ class HousekeepingProvider with ChangeNotifier {
             // You might need to map items if HousekeepingRequest supports it generically
             // HousekeepingRequest constructor has 'items', map it:
             items: json['items'] != null
-                ? Map<String, int>.fromIterable(
-                    json['items'],
-                    key: (item) => item['id'] ?? item['_id'] ?? 'unknown',
-                    value: (item) => item['quantity'] ?? 1,
-                  )
+                ? {
+                    for (var item in json['items'])
+                      item['id'] ?? item['_id'] ?? 'unknown':
+                          item['quantity'] ?? 1,
+                  }
                 : null,
           );
         }).toList();

@@ -9,35 +9,16 @@ import 'package:luxeli_app/shared_widgets/custom_text_field.dart';
 import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class ActivityServiceListSheet extends StatefulWidget {
+class ActivityServiceListSheet extends StatelessWidget {
   const ActivityServiceListSheet({super.key});
 
   static void show(BuildContext context) {
-    context.read<ActivitiesProvider>().resetFlow();
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (_) => const ActivityServiceListSheet(),
-    );
-  }
+    final provider = context.read<ActivitiesProvider>();
+    final qrProvider = context.read<QRScannerProvider>();
 
-  @override
-  State<ActivityServiceListSheet> createState() =>
-      _ActivityServiceListSheetState();
-}
+    provider.resetFlow();
 
-class _ActivityServiceListSheetState extends State<ActivityServiceListSheet> {
-  @override
-  void initState() {
-    super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final qrProvider = context.read<QRScannerProvider>();
-      final provider = context.read<ActivitiesProvider>();
-
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('auth_token');
 
@@ -51,11 +32,21 @@ class _ActivityServiceListSheetState extends State<ActivityServiceListSheet> {
         provider.fetchAvailableActivities();
       }
     });
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => const ActivityServiceListSheet(),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<ActivitiesProvider>(context);
+    final provider = context.watch<ActivitiesProvider>();
     final filteredActivities = provider.filteredActivities;
 
     return SizedBox(
@@ -83,8 +74,7 @@ class _ActivityServiceListSheetState extends State<ActivityServiceListSheet> {
                       children: [
                         const BookingStepIndicator(
                           title: "Choose your activity",
-                          subtitle:
-                              "Select and join in just a few taps.",
+                          subtitle: "Select and join in just a few taps.",
                           step: 1,
                         ),
                         const SizedBox(height: 24),

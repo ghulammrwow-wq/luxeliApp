@@ -9,35 +9,16 @@ import 'package:luxeli_app/shared_widgets/custom_text_field.dart';
 import 'package:luxeli_app/shared_widgets/custom_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class DeliveryServiceListSheet extends StatefulWidget {
+class DeliveryServiceListSheet extends StatelessWidget {
   const DeliveryServiceListSheet({super.key});
 
   static void show(BuildContext context) {
-    context.read<DeliveryProvider>().resetFlow();
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (_) => const DeliveryServiceListSheet(),
-    );
-  }
+    final provider = context.read<DeliveryProvider>();
+    final qrProvider = context.read<QRScannerProvider>();
 
-  @override
-  State<DeliveryServiceListSheet> createState() =>
-      _DeliveryServiceListSheetState();
-}
+    provider.resetFlow();
 
-class _DeliveryServiceListSheetState extends State<DeliveryServiceListSheet> {
-  @override
-  void initState() {
-    super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final qrProvider = context.read<QRScannerProvider>();
-      final provider = context.read<DeliveryProvider>();
-
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('auth_token');
 
@@ -51,11 +32,21 @@ class _DeliveryServiceListSheetState extends State<DeliveryServiceListSheet> {
         provider.fetchDeliveryRequests();
       }
     });
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => const DeliveryServiceListSheet(),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<DeliveryProvider>(context);
+    final provider = context.watch<DeliveryProvider>();
     final filteredItems = provider.filteredItems;
 
     return SizedBox(
@@ -145,7 +136,6 @@ class _DeliveryServiceListSheetState extends State<DeliveryServiceListSheet> {
         ),
         Row(
           children: [
-            // Only show restaurant dropdown if we actually have restaurants data
             if (provider.restaurants.isNotEmpty)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -285,7 +275,7 @@ class _DeliveryServiceListSheetState extends State<DeliveryServiceListSheet> {
               ),
               const Text(
                 "Items",
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   fontFamily: "Fustat",
                   fontWeight: FontWeight.w700,
@@ -294,6 +284,8 @@ class _DeliveryServiceListSheetState extends State<DeliveryServiceListSheet> {
               ),
             ],
           ),
+
+          const SizedBox(width: 8),
 
           Expanded(
             child: CustomButton(

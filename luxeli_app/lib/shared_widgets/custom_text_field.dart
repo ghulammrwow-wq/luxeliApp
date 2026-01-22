@@ -52,6 +52,7 @@ class CustomTextField extends StatelessWidget {
         ),
         suffixIcon: suffixIcon,
         filled: true,
+        fillColor: const Color(0xFF0000000F),
         fillColor: const Color(0xFF0000000F).withOpacity(0.02),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,

@@ -143,7 +143,7 @@ class DeliveryProvider with ChangeNotifier {
                 .map((json) => DeliveryItem.fromJson(json))
                 .toList();
           } catch (e) {
-            print("Error parsing items: $e");
+            //  print("Error parsing items: $e");
           }
         }
       } else {

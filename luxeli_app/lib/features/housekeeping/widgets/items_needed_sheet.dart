@@ -12,10 +12,17 @@ class ItemsNeededSheet extends StatefulWidget {
   const ItemsNeededSheet({super.key, required this.serviceTitle});
 
   static void show(BuildContext context, String title) {
+    final itemsNeededProvider = context.read<ItemsNeededProvider>();
     final housekeepingItemsProvider = context.read<HousekeepingItemsProvider>();
 
     housekeepingItemsProvider.clearSelection();
-
+    
+    // Fetch items data
+    itemsNeededProvider.fetchItems().then((_) {
+      // Set the fetched items to the housekeeping provider
+      housekeepingItemsProvider.setAvailableItems(itemsNeededProvider.items);
+    });
+    
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,

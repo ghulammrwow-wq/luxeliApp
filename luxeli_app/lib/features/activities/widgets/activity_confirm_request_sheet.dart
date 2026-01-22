@@ -232,11 +232,11 @@ class ActivityConfirmRequestSheet extends StatelessWidget {
     );
   }
 
-  void _handleSendRequest(
+  Future<void> _handleSendRequest(
     BuildContext context,
     ActivitiesProvider provider,
     ActivityRequest activity,
-  ) {
+  ) async {
     if (provider.selectedDate != null && provider.selectedTime != null) {
       final newRequest = ActivityRequest(
         id: "ACT-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}",
@@ -253,9 +253,9 @@ class ActivityConfirmRequestSheet extends StatelessWidget {
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
       );
-      provider.addRequest(newRequest).then((_) {
-        Navigator.pop(context);
-      });
+      await provider.addRequest(newRequest);
+      if (!context.mounted) return;
+      Navigator.pop(context);
     }
   }
 }

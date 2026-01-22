@@ -30,7 +30,7 @@ class LaundryServiceSelector extends StatelessWidget {
             fontFamily: 'Fustat',
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -49,14 +49,14 @@ class LaundryServiceSelector extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   color: selected
-                      ? const Color(0xFF56C6FF)
-                      : const Color(0xff000000),
+                      ? const Color.fromARGB(255, 233, 242, 247)
+                      : const Color(0xFFFFFFFF),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: selected
                         ? const Color(0xFF56C6FF)
                         : const Color(0xFFEAEAEA),
-                    width: selected ? 2 : 1,
+                    width: selected ? 1 : 1,
                   ),
                 ),
                 child: Stack(

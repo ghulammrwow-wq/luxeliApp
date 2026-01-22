@@ -14,7 +14,7 @@ class LaundryUnitCounter extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Divider(color: Colors.black12, thickness: 0.5),
-        const SizedBox(height: 12),
+        const SizedBox(height: 2),
         const Text(
           'Number of Units',
           style: TextStyle(
@@ -24,17 +24,17 @@ class LaundryUnitCounter extends StatelessWidget {
             color: Colors.black,
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 6),
         Container(
           decoration: BoxDecoration(
-            color: const Color(0xff212121),
+            color: const Color(0xffFFFFFF),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: const Color(0xFFEAEAEA)),
           ),
           child: Row(
             children: [
               const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
                 child: Text(
                   'Units',
                   style: TextStyle(
@@ -53,7 +53,7 @@ class LaundryUnitCounter extends StatelessWidget {
                   height: 32,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: const Color(0xff212121),
+                    color: const Color(0xFFFFFFFF),
                   ),
                   child: Icon(Icons.remove),
                 ),

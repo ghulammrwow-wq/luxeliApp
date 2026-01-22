@@ -36,6 +36,7 @@ class CustomTextField extends StatelessWidget {
         color: Color(0xFF333333),
       ),
       decoration: InputDecoration(
+        
         labelText: label,
         labelStyle: const TextStyle(
           fontSize: 11,
@@ -52,22 +53,26 @@ class CustomTextField extends StatelessWidget {
         ),
         suffixIcon: suffixIcon,
         filled: true,
-        fillColor: const Color(0xFF00000F),
+        fillColor: const Color(0xFFFFFFFF),
        
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 14,
         ),
         border: OutlineInputBorder(
+
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
+        // borderSide: BorderSide(color: Colors.black54),
           
         ),
         enabledBorder: OutlineInputBorder(
+
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
+         borderSide: BorderSide(color: Colors.black12),
         ),
         focusedBorder: OutlineInputBorder(
+
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: Color(0xFF0A3B78), width: 1),
         ),

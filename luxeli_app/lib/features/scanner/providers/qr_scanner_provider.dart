@@ -59,12 +59,13 @@ class QRScannerProvider extends ChangeNotifier {
   bool get isRoomOccupied => _scannedRoom?.isOccupied ?? false;
 
   /// Initialize provider with API client
-  QRScannerProvider(AppConfig config) {
+  QRScannerProvider(AppConfig config) : this._(ApiClient(config), config);
+
+  QRScannerProvider._(ApiClient apiClient, AppConfig config)
+    : _roomService = RoomService(apiClient),
+      _guestService = GuestService(apiClient),
+      _authService = AuthService(config) {
     debugPrint('QRScannerProvider initialized');
-    final apiClient = ApiClient(config);
-    _roomService = RoomService(apiClient);
-    _guestService = GuestService(apiClient);
-    _authService = AuthService(config);
   }
 
   /// Start scanning mode

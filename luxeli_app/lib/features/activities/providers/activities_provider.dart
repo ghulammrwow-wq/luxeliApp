@@ -28,9 +28,10 @@ class ActivitiesProvider with ChangeNotifier {
   bool _isRequestInfoExpanded = true;
   bool _isServiceDetailsExpanded = true;
 
-  ActivitiesProvider(AppConfig config) : _apiClient = ApiClient(config) {
-    _service = ActivityService(_apiClient);
-  }
+  ActivitiesProvider(AppConfig config) : this._(ApiClient(config));
+
+  ActivitiesProvider._(this._apiClient)
+    : _service = ActivityService(_apiClient);
 
   List<ActivityRequest> get requests => _requests;
   List<ActivityRequest> get availableActivities => _availableActivities;

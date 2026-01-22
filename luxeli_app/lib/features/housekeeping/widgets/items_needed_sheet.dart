@@ -211,14 +211,14 @@ class ItemsNeededSheet extends StatelessWidget {
             ],
           ),
           const SizedBox(width: 24),
-          Expanded(
-            child: CustomButton(
-              onPressed: () {
-                HousekeepingConfirmSheet.show(context);
-              },
-              label: "Request items",
-            ),
-          ),
+          // Expanded(
+          //   child: CustomButton(
+          //     onPressed: () {
+          //       HousekeepingConfirmSheet.show(context);
+          //     },
+          //     label: "Request items",
+          //   ),
+          // ),
         ],
       ),
     );

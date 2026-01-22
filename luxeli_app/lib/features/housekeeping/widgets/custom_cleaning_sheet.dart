@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/cleaning_request_provider.dart';
+import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_schedule_widgets.dart';
 
 class RequestCleaningBottomSheet extends StatelessWidget {
@@ -83,24 +84,37 @@ class RequestCleaningBottomSheet extends StatelessWidget {
 
   Widget _buildSendButton(BuildContext context) {
     final provider = context.watch<CleaningRequestProvider>();
+    final housekeepingProvider = context.watch<HousekeepingProvider>();
+
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton(
-        onPressed: () => provider.sendRequest(context),
+        onPressed: housekeepingProvider.isLoading
+            ? null
+            : () => provider.sendRequest(context),
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFF001F3F),
           padding: const EdgeInsets.symmetric(vertical: 16),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           elevation: 0,
         ),
-        child: const Text(
-          'Send request',
-          style: TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-            color: Colors.white,
-          ),
-        ),
+        child: housekeepingProvider.isLoading
+            ? const SizedBox(
+                height: 20,
+                width: 20,
+                child: CircularProgressIndicator(
+                  color: Colors.white,
+                  strokeWidth: 2,
+                ),
+              )
+            : const Text(
+                'Send request',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
+                ),
+              ),
       ),
     );
   }

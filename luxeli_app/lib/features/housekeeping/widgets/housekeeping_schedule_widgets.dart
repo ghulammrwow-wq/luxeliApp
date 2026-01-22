@@ -3,6 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/cleaning_request_provider.dart';
 import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_shared_widgets.dart';
+import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
+import 'package:luxeli_app/core/constants/app_svg_icons.dart';
 
 class ScheduleSection extends StatelessWidget {
   const ScheduleSection({super.key});
@@ -132,6 +134,53 @@ class ExpandedScheduleItem extends StatelessWidget {
     );
   }
 
+  Future<void> _selectTime(
+    BuildContext context,
+    CleaningRequestProvider provider,
+  ) async {
+    final TimeOfDay? picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
+    if (picked != null) {
+      final hour = picked.hourOfPeriod == 0 ? 12 : picked.hourOfPeriod;
+      final minute = picked.minute.toString().padLeft(2, '0');
+      final period = picked.period == DayPeriod.am ? 'AM' : 'PM';
+      final formattedTime =
+          '${hour.toString().padLeft(2, '0')}:$minute $period';
+
+      final schedule = provider.schedules[index];
+      provider.updateSchedule(
+        index,
+        schedule.cleaningType ?? 'Full Room',
+        formattedTime,
+      );
+    }
+  }
+
+  Future<void> _selectDate(
+    BuildContext context,
+    CleaningRequestProvider provider,
+  ) async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime.now(),
+      lastDate: DateTime.now().add(const Duration(days: 365)),
+    );
+    if (picked != null) {
+      final formattedDate =
+          "${picked.day.toString().padLeft(2, '0')}/${picked.month.toString().padLeft(2, '0')}/${picked.year}";
+      final schedule = provider.schedules[index];
+      provider.updateSchedule(
+        index,
+        schedule.cleaningType ?? 'Full Room',
+        schedule.time ?? '09:00 AM',
+        date: formattedDate,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<CleaningRequestProvider>(context);
@@ -142,12 +191,15 @@ class ExpandedScheduleItem extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              schedule.date,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: Color(0xFF1A1A1A),
+            GestureDetector(
+              onTap: () => _selectDate(context, provider),
+              child: Text(
+                schedule.date,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF1A1A1A),
+                ),
               ),
             ),
             GestureDetector(
@@ -165,7 +217,16 @@ class ExpandedScheduleItem extends StatelessWidget {
         const SizedBox(height: 14),
         _buildDetailRow('Cleaning Type', schedule.cleaningType ?? ''),
         const SizedBox(height: 10),
-        _buildDetailRow('Time', schedule.time ?? ''),
+        _buildDetailRow(
+          'Time',
+          schedule.time ?? '',
+          onTap: () => _selectTime(context, provider),
+          icon: const CustomSvgIcon(
+            assetPath: AppSvgIcons.blackClock,
+            height: 16,
+            width: 16,
+          ),
+        ),
         if (provider.specialInstructions.isNotEmpty) ...[
           const SizedBox(height: 12),
           DottedBorder(
@@ -188,23 +249,36 @@ class ExpandedScheduleItem extends StatelessWidget {
     );
   }
 
-  Widget _buildDetailRow(String label, String value) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(fontSize: 12, color: Color(0xFF666666)),
-        ),
-        Text(
-          value,
-          style: const TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF1A1A1A),
+  Widget _buildDetailRow(
+    String label,
+    String value, {
+    VoidCallback? onTap,
+    Widget? icon,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              if (icon != null) ...[icon, const SizedBox(width: 8)],
+              Text(
+                label,
+                style: const TextStyle(fontSize: 12, color: Color(0xFF666666)),
+              ),
+            ],
           ),
-        ),
-      ],
+          Text(
+            value,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF1A1A1A),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

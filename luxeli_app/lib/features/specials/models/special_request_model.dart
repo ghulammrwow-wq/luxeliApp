@@ -21,15 +21,40 @@ class SpecialRequestModel {
       DateFormat('dd/MM/yyyy hh:mm a').format(requestTime);
 
   factory SpecialRequestModel.fromJson(Map<String, dynamic> json) {
+    // Determine title with fallbacks
+    String title = json['title'] ?? json['serviceType'] ?? json['type'] ?? '';
+    if (title.isEmpty && json['notes'] != null) {
+      title = json['notes'].toString();
+    }
+
+    // Determine description with fallbacks
+    String description =
+        json['description'] ?? json['notes'] ?? json['requestedFor'] ?? '';
+
+    // Determine request time with fallbacks
+    DateTime rTime;
+    try {
+      if (json['requestTime'] != null) {
+        rTime = DateTime.parse(json['requestTime']);
+      } else if (json['createdAt'] != null) {
+        rTime = DateTime.parse(json['createdAt']);
+      } else if (json['pickup'] != null) {
+        rTime = DateTime.parse(json['pickup']);
+      } else {
+        rTime = DateTime.now();
+      }
+    } catch (e) {
+      rTime = DateTime.now();
+    }
+
     return SpecialRequestModel(
-      id: json['id']?.toString() ?? '',
+      id: (json['_id'] ?? json['id'] ?? '').toString(),
       status: json['status'] ?? 'Pending',
-      requestTime: DateTime.parse(
-        json['requestTime'] ?? DateTime.now().toIso8601String(),
-      ),
-      title: json['title'] ?? '',
-      description: json['notes'] ?? json['description'] ?? '',
-      serviceType: json['serviceType'] ?? 'Special',
+      requestTime: rTime,
+      title: title,
+      description: description,
+      serviceType:
+          json['serviceType'] ?? (json['type'] ?? 'Special').toString(),
     );
   }
 

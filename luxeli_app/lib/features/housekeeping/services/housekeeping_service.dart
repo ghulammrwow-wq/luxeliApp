@@ -10,30 +10,24 @@ class CustomCleaningService implements HousekeepingBaseService {
   final ApiClient api;
   CustomCleaningService(this.api);
   @override
-  Future<ApiResponse> sendRequest(Map<String, dynamic> data) async => api.post(
-    ApiEndpoints.housekeepingRequests,
-    body: {...data, 'type': 'custom cleaning', 'cleaningType': 'full room'},
-  );
+  Future<ApiResponse> sendRequest(Map<String, dynamic> data) async =>
+      api.post(ApiEndpoints.housekeepingRequests, body: data);
 }
 
 class QuickRefreshService implements HousekeepingBaseService {
   final ApiClient api;
   QuickRefreshService(this.api);
   @override
-  Future<ApiResponse> sendRequest(Map<String, dynamic> data) async => api.post(
-    ApiEndpoints.housekeepingRequests,
-    body: {...data, 'type': 'custom cleaning', 'cleaningType': 'quick refresh'},
-  );
+  Future<ApiResponse> sendRequest(Map<String, dynamic> data) async =>
+      api.post(ApiEndpoints.housekeepingRequests, body: data);
 }
 
 class CustomRequestService implements HousekeepingBaseService {
   final ApiClient api;
   CustomRequestService(this.api);
   @override
-  Future<ApiResponse> sendRequest(Map<String, dynamic> data) async => api.post(
-    ApiEndpoints.housekeepingRequests,
-    body: {...data, 'type': 'custom cleaning', 'cleaningType': 'custom'},
-  );
+  Future<ApiResponse> sendRequest(Map<String, dynamic> data) async =>
+      api.post(ApiEndpoints.housekeepingRequests, body: data);
 }
 
 class HousekeepingServiceFactory {

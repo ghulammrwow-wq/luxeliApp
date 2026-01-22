@@ -8,8 +8,8 @@ import 'package:luxeli_app/features/housekeeping/services/housekeeping_service.d
 
 class HousekeepingProvider with ChangeNotifier {
   final List<HousekeepingRequest> _requests = [];
-  late final ApiClient _apiClient;
-  late final HousekeepingServiceFactory _serviceFactory;
+  final ApiClient _apiClient;
+  final HousekeepingServiceFactory _serviceFactory;
   bool _isLoading = false;
   String? _error;
   bool _isInitialized = false;
@@ -19,9 +19,10 @@ class HousekeepingProvider with ChangeNotifier {
   bool _isRequestInfoExpanded = true;
   bool _isServiceDetailsExpanded = true;
 
-  HousekeepingProvider(AppConfig config) : _apiClient = ApiClient(config) {
-    _serviceFactory = HousekeepingServiceFactory(_apiClient);
-  }
+  HousekeepingProvider(AppConfig config) : this._(ApiClient(config));
+
+  HousekeepingProvider._(this._apiClient)
+    : _serviceFactory = HousekeepingServiceFactory(_apiClient);
 
   // Getters
   List<HousekeepingRequest> get requests => _requests;
@@ -193,20 +194,26 @@ class HousekeepingProvider with ChangeNotifier {
       }
 
       // 3 & 4. Laundry & Customized
-      final endpoints = [
+      final requestEndpoints = [
         ApiEndpoints.laundryRequests,
         ApiEndpoints.customizedServiceRequests,
       ];
-      for (var ep in endpoints) {
+      for (var ep in requestEndpoints) {
         final resp = await _apiClient.get(ep);
         if (resp.success && resp.data != null) {
           final data = resp.data;
           List<dynamic> list = [];
           if (data is Map) {
-            list = data['data'] is List
-                ? data['data']
-                : (data['requests'] ??
-                      (data['data'] is Map ? data['data']['requests'] : []));
+            if (data['data'] is List) {
+              list = data['data'];
+            } else if (data['data'] is Map &&
+                data['data']['requests'] is List) {
+              list = data['data']['requests'];
+            } else if (data['requests'] is List) {
+              list = data['requests'];
+            } else if (data['data'] is Map && data['data']['data'] is List) {
+              list = data['data']['data'];
+            }
           } else if (data is List) {
             list = data;
           }

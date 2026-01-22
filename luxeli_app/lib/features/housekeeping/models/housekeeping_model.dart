@@ -12,6 +12,8 @@ class HousekeepingRequest {
   final Map<String, int>?
   items; // items and their quantities for 'Items needed' requests
 
+  final String? cleaningType; // Added for specific cleaning categories
+
   HousekeepingRequest({
     required this.id,
     required this.serviceType,
@@ -24,6 +26,7 @@ class HousekeepingRequest {
     this.guestName,
     this.guestPhone,
     this.items,
+    this.cleaningType,
   });
 
   HousekeepingRequest copyWith({
@@ -51,26 +54,35 @@ class HousekeepingRequest {
       guestName: guestName ?? this.guestName,
       guestPhone: guestPhone ?? this.guestPhone,
       items: items ?? this.items,
+      cleaningType: cleaningType ?? this.cleaningType,
     );
   }
 
   Map<String, dynamic> toJson() {
     // Map serviceType to backend's expected 'type' enum values
-    String backendType = serviceType;
-    final lowerType = serviceType.toLowerCase();
-    if (lowerType.contains('room') ||
-        lowerType.contains('refresh') ||
-        lowerType.contains('clean')) {
+    String backendType = serviceType.toLowerCase();
+    if (backendType.contains('room') ||
+        backendType.contains('refresh') ||
+        backendType.contains('clean')) {
       backendType = 'custom cleaning';
-    } else if (lowerType.contains('item')) {
+    } else if (backendType.contains('item')) {
       backendType = 'item needed';
+    }
+
+    // Map cleaningType to backend's expected enum values
+    String cType = (cleaningType ?? serviceType).toLowerCase();
+    if (cType.contains('full')) {
+      cType = 'full room';
+    } else if (cType.contains('refresh')) {
+      cType = 'quick refresh';
+    } else {
+      cType = 'custom';
     }
 
     return {
       'type': backendType,
       'serviceType': serviceType,
-      'cleaningType':
-          serviceType, // Added for backend compatibility with custom cleaning
+      'cleaningType': cType,
       'requestedFor': notes ?? 'Requested service',
       'requestTime': requestTime.toIso8601String(),
       'status': status,
@@ -85,25 +97,42 @@ class HousekeepingRequest {
   }
 
   factory HousekeepingRequest.fromJson(Map<String, dynamic> json) {
+    // Determine service type with fallbacks for Specials (title) and Laundry (services list)
+    String sType =
+        json['serviceType'] ?? json['type'] ?? json['cleaningType'] ?? '';
+    if (sType.isEmpty) {
+      if (json['title'] != null) {
+        sType = json['title'];
+      } else if (json['services'] is List) {
+        final services = json['services'] as List;
+        sType = services.map((s) => s['name'] ?? s['title'] ?? '').join(', ');
+      }
+    }
+
+    // Determine request time with fallbacks for Laundry (pickup)
+    DateTime rTime;
+    if (json['requestTime'] != null) {
+      rTime = DateTime.parse(json['requestTime']);
+    } else if (json['pickup'] != null) {
+      rTime = DateTime.parse(json['pickup']);
+    } else if (json['createdAt'] != null) {
+      rTime = DateTime.parse(json['createdAt']);
+    } else {
+      rTime = DateTime.now();
+    }
+
     return HousekeepingRequest(
-      id:
-          json['_id'] ??
-          json['id'] ??
-          '', // Handle _id from typical Mongolike DBs
-      serviceType:
-          json['serviceType'] ?? json['type'] ?? json['cleaningType'] ?? '',
-      requestTime: json['requestTime'] != null
-          ? DateTime.parse(json['requestTime'])
-          : (json['createdAt'] != null
-                ? DateTime.parse(json['createdAt'])
-                : DateTime.now()),
+      id: json['_id'] ?? json['id'] ?? '',
+      serviceType: sType,
+      requestTime: rTime,
       status: json['status'] ?? 'New',
-      notes: json['notes'] ?? json['requestedFor'],
+      notes: json['notes'] ?? json['requestedFor'] ?? json['description'],
       roomId: json['roomId'],
       partnerId: json['partnerId'],
       roomName: json['roomName'],
       guestName: json['guestName'],
       guestPhone: json['guestPhone'],
+      cleaningType: json['cleaningType'],
       items: json['items'] != null
           ? (json['items'] is Map
                 ? Map<String, int>.from(json['items'])

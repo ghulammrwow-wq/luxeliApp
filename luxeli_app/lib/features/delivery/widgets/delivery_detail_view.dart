@@ -223,6 +223,45 @@ class DeliveryDetailView extends StatelessWidget {
                     child: _ItemRow(cartItem: cartItem),
                   ),
                 ),
+                // Add this new container below items
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[50],
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: Colors.grey[200]!),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 45,
+                        height: 45,
+                        color: Colors.grey[100],
+                        child: Icon(Icons.person, size: 40, color: Colors.grey[600]),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Items name',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          fontFamily: "Fustat",
+                          color: Colors.black,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        'x${request.items.length}',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          fontFamily: "Fustat",
+                          color: Colors.black,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ],
           ),

@@ -13,9 +13,10 @@ class ItemsNeededProvider extends ChangeNotifier {
   String? _error;
   String? _partnerId;
 
-  ItemsNeededProvider(AppConfig config) : _apiClient = ApiClient(config) {
-    _service = ItemsNeededService(_apiClient);
-  }
+  ItemsNeededProvider(AppConfig config) : this._(ApiClient(config));
+
+  ItemsNeededProvider._(this._apiClient)
+    : _service = ItemsNeededService(_apiClient);
 
   List<HousekeepingItem> get items => _items;
   bool get isLoading => _isLoading;

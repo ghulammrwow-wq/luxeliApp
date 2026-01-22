@@ -1,88 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:luxeli_app/features/specials/models/special_request_model.dart';
-import 'package:dio/dio.dart';
-import 'package:luxeli_app/core/constants/api_endpoints.dart';
+import 'package:luxeli_app/core/services/api_client.dart';
+import 'package:luxeli_app/features/specials/services/specials_service.dart';
+import 'package:luxeli_app/core/constants/app_config.dart';
 
 class SpecialsProvider extends ChangeNotifier {
-  final List<SpecialRequestModel> _requests = [];
-  final Dio _dio = Dio();
+  final List<SpecialRequestModel> _specials = [];
+  final SpecialsService _service;
   bool _isLoading = false;
   String? _error;
   bool _isInitialized = false;
-  String? _accessToken;
 
-  bool get isLoading => _isLoading;
-  String? get error => _error;
-  bool get isInitialized => _isInitialized;
-  String? get accessToken => _accessToken;
+  SpecialsProvider(AppConfig config) : this._(ApiClient(config));
 
-  void setAccessToken(String? token) {
-    _accessToken = token;
-    notifyListeners();
-  }
+  SpecialsProvider._(ApiClient apiClient)
+    : _service = SpecialsService(apiClient);
 
-  List<SpecialRequestModel> get requests => [..._requests];
-
-  Future<void> fetchRequests({String? roomId, String? partnerId}) async {
-    _isLoading = true;
-    _error = null;
-    notifyListeners();
-
-    try {
-      final Map<String, dynamic> queryParams = {};
-      if (roomId != null) queryParams['roomId'] = roomId;
-      if (partnerId != null) queryParams['partnerId'] = partnerId;
-
-      final Map<String, String> headers = {};
-      if (_accessToken != null) {
-        headers['Authorization'] = 'Bearer $_accessToken';
-      }
-
-      final response = await _dio.get(
-        ApiEndpoints.housekeepingRequests,
-        queryParameters: queryParams,
-        options: Options(headers: headers),
-      );
-
-      if (response.statusCode == 200) {
-        final List<dynamic> data = response.data['data'] ?? [];
-        _requests.clear();
-        _requests.addAll(
-          data
-              .map((json) => SpecialRequestModel.fromJson(json))
-              .where((r) => r.serviceType.toLowerCase() == 'special')
-              .toList(),
-        );
-
-        // Add mock data for demonstration as requested
-        if (_requests.isEmpty) {
-          _requests.add(
-            SpecialRequestModel(
-              id: '15654',
-              status: 'Pending',
-              requestTime: DateTime(2025, 8, 15, 11, 0),
-              title: 'Request title',
-              description:
-                  'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-            ),
-          );
-        }
-      }
-    } catch (e) {
-      _error = e.toString();
-      debugPrint('Error fetching special requests: $e');
-    } finally {
-      _isLoading = false;
-      _isInitialized = true;
-      notifyListeners();
-    }
-  }
-
+  // Form State
   String _title = '';
   String _description = '';
 
   String get title => _title;
   String get description => _description;
+
+  List<SpecialRequestModel> get specials => [..._specials];
+  bool get isLoading => _isLoading;
+  String? get error => _error;
+  bool get isInitialized => _isInitialized;
 
   void updateTitle(String value) {
     _title = value;
@@ -100,32 +45,70 @@ class SpecialsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> addRequest(SpecialRequestModel request) async {
-    // Optimistic update
-    _requests.insert(0, request);
+  void setAccessToken(String? token) {
+    if (token != null) {
+      _service.api.setAuthToken(token);
+      _isInitialized = false;
+    }
+  }
+
+  Future<void> fetchRequests({bool forceRefresh = false}) async {
+    if (_isInitialized && !forceRefresh && _error == null) return;
+
+    _isLoading = true;
+    _error = null;
     notifyListeners();
 
     try {
-      final Map<String, String> headers = {};
-      if (_accessToken != null) {
-        headers['Authorization'] = 'Bearer $_accessToken';
+      // Ensure token is set from SharedPreferences if not already there
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('auth_token');
+      if (token != null) {
+        _service.api.setAuthToken(token);
       }
 
-      final response = await _dio.post(
-        ApiEndpoints.housekeepingRequests,
-        data: request.toJson(),
-        options: Options(headers: headers),
+      final fetched = await _service.fetchRequests();
+      _specials.clear();
+      _specials.addAll(fetched);
+      _specials.sort((a, b) => b.requestTime.compareTo(a.requestTime));
+      _isInitialized = true;
+    } catch (e) {
+      _error = e.toString();
+      debugPrint('SpecialsProvider: Error fetching requests: $e');
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> submitRequest({
+    required String title,
+    required String description,
+  }) async {
+    _isLoading = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      final response = await _service.submitRequest(
+        title: title,
+        description: description,
       );
 
-      if (response.statusCode != 200 && response.statusCode != 201) {
-        throw Exception('Failed to add request: ${response.statusCode}');
+      if (response.success) {
+        // Refresh history immediately upon success
+        await fetchRequests(forceRefresh: true);
+        clearForm();
+      } else {
+        throw Exception(response.error ?? 'Failed to submit request');
       }
     } catch (e) {
-      // Revert optimistic update on error
-      _requests.remove(request);
       _error = e.toString();
       notifyListeners();
       rethrow;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
     }
   }
 

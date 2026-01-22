@@ -41,7 +41,7 @@ class AppMultiProvider {
       ChangeNotifierProvider(create: (_) => HousekeepingProvider(config)),
       ChangeNotifierProvider(create: (_) => HousekeepingItemsProvider()),
       ChangeNotifierProvider(create: (_) => BookingProvider()),
-      ChangeNotifierProvider(create: (_) => SpecialsProvider()),
+      ChangeNotifierProvider(create: (_) => SpecialsProvider(config)),
       ChangeNotifierProvider(create: (_) => ActivitiesProvider(config)),
       ChangeNotifierProvider(create: (_) => DeliveryProvider(config)),
       ChangeNotifierProvider(create: (_) => HousekeepingUIProvider()),

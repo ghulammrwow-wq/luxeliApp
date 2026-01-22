@@ -1,17 +1,13 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/specials/providers/specials_provider.dart';
 import 'package:luxeli_app/shared_widgets/custom_button.dart';
 import 'package:luxeli_app/shared_widgets/custom_text_field.dart';
-
 import 'package:luxeli_app/core/constants/app_images.dart';
 import 'package:luxeli_app/core/constants/app_svg_icons.dart';
-import 'package:luxeli_app/features/specials/models/special_request_model.dart';
 import 'package:luxeli_app/features/specials/widgets/special_request_list.dart';
-import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
 import 'package:luxeli_app/shared_widgets/service_header.dart';
+import 'package:luxeli_app/shared_widgets/custom_flushbar.dart';
 import 'package:luxeli_app/shared_widgets/custom_filter_dialog.dart';
 import 'package:luxeli_app/shared_widgets/custom_svg_icon.dart';
 
@@ -20,23 +16,17 @@ class SpecialsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final qrProvider = Provider.of<QRScannerProvider>(context, listen: false);
     final specialsProvider = Provider.of<SpecialsProvider>(context);
 
     // Fetch requests if not already initialized
     if (!specialsProvider.isInitialized && !specialsProvider.isLoading) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        specialsProvider.fetchRequests(
-          roomId: qrProvider.scannedRoom?.roomId,
-          partnerId: qrProvider.scannedRoom?.partnerId,
-        );
+        specialsProvider.fetchRequests();
       });
     }
 
-    // Filter for special requests
-    final specialRequests = specialsProvider.requests
-        .where((r) => r.serviceType.toLowerCase() == 'special')
-        .toList();
+    // Requests for special services
+    final specialRequests = specialsProvider.specials;
     final hasRequests = specialRequests.isNotEmpty;
 
     const Color themeHeaderColor = Color(0xFFF6F7F8);
@@ -49,7 +39,8 @@ class SpecialsScreen extends StatelessWidget {
             ServiceHeader(
               backTitle: "Specials",
               title: "Special service",
-              description: "Need something special during your stay? Tell us what you’d like.",
+              description:
+                  "Need something special during your stay? Tell us what you’d like.",
               imagePath: AppImages.specialHeader,
               onBack: () {
                 specialsProvider.resetInitialization();
@@ -105,7 +96,7 @@ class SpecialsScreen extends StatelessWidget {
                     ),
                     Expanded(
                       child: specialsProvider.isLoading
-                          ? const Center(child: CircularProgressIndicator())
+                          ? const SizedBox.shrink() // Blank state for smoother UI
                           : hasRequests
                           ? SpecialRequestList(requests: specialRequests)
                           : _buildNoRequestsState(),
@@ -163,7 +154,7 @@ class SpecialsScreen extends StatelessWidget {
           const Text(
             'No requests available',
             style: TextStyle(
-              fontSize: 14, 
+              fontSize: 14,
               color: Colors.black54,
               fontFamily: "Fustat",
               fontWeight: FontWeight.w400,
@@ -191,7 +182,7 @@ class _AddSpecialRequestModal extends StatelessWidget {
         ),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      
+
       child: Padding(
         padding: EdgeInsets.only(
           bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -219,13 +210,8 @@ class _AddSpecialRequestModal extends StatelessWidget {
                 ),
               ],
             ),
-          //  const SizedBox(height: 16),
-          const  Divider(
-              
-              height: 1,
-              thickness: 0.5,
-              color: Colors.black26,
-            ),
+            //  const SizedBox(height: 16),
+            const Divider(height: 1, thickness: 0.5, color: Colors.black26),
             const SizedBox(height: 16),
 
             Text(
@@ -267,31 +253,35 @@ class _AddSpecialRequestModal extends StatelessWidget {
                 final desc = specialsProvider.description.trim();
                 if (desc.isEmpty) return;
 
-                final random = Random();
-                final String requestId = (random.nextInt(90000) + 10000)
-                    .toString();
-
-                final newRequest = SpecialRequestModel(
-                  id: requestId,
-                  serviceType: 'Special',
-                  status: 'Pending',
-                  requestTime: DateTime.now(),
-                  title: title,
-                  description: desc,
-                );
-
-                specialsProvider.addRequest(newRequest).then((_) {
-                  if (context.mounted) {
-                    Navigator.pop(context);
-                  }
-                });
+                specialsProvider
+                    .submitRequest(title: title, description: desc)
+                    .then((_) {
+                      if (context.mounted) {
+                        Navigator.pop(context);
+                        CustomFlushbar.showSuccess(
+                          context,
+                          title: 'Sent!',
+                          message:
+                              'Your special request has been submitted successfully.',
+                        );
+                      }
+                    })
+                    .catchError((e) {
+                      if (context.mounted) {
+                        CustomFlushbar.showError(
+                          context,
+                          title: 'Error',
+                          message: e.toString().replaceFirst('Exception: ', ''),
+                        );
+                      }
+                    });
               },
               label: 'Send request',
+              isLoading: specialsProvider.isLoading,
             ),
             const SizedBox(height: 16),
           ],
         ),
-        
       ),
     );
   }

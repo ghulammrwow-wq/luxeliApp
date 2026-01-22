@@ -20,22 +20,7 @@ class CleaningRequestModal extends StatelessWidget {
   Widget build(BuildContext context) {
     final uiProvider = Provider.of<HousekeepingUIProvider>(context);
 
-    final List<String> availableTimes = [
-      '07:00 AM',
-      '08:00 AM',
-      '09:00 AM',
-      '10:00 AM',
-      '11:00 AM',
-      '12:00 PM',
-      '01:00 PM',
-      '02:00 PM',
-      '03:00 PM',
-      '04:00 PM',
-      '05:00 PM',
-      '06:00 PM',
-    ];
-
-    Future<void> _selectTime(BuildContext context) async {
+    Future<void> _selectTime(BuildContext context, bool isStart) async {
       final TimeOfDay? picked = await showTimePicker(
         context: context,
         initialTime: TimeOfDay.now(),
@@ -44,16 +29,18 @@ class CleaningRequestModal extends StatelessWidget {
         final hour = picked.hourOfPeriod == 0 ? 12 : picked.hourOfPeriod;
         final minute = picked.minute.toString().padLeft(2, '0');
         final period = picked.period == DayPeriod.am ? 'AM' : 'PM';
-        uiProvider.setSelectedTime(
-          '${hour.toString().padLeft(2, '0')}:$minute $period',
-        );
+        final formatted = '${hour.toString().padLeft(2, '0')}:$minute $period';
+        if (isStart) {
+          uiProvider.setStartTime(formatted);
+        } else {
+          uiProvider.setEndTime(formatted);
+        }
       }
     }
 
-    DateTime _parseSelectedTime(String timeStr) {
-      final now = DateTime.now();
+    DateTime _parseSelectedTime(String timeStr, DateTime selectedDate) {
       try {
-        final parts = timeStr.split(' ');
+        final parts = timeStr.trim().split(' ');
         final timeParts = parts[0].split(':');
         int hour = int.parse(timeParts[0]);
         final minute = int.parse(timeParts[1]);
@@ -62,9 +49,27 @@ class CleaningRequestModal extends StatelessWidget {
         if (isPM && hour < 12) hour += 12;
         if (!isPM && hour == 12) hour = 0;
 
-        return DateTime(now.year, now.month, now.day, hour, minute);
+        return DateTime(
+          selectedDate.year,
+          selectedDate.month,
+          selectedDate.day,
+          hour,
+          minute,
+        );
       } catch (e) {
-        return now;
+        return selectedDate;
+      }
+    }
+
+    Future<void> selectDate(BuildContext context) async {
+      final DateTime? picked = await showDatePicker(
+        context: context,
+        initialDate: uiProvider.selectedDate,
+        firstDate: DateTime.now(),
+        lastDate: DateTime.now().add(const Duration(days: 365)),
+      );
+      if (picked != null) {
+        uiProvider.setSelectedDate(picked);
       }
     }
 
@@ -83,14 +88,18 @@ class CleaningRequestModal extends StatelessWidget {
           listen: false,
         );
 
-        final selectedDateTime =
-            uiProvider.selectedCleaningType == 'Quick refresh'
-            ? DateTime.now()
-            : _parseSelectedTime(uiProvider.selectedTime);
+        // Use selected date and START time for requestTime
+        final selectedDateTime = _parseSelectedTime(
+          uiProvider.startTime,
+          uiProvider.selectedDate,
+        );
 
         final newRequest = HousekeepingRequest(
           id: requestId,
           serviceType: uiProvider.selectedCleaningType,
+          cleaningType: uiProvider.selectedCleaningType == 'Full room'
+              ? 'full room'
+              : 'quick refresh',
           requestTime: selectedDateTime,
           notes: 'Requested for ${uiProvider.selectedTime}',
           roomId: qrProvider.scannedRoom?.roomId,
@@ -147,7 +156,7 @@ class CleaningRequestModal extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildHeader(context),
+            _buildHeader(context, uiProvider, selectDate),
             const SizedBox(height: 12),
             const Text(
               'Cleaning type',
@@ -163,12 +172,7 @@ class CleaningRequestModal extends StatelessWidget {
             const SizedBox(height: 16),
             if (uiProvider.selectedCleaningType == 'Full room' ||
                 uiProvider.selectedCleaningType == 'Quick refresh')
-              _buildTimeSelection(
-                context,
-                uiProvider,
-                availableTimes,
-                _selectTime,
-              ),
+              _buildTimeSelection(context, uiProvider, _selectTime),
             const SizedBox(height: 24),
             CustomButton(
               label: 'Confirm',
@@ -181,17 +185,38 @@ class CleaningRequestModal extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
+  Widget _buildHeader(
+    BuildContext context,
+    HousekeepingUIProvider uiProvider,
+    Function(BuildContext) onSelectDate,
+  ) {
+    final date = uiProvider.selectedDate;
+    final formattedDate =
+        "${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}";
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(
-          '15/09/2025',
-          style: TextStyle(
-            fontSize: 18,
-            fontFamily: "Fustat",
-            fontWeight: FontWeight.w700,
-            color: Color(0xFF333333),
+        GestureDetector(
+          onTap: () => onSelectDate(context),
+          child: Row(
+            children: [
+              Text(
+                formattedDate,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontFamily: "Fustat",
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF333333),
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Icon(
+                Icons.calendar_today,
+                size: 18,
+                color: Color(0xFF333333),
+              ),
+            ],
           ),
         ),
         GestureDetector(
@@ -251,91 +276,110 @@ class CleaningRequestModal extends StatelessWidget {
   Widget _buildTimeSelection(
     BuildContext context,
     HousekeepingUIProvider uiProvider,
-    List<String> times,
-    Function(BuildContext) onSelectTime,
+    Function(BuildContext, bool) onSelectTime,
   ) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const Text(
+          'Service Time',
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            fontFamily: "Fustat",
+            color: Color(0xFF333333),
+          ),
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          'Select start and end time for the service.',
+          style: TextStyle(
+            fontSize: 12,
+            fontFamily: "Fustat",
+            color: Color(0xFF8A9096),
+          ),
+        ),
+        const SizedBox(height: 12),
         Row(
           children: [
-            GestureDetector(
-              onTap: () => onSelectTime(context),
-              child: const CustomSvgIcon(
-                assetPath: AppSvgIcons.blackClock,
-                height: 24,
-                width: 24,
-              ),
-            ),
-            const SizedBox(width: 8),
-            _buildTimeDisplay(uiProvider.selectedTime),
-            const SizedBox(width: 12),
-            const Icon(Icons.arrow_forward, color: Color(0xFF757575)),
-            const SizedBox(width: 12),
-            _buildTimeDisplay('Add custom'),
-          ],
-        ),
-        const SizedBox(height: 16),
-        Container(
-          height: 120,
-          decoration: BoxDecoration(
-            color: const Color(0xFFF5F5F5),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFE0E0E0)),
-          ),
-          child: ListView.builder(
-            itemCount: times.length,
-            itemBuilder: (context, index) {
-              final time = times[index];
-              final isSelected = time == uiProvider.selectedTime;
-              return GestureDetector(
-                onTap: () => uiProvider.setSelectedTime(time),
-                child: Container(
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  decoration: BoxDecoration(
-                    color: isSelected
-                        ? const Color(0xFFD9EEFB)
-                        : Colors.transparent,
-                    borderRadius: BorderRadius.circular(8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Start time',
+                    style: TextStyle(fontSize: 12, color: Color(0xFF8A9096)),
                   ),
-                  child: Text(
-                    time,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontFamily: "Fustat",
-                      fontWeight: isSelected
-                          ? FontWeight.w700
-                          : FontWeight.w400,
-                      color: isSelected
-                          ? const Color(0xFF0A3B78)
-                          : const Color(0xFF333333),
+                  const SizedBox(height: 4),
+                  GestureDetector(
+                    onTap: () => onSelectTime(context, true),
+                    child: _buildSelectionDisplay(
+                      uiProvider.startTime,
+                      assetPath: AppSvgIcons.blackClock,
                     ),
                   ),
-                ),
-              );
-            },
-          ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'End time',
+                    style: TextStyle(fontSize: 12, color: Color(0xFF8A9096)),
+                  ),
+                  const SizedBox(height: 4),
+                  GestureDetector(
+                    onTap: () => onSelectTime(context, false),
+                    child: _buildSelectionDisplay(
+                      uiProvider.endTime,
+                      assetPath: AppSvgIcons.blackClock,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ],
     );
   }
 
-  Widget _buildTimeDisplay(String time) {
+  Widget _buildSelectionDisplay(
+    String text, {
+    IconData? iconData,
+    String? assetPath,
+  }) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: const Color(0xFFF5F5F5),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFE0E0E0)),
       ),
-      child: Text(
-        time,
-        style: const TextStyle(
-          fontSize: 14,
-          fontFamily: "Fustat",
-          fontWeight: FontWeight.w500,
-          color: Color(0xFF333333),
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (iconData != null)
+            Icon(iconData, size: 18, color: const Color(0xFF333333))
+          else if (assetPath != null)
+            CustomSvgIcon(assetPath: assetPath, height: 18, width: 18),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              text,
+              style: const TextStyle(
+                fontSize: 14,
+                fontFamily: "Fustat",
+                fontWeight: FontWeight.w500,
+                color: Color(0xFF333333),
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
       ),
     );
   }

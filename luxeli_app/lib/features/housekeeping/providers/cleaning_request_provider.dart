@@ -21,18 +21,20 @@ class CleaningSchedule {
 }
 
 class CleaningRequestProvider extends ChangeNotifier {
-  final List<CleaningSchedule> _schedules = [
-    CleaningSchedule(
-      date: '15/09/2025',
-      cleaningType: 'Full Room',
-      time: '03:00 PM - 03:30 PM',
-      isExpanded: true,
+  static String _getCurrentDateStr() {
+    final now = DateTime.now();
+    return "${now.day.toString().padLeft(2, '0')}/${now.month.toString().padLeft(2, '0')}/${now.year}";
+  }
+
+  final List<CleaningSchedule> _schedules = List.generate(
+    5,
+    (index) => CleaningSchedule(
+      date: _getCurrentDateStr(),
+      cleaningType: index == 0 ? 'Full Room' : null,
+      time: index == 0 ? '03:00 PM - 03:30 PM' : null,
+      isExpanded: index == 0,
     ),
-    CleaningSchedule(date: '15/09/2025'),
-    CleaningSchedule(date: '15/09/2025'),
-    CleaningSchedule(date: '15/09/2025'),
-    CleaningSchedule(date: '15/09/2025'),
-  ];
+  );
 
   String _specialInstructions = '';
 
@@ -49,7 +51,13 @@ class CleaningRequestProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void updateSchedule(int index, String cleaningType, String time) {
+  void updateSchedule(
+    int index,
+    String cleaningType,
+    String time, {
+    String? date,
+  }) {
+    if (date != null) _schedules[index].date = date;
     _schedules[index].cleaningType = cleaningType;
     _schedules[index].time = time;
     notifyListeners();
@@ -68,9 +76,15 @@ class CleaningRequestProvider extends ChangeNotifier {
       final guestName = qrProvider.assignedGuest?.guestName;
       final guestPhone = qrProvider.assignedGuest?.guestPhone;
 
-      DateTime _parseTimeHelper(String timeStr) {
+      DateTime _parseTimeHelper(String timeStr, String dateStr) {
         final now = DateTime.now();
         try {
+          // Parse date
+          final dateParts = dateStr.split('/');
+          final day = int.parse(dateParts[0]);
+          final month = int.parse(dateParts[1]);
+          final year = int.parse(dateParts[2]);
+
           final parts = timeStr.trim().split(' ');
           final timeParts = parts[0].split(':');
           int hour = int.parse(timeParts[0]);
@@ -80,30 +94,32 @@ class CleaningRequestProvider extends ChangeNotifier {
           if (isPM && hour < 12) hour += 12;
           if (!isPM && hour == 12) hour = 0;
 
-          return DateTime(now.year, now.month, now.day, hour, minute);
+          return DateTime(year, month, day, hour, minute);
         } catch (e) {
           return now;
         }
       }
 
-      // Extract schedule info and set requestTime from first schedule
+      // Extract schedule info
       String schedulesInfo = _schedules
           .where((s) => s.cleaningType != null && s.time != null)
           .map((s) => "${s.cleaningType} at ${s.time}")
           .join(", ");
 
-      final notes = 'Cleaning: $schedulesInfo. Note: $_specialInstructions';
-
+      String firstTimeStr = "Custom";
       DateTime requestTime = DateTime.now();
       if (_schedules.isNotEmpty && _schedules[0].time != null) {
-        final firstTime = _schedules[0].time!.split(' - ')[0];
-        requestTime = _parseTimeHelper(firstTime);
+        firstTimeStr = _schedules[0].time!.split(' - ')[0];
+        requestTime = _parseTimeHelper(firstTimeStr, _schedules[0].date);
       }
+
+      final notes = 'Cleaning: $schedulesInfo. Note: $_specialInstructions';
 
       final newRequest = HousekeepingRequest(
         id: requestId,
         serviceType: 'Custom Cleaning',
-        requestTime: requestTime,
+        cleaningType: 'custom', // Valid enum for backend
+        requestTime: requestTime, // Use the selected time
         notes: notes,
         roomId: roomId,
         partnerId: partnerId,

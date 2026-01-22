@@ -33,9 +33,9 @@ class DeliveryProvider with ChangeNotifier {
   bool _isRequestInfoExpanded = true;
   bool _isServiceDetailsExpanded = true;
 
-  DeliveryProvider(AppConfig config) : _apiClient = ApiClient(config) {
-    _service = DeliveryService(_apiClient);
-  }
+  DeliveryProvider(AppConfig config) : this._(ApiClient(config));
+
+  DeliveryProvider._(this._apiClient) : _service = DeliveryService(_apiClient);
 
   // Getters
   List<DeliveryRequest> get requests => _requests;

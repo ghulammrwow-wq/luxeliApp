@@ -35,8 +35,6 @@ class BookingDetailView extends StatelessWidget {
             ),
           ),
 
-
-          
           child: Column(
             children: [
               _buildHeader(context),
@@ -59,50 +57,50 @@ class BookingDetailView extends StatelessWidget {
     );
   }
 
- Widget _buildHeader(BuildContext context) {
-  return Container(
-    decoration: const BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.only(
-        topLeft: Radius.circular(20),
-        topRight: Radius.circular(20),
+  Widget _buildHeader(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
       ),
-    ),
-    child: Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Request details',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: "Poppins",
-                  color: Colors.black,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Request details',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: "Poppins",
+                    color: Colors.black,
+                  ),
                 ),
-              ),
-              GestureDetector(
-                onTap: () => Navigator.pop(context),
-                child: Container(
-                  padding: const EdgeInsets.all(4),
-                  child: const Icon(Icons.close, size: 20, color: Colors.black54),
+                GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    child: const Icon(
+                      Icons.close,
+                      size: 20,
+                      color: Colors.black54,
+                    ),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        const Divider(
-          height: 1,
-          thickness: 0.5,
-          color: Colors.black26,
-        ),
-      ],
-    ),
-  );
-}
+          const Divider(height: 1, thickness: 0.5, color: Colors.black26),
+        ],
+      ),
+    );
+  }
 
   Widget _buildRequestInfo(BookingProvider provider) {
     return Container(
@@ -406,9 +404,9 @@ class _StatusItem extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Color(0xFF000000),
+        color: Color(0xFF0000000).withOpacity(0.00),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: Colors.grey[200]!),
-        
       ),
       child: Row(
         children: [
@@ -429,6 +427,7 @@ class _StatusItem extends StatelessWidget {
               color: isPending
                   ? const Color(0xFFFFF4E6)
                   : const Color(0xFF5647E0),
+                  : const Color(0xFF5647E0).withOpacity(0.08),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(

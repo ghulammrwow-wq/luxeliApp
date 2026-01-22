@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/features/bookings/widgets/booking_shared_widgets.dart';
+import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_item_card.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_items_provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/items_needed_provider.dart';
 import 'package:luxeli_app/shared_widgets/custom_text_field.dart';
-import 'package:luxeli_app/features/bookings/views/booking_screen.dart'; // For BookingBottomSheetHeader
-import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_item_card.dart';
 
 class ItemsNeededSheet extends StatelessWidget {
   final String serviceTitle;

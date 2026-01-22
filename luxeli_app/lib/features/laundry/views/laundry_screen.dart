@@ -4,7 +4,7 @@ import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_list.dart'
 import 'package:luxeli_app/shared_widgets/service_header.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
-import 'package:luxeli_app/features/laundry/views/request_laundry_modal.dart';
+import 'package:luxeli_app/features/laundry/views/request_laundry_bottom_sheet.dart';
 import 'package:luxeli_app/shared_widgets/custom_button.dart';
 import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
 import 'package:luxeli_app/core/constants/app_images.dart';
@@ -121,9 +121,11 @@ class LaundryScreen extends StatelessWidget {
         decoration: const BoxDecoration(color: Colors.white),
         child: CustomButton(
           onPressed: () {
-            showDialog(
+            showModalBottomSheet(
               context: context,
-              builder: (ctx) => const RequestLaundryModal(),
+              isScrollControlled: true,
+              backgroundColor: Colors.transparent,
+              builder: (ctx) => const RequestLaundryBottomSheet(),
             );
           },
           label: 'Add new request',

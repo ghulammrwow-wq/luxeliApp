@@ -20,7 +20,7 @@ class CleaningRequestModal extends StatelessWidget {
   Widget build(BuildContext context) {
     final uiProvider = Provider.of<HousekeepingUIProvider>(context);
 
-    Future<void> _selectTime(BuildContext context, bool isStart) async {
+    Future<void> selectTime(BuildContext context, bool isStart) async {
       final TimeOfDay? picked = await showTimePicker(
         context: context,
         initialTime: TimeOfDay.now(),
@@ -38,7 +38,7 @@ class CleaningRequestModal extends StatelessWidget {
       }
     }
 
-    DateTime _parseSelectedTime(String timeStr, DateTime selectedDate) {
+    DateTime parseSelectedTime(String timeStr, DateTime selectedDate) {
       try {
         final parts = timeStr.trim().split(' ');
         final timeParts = parts[0].split(':');
@@ -89,7 +89,7 @@ class CleaningRequestModal extends StatelessWidget {
         );
 
         // Use selected date and START time for requestTime
-        final selectedDateTime = _parseSelectedTime(
+        final selectedDateTime = parseSelectedTime(
           uiProvider.startTime,
           uiProvider.selectedDate,
         );
@@ -172,7 +172,7 @@ class CleaningRequestModal extends StatelessWidget {
             const SizedBox(height: 16),
             if (uiProvider.selectedCleaningType == 'Full room' ||
                 uiProvider.selectedCleaningType == 'Quick refresh')
-              _buildTimeSelection(context, uiProvider, _selectTime),
+              _buildTimeSelection(context, uiProvider, selectTime),
             const SizedBox(height: 24),
             CustomButton(
               label: 'Confirm',

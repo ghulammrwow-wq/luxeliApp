@@ -50,12 +50,13 @@ class LaundryScheduleSection extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xff0000000).withOpacity(0.06),
+        color: const Color(0xffFFFFFF),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFEAEAEA)),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
+          dropdownColor: Colors.white,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           icon: const Icon(Icons.keyboard_arrow_down),
           hint: const Text('Select'),

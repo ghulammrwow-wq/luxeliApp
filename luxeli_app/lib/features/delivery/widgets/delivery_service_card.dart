@@ -77,7 +77,7 @@ class DeliveryServiceCard extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.red.withOpacity(0.6),
+                        color: Colors.red,
                         borderRadius: BorderRadius.only(
                           topLeft: Radius.circular(4),
                           bottomRight: Radius.circular(6),

@@ -76,7 +76,7 @@ class CleaningRequestProvider extends ChangeNotifier {
       final guestName = qrProvider.assignedGuest?.guestName;
       final guestPhone = qrProvider.assignedGuest?.guestPhone;
 
-      DateTime _parseTimeHelper(String timeStr, String dateStr) {
+      DateTime parseTimeHelper(String timeStr, String dateStr) {
         final now = DateTime.now();
         try {
           // Parse date
@@ -110,7 +110,7 @@ class CleaningRequestProvider extends ChangeNotifier {
       DateTime requestTime = DateTime.now();
       if (_schedules.isNotEmpty && _schedules[0].time != null) {
         firstTimeStr = _schedules[0].time!.split(' - ')[0];
-        requestTime = _parseTimeHelper(firstTimeStr, _schedules[0].date);
+        requestTime = parseTimeHelper(firstTimeStr, _schedules[0].date);
       }
 
       final notes = 'Cleaning: $schedulesInfo. Note: $_specialInstructions';

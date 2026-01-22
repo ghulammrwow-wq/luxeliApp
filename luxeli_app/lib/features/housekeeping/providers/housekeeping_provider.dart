@@ -93,8 +93,9 @@ class HousekeepingProvider with ChangeNotifier {
         ApiEndpoints.requestsManagement,
         body: payload,
       );
-      if (!resp.success)
+      if (!resp.success) {
         throw Exception(resp.error ?? 'Failed to add items request');
+      }
       await fetchRequests(forceRefresh: true);
     } catch (e) {
       _error = e.toString();
@@ -245,8 +246,9 @@ class HousekeepingProvider with ChangeNotifier {
         final endpoint =
             '${ApiEndpoints.requestsManagement}/${request.id}/status';
         final resp = await _apiClient.patch(endpoint, body: {'status': status});
-        if (!resp.success)
+        if (!resp.success) {
           throw Exception(resp.error ?? 'Failed to update status');
+        }
       } else {
         // Handle other request status updates if needed
       }

@@ -373,9 +373,9 @@ class RequestCard extends StatelessWidget {
     Color _getStatusBordorColor() {
     switch (request.status) {
       case RequestStatus.pending:
-        return Color(0xFFD1924F40)!.withOpacity(0.2);
+        return Color(0xFFD1924F40);
       case RequestStatus.completed:
-        return Color(0xFF16A34A)!.withOpacity(0.2);
+        return Color(0xFF16A34A);
       case RequestStatus.cancelled:
         return Color(0xFFEC1C2C);
     }

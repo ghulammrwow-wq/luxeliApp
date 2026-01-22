@@ -49,10 +49,8 @@ class LaundryServiceSelector extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   color: selected
-                      ? const Color(0xFF56C6FF).withOpacity(
-                          0.08,
-                        ) // light blue background (8%)
-                      : const Color(0xff0000000).withOpacity(0.06),
+                      ? const Color(0xFF56C6FF)
+                      : const Color(0xff000000),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: selected

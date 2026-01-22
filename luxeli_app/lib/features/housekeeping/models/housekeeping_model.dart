@@ -54,7 +54,7 @@ class HousekeepingRequest {
       guestName: guestName ?? this.guestName,
       guestPhone: guestPhone ?? this.guestPhone,
       items: items ?? this.items,
-      cleaningType: cleaningType ?? this.cleaningType,
+      cleaningType: cleaningType ?? cleaningType,
     );
   }
 

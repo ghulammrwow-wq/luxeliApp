@@ -101,7 +101,7 @@ class DeliveryDetailView extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: Colors.grey[300]!),
-        color: Color(0xFF212121).withOpacity(0.01),
+        color: Color(0xFF212121),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -184,7 +184,7 @@ class DeliveryDetailView extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             border: Border.all(color: Colors.grey[300]!),
-            color: Color(0xFF212121).withOpacity(0.01),
+            color: Color(0xFF212121),
             borderRadius: BorderRadius.circular(12),
           ),
           padding: const EdgeInsets.all(16),
@@ -271,7 +271,7 @@ class DeliveryDetailView extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               border: Border.all(color: Colors.grey[300]!),
-              color: Color(0xFF212121).withOpacity(0.01),
+              color: Color(0xFF212121),
               borderRadius: BorderRadius.circular(12),
             ),
             padding: const EdgeInsets.all(16),

@@ -31,7 +31,7 @@ class HousekeepingItemCard extends StatelessWidget {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.04),
+              color: Colors.black,
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),

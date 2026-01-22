@@ -89,13 +89,13 @@ class RequestFilterForm extends StatelessWidget {
                     fontSize: 14,
                     color: value != null
                         ? Colors.black
-                        : Colors.black.withOpacity(0.4),
+                        : Colors.black,
                   ),
                 ),
                 Icon(
                   Icons.keyboard_arrow_down,
                   size: 20,
-                  color: Colors.black.withOpacity(0.6),
+                  color: Colors.black,
                 ),
               ],
             ),
@@ -143,13 +143,13 @@ class RequestFilterForm extends StatelessWidget {
                     fontSize: 14,
                     color: value != null
                         ? Colors.black
-                        : Colors.black.withOpacity(0.4),
+                        : Colors.black,
                   ),
                 ),
                 Icon(
                   Icons.calendar_today_outlined,
                   size: 18,
-                  color: Colors.black.withOpacity(0.6),
+                  color: Colors.black,
                 ),
               ],
             ),

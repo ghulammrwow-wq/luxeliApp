@@ -27,7 +27,7 @@ class LaundryUnitCounter extends StatelessWidget {
         const SizedBox(height: 8),
         Container(
           decoration: BoxDecoration(
-            color: const Color(0xff21212114).withOpacity(0.08),
+            color: const Color(0xff212121),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: const Color(0xFFEAEAEA)),
           ),
@@ -53,7 +53,7 @@ class LaundryUnitCounter extends StatelessWidget {
                   height: 32,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: const Color(0xff21212114).withOpacity(0.08),
+                    color: const Color(0xff212121),
                   ),
                   child: Icon(Icons.remove),
                 ),

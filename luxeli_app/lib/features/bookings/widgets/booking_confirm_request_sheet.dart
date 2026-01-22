@@ -233,11 +233,11 @@ class BookingConfirmRequestSheet extends StatelessWidget {
     );
   }
 
-  void _handleSendRequest(
+  Future<void> _handleSendRequest(
     BuildContext context,
     BookingProvider provider,
     Booking booking,
-  ) {
+  ) async {
     if (provider.selectedDate != null && provider.selectedTime != null) {
       final newBooking = Booking(
         id: "BK-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}",
@@ -254,9 +254,9 @@ class BookingConfirmRequestSheet extends StatelessWidget {
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
       );
-      provider.addBooking(newBooking).then((_) {
-        Navigator.pop(context);
-      });
+      await provider.addBooking(newBooking);
+      if (!context.mounted) return;
+      Navigator.pop(context);
     }
   }
 }

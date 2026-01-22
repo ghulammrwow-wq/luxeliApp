@@ -237,7 +237,7 @@ class DeliveryConfirmRequestSheet extends StatelessWidget {
                   ),
                   const SizedBox(height: 32),
                   CustomButton(
-                    onPressed: () {
+                    onPressed: () async {
                       if (cartItems.isNotEmpty) {
                         final selectedRest = provider.restaurants.firstWhere(
                           (r) => r['id'] == provider.selectedRestaurantId,
@@ -256,9 +256,9 @@ class DeliveryConfirmRequestSheet extends StatelessWidget {
                           createdAt: DateTime.now(),
                           updatedAt: DateTime.now(),
                         );
-                        provider.addRequest(newRequest).then((_) {
-                          Navigator.pop(context);
-                        });
+                        await provider.addRequest(newRequest);
+                        if (!context.mounted) return;
+                        Navigator.pop(context);
                       }
                     },
                     label: "Send order",

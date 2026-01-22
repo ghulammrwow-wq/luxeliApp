@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_items_provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/items_needed_provider.dart';
 import 'package:luxeli_app/shared_widgets/custom_text_field.dart';
+import 'package:luxeli_app/shared_widgets/custom_button.dart';
+import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_confirm_sheet.dart';
 
 class ItemsNeededSheet extends StatefulWidget {
   final String serviceTitle;
@@ -265,14 +267,14 @@ class _ItemsNeededSheetState extends State<ItemsNeededSheet> {
             ],
           ),
           const SizedBox(width: 24),
-          // Expanded(
-          //   child: CustomButton(
-          //     onPressed: () {
-          //       HousekeepingConfirmSheet.show(context);
-          //     },
-          //     label: "Request items",
-          //   ),
-          // ),
+          Expanded(
+            child: CustomButton(
+              onPressed: () {
+                HousekeepingConfirmSheet.show(context);
+              },
+              label: "Request items",
+            ),
+          ),
         ],
       ),
     );

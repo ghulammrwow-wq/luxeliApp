@@ -6,7 +6,7 @@ import 'package:luxeli_app/features/housekeeping/providers/housekeeping_items_pr
 import 'package:luxeli_app/features/housekeeping/providers/items_needed_provider.dart';
 import 'package:luxeli_app/shared_widgets/custom_text_field.dart';
 
-class ItemsNeededSheet extends StatelessWidget {
+class ItemsNeededSheet extends StatefulWidget {
   final String serviceTitle;
   const ItemsNeededSheet({super.key, required this.serviceTitle});
 
@@ -16,8 +16,9 @@ class ItemsNeededSheet extends StatelessWidget {
 
     housekeepingItemsProvider.clearSelection();
 
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await itemsNeededProvider.fetchItems();
+    // Fetch items data
+    itemsNeededProvider.fetchItems().then((_) {
+      // Set the fetched items to the housekeeping provider
       housekeepingItemsProvider.setAvailableItems(itemsNeededProvider.items);
     });
 
@@ -25,11 +26,22 @@ class ItemsNeededSheet extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
       builder: (_) => ItemsNeededSheet(serviceTitle: title),
     );
+  }
+
+  @override
+  State<ItemsNeededSheet> createState() => _ItemsNeededSheetState();
+}
+
+class _ItemsNeededSheetState extends State<ItemsNeededSheet> {
+  bool _isSearchExpanded = false;
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -67,36 +79,80 @@ class ItemsNeededSheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      "Request items",
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                        fontFamily: "Fustat",
-                        color: Color(0xFF111111),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      "Select the items you need for your room comfort.",
+                      "Select items you need for your room or stay.",
                       style: TextStyle(
                         fontSize: 14,
                         fontFamily: "Fustat",
                         color: Color(0xFF9EA3A8),
                       ),
+                      textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 24),
+                    SizedBox(height: 6),
+                    Divider(color: Colors.grey),
 
-                    // Search Bar
-                    CustomTextField(
-                      hintText: "Search items...",
-                      suffixIcon: const Icon(
-                        Icons.search,
-                        color: Color(0xFF9EA3A8),
-                      ),
-                      onChanged: (val) =>
-                          housekeepingProvider.setSearchText(val),
+                    // Header with search
+                    Row(
+                      children: [
+                        Text(
+                          "Items",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontFamily: "Fustat",
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black,
+                          ),
+                        ),
+                        const Spacer(),
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 300),
+                          color: Colors.white,
+                          width: _isSearchExpanded ? 250 : 50,
+                          child: _isSearchExpanded
+                              ? CustomTextField(
+                                  hintText: "Search items...",
+                                  controller: _searchController,
+                                  onChanged: (val) =>
+                                      housekeepingProvider.setSearchText(val),
+                                  suffixIcon: IconButton(
+                                    icon: const Icon(
+                                      Icons.close,
+                                      color: Color(0xFF9EA3A8),
+                                      size: 20,
+                                    ),
+                                    onPressed: () {
+                                      setState(() {
+                                        _isSearchExpanded = false;
+                                        _searchController.clear();
+                                        housekeepingProvider.setSearchText('');
+                                      });
+                                    },
+                                  ),
+                                )
+                              : GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      _isSearchExpanded = true;
+                                    });
+                                  },
+                                  child: Container(
+                                    width: 50,
+                                    height: 40,
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFFFFFFFF),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: const Icon(
+                                      Icons.search,
+                                      color: Color(0xFF9EA3A8),
+                                      size: 20,
+                                    ),
+                                  ),
+                                ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 24),
+
+                    const SizedBox(height: 16),
 
                     // Categories
                     _buildCategoryList(housekeepingProvider),

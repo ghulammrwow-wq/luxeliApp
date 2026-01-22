@@ -26,7 +26,7 @@ class RequestFilterModal extends StatelessWidget {
         context.read<RequestProvider>().closeFilterModal();
       },
       child: Container(
-        color: Colors.black.withOpacity(0.5),
+        color: Colors.black,
         child: GestureDetector(
           onTap: () {},
           child: Center(

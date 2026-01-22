@@ -12,7 +12,6 @@ class HousekeepingItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<HousekeepingItemsProvider>(context);
-    final quantity = provider.selectedItems[item.id] ?? 0;
     final isHighlighted = provider.highlightedItemId == item.id;
 
     return GestureDetector(
@@ -22,62 +21,69 @@ class HousekeepingItemCard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isHighlighted
                 ? const Color(0xFFCD3C14)
                 : const Color(0xFFF1F1F1),
             width: isHighlighted ? 2 : 1,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.04),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
+        
         ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: Stack(
-                children: [
-                  ClipRRect(
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(16),
-                    ),
-                    child: _buildImage(item.imageUrl),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.grey[100], // Grey outer shell
+                    border: Border.all(color: const Color(0xFF000000)),
+                    borderRadius: const BorderRadius.all(Radius.circular(10)),
                   ),
-
-                  if (quantity > 0)
-                    Positioned(
-                      top: 8,
-                      right: 8,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF1B3B61),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          "X${quantity.toString().padLeft(2, '0')}",
-                          style: const TextStyle(
+                  child: Stack(
+                    children: [
+                      Center( // Center the image
+                        child: Container(
+                          width: 60, // Small image size
+                          height: 60,
+                          decoration: BoxDecoration(
                             color: Colors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: _buildImage(item.imageUrl),
                           ),
                         ),
                       ),
-                    ),
-                ],
+                      
+                      Positioned(
+                        bottom: 8,
+                        right: 14,
+                        child: Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Colors.grey[200],
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: const Icon(
+                            Icons.add,
+                            color: Colors.black,
+                            size: 16,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.symmetric(horizontal: 12, ),
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -105,32 +111,7 @@ class HousekeepingItemCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],
-                  const SizedBox(height: 8),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      _buildActionBtn(
-                        icon: Icons.remove,
-                        onTap: () => provider.updateItemQuantity(item.id, -1),
-                        color: const Color(0xFFF6F7F8),
-                        iconColor: const Color(0xFF8A9096),
-                      ),
-                      Text(
-                        quantity.toString().padLeft(2, '0'),
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          fontFamily: "Fustat",
-                        ),
-                      ),
-                      _buildActionBtn(
-                        icon: Icons.add,
-                        onTap: () => provider.updateItemQuantity(item.id, 1),
-                        color: const Color(0xFF1B3B61),
-                        iconColor: Colors.white,
-                      ),
-                    ],
-                  ),
+                 
                 ],
               ),
             ),
@@ -176,7 +157,7 @@ class HousekeepingItemCard extends StatelessWidget {
     return Image.network(
       imageUrl,
       width: double.infinity,
-      fit: BoxFit.cover,
+      fit: BoxFit.contain,
       headers: const {
         'User-Agent':
             'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Mobile Safari/537.36',
@@ -192,7 +173,11 @@ class HousekeepingItemCard extends StatelessWidget {
 
   Widget _buildPlaceholder() {
     return Container(
-      color: Colors.grey[200],
+     decoration: BoxDecoration(
+       color: Colors.grey[200],
+       borderRadius: BorderRadius.circular(16),
+     ),
+     
       child: const Center(
         child: Icon(Icons.cleaning_services, color: Colors.grey, size: 40),
       ),

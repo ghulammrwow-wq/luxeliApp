@@ -89,7 +89,7 @@ class ScannerFrame extends StatelessWidget {
 class ScannerOverlayPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = const Color(0xFFDADADA).withOpacity(0.25);
+    final paint = Paint()..color = const Color(0xFFDADADA);
     final rect = Rect.fromLTWH(0, 0, size.width, size.height);
     final holeRect = Rect.fromLTWH(20, 20, size.width - 40, size.height - 40);
     final path = Path()

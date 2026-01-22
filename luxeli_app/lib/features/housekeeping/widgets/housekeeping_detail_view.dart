@@ -441,7 +441,7 @@ class _StatusItem extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Color(0xFF000000).withOpacity(0.00),
+        color: Color(0xFF000000),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: Colors.grey[200]!),
       ),
@@ -463,7 +463,7 @@ class _StatusItem extends StatelessWidget {
             decoration: BoxDecoration(
               color: isPending
                   ? const Color(0xFFFFF4E6)
-                  : const Color(0xFF5647E0).withOpacity(0.08),
+                  : const Color(0xFF5647E0),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(

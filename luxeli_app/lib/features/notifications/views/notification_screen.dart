@@ -27,7 +27,7 @@ class NotificationsScreen extends StatelessWidget {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF000000).withOpacity(0.02),
+                      color: const Color(0xFF000000),
                       shape: BoxShape.circle,
                       border: Border.all(
                         color: const Color(0xFFE0E0E0),

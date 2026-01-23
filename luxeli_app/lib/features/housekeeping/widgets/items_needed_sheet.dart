@@ -89,7 +89,7 @@ class _ItemsNeededSheetState extends State<ItemsNeededSheet> {
                       textAlign: TextAlign.center,
                     ),
                     SizedBox(height: 6),
-                    Divider(color: Colors.grey),
+                    Divider(color: Colors.grey[200]),
 
                     // Header with search
                     Row(
@@ -168,7 +168,7 @@ class _ItemsNeededSheetState extends State<ItemsNeededSheet> {
                             crossAxisCount: 2,
                             crossAxisSpacing: 12,
                             mainAxisSpacing: 12,
-                            childAspectRatio: 0.8,
+                            childAspectRatio: 1,
                           ),
                       itemCount: housekeepingProvider.filteredItems.length,
                       itemBuilder: (context, index) {

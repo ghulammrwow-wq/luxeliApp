@@ -39,7 +39,6 @@ class HousekeepingItemCard extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     color: Colors.grey[100], // Grey outer shell
-                    border: Border.all(color: const Color(0xFF000000)),
                     borderRadius: const BorderRadius.all(Radius.circular(10)),
                   ),
                   child: Stack(
@@ -60,18 +59,18 @@ class HousekeepingItemCard extends StatelessWidget {
                       ),
                       
                       Positioned(
-                        bottom: 8,
-                        right: 14,
+                        bottom: 4,
+                        right: 8,
                         child: Container(
-                          padding: const EdgeInsets.all(12),
+                          padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: Colors.grey[200],
-                            borderRadius: BorderRadius.circular(20),
+                            color: isHighlighted ? Colors.grey[200] : Colors.white,
+                            borderRadius: BorderRadius.circular(16),
                           ),
                           child: const Icon(
                             Icons.add,
                             color: Colors.black,
-                            size: 16,
+                            size: 14,
                           ),
                         ),
                       ),
@@ -121,21 +120,6 @@ class HousekeepingItemCard extends StatelessWidget {
     );
   }
 
-  Widget _buildActionBtn({
-    required IconData icon,
-    required VoidCallback onTap,
-    required Color color,
-    required Color iconColor,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        child: Icon(icon, size: 16, color: iconColor),
-      ),
-    );
-  }
 
   Widget _buildImage(String imageUrl) {
     // 1. Handle Base64 Image

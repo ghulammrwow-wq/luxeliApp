@@ -66,9 +66,10 @@ class RequestCard extends StatelessWidget {
                     color: _getStatusBackgroundColor(),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: _getStatusBordorColor(), // black border
-                      width: 1, // border thickness
-                    ),
+      color:  _getStatusBordorColor(), // black border
+      width: 1, // border thickness
+    ),
+                    
                   ),
                   child: Text(
                     request.statusText,
@@ -327,13 +328,14 @@ class RequestCard extends StatelessWidget {
         return Color(0xFFEC1C2C);
     }
   }
-
-  Color _getStatusBordorColor() {
+    Color _getStatusBordorColor() {
     switch (request.status) {
       case RequestStatus.pending:
-        return Color(0xffd1924f40).withOpacity(0.2);
+
+        return Color(0xFFD1924F);
       case RequestStatus.completed:
-        return Color(0xFF16A34A).withOpacity(0.2);
+        return Color(0xFF16A34A);
+
       case RequestStatus.cancelled:
         return Color(0xFFEC1C2C);
     }

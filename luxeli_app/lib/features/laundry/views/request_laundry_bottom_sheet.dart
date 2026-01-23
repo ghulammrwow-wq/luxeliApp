@@ -50,7 +50,7 @@ class RequestLaundryBottomSheet extends StatelessWidget {
                     const LaundryUnitCounter(),
                     const SizedBox(height: 8),
                     const LaundryScheduleSection(),
-                    const SizedBox(height: 24),
+                    
                    
                     
                   ],

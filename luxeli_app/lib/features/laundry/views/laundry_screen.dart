@@ -4,8 +4,6 @@ import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_list.dart'
 import 'package:luxeli_app/shared_widgets/service_header.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
-import 'package:luxeli_app/features/laundry/views/request_laundry_bottom_sheet.dart';
-import 'package:luxeli_app/shared_widgets/custom_button.dart';
 import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
 import 'package:luxeli_app/core/constants/app_images.dart';
 import 'package:luxeli_app/shared_widgets/custom_filter_dialog.dart';
@@ -116,19 +114,29 @@ class LaundryScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: Container(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-        decoration: const BoxDecoration(color: Colors.white),
-        child: CustomButton(
+     bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: ElevatedButton(
           onPressed: () {
-            showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (ctx) => const RequestLaundryBottomSheet(),
-            );
+           
           },
-          label: 'Add new request',
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFF0A3B78),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            elevation: 0,
+          ),
+          child: const Text(
+            'Add new request',
+            style: TextStyle(
+              fontSize: 16,
+              fontFamily: 'Fustat',
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
+            ),
+          ),
         ),
       ),
     );

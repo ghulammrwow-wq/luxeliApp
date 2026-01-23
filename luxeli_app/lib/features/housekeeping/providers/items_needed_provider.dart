@@ -60,4 +60,20 @@ class ItemsNeededProvider extends ChangeNotifier {
       notifyListeners();
     }
   }
+
+  Future<void> createRequest(Map<String, dynamic> requestData) async {
+    _isLoading = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      await _service.createRequest(requestData);
+    } catch (e) {
+      _error = e.toString();
+      rethrow;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
 }

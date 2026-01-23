@@ -3,7 +3,6 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
-import 'package:luxeli_app/shared_widgets/custom_button.dart';
 
 class HousekeepingDetailView extends StatelessWidget {
   final HousekeepingRequest request;
@@ -45,7 +44,7 @@ class HousekeepingDetailView extends StatelessWidget {
                   children: [
                     _buildRequestInfo(provider),
                     const SizedBox(height: 16),
-                    _buildServiceDetails(context, provider),
+                    _buildServiceDetails(provider),
                   ],
                 ),
               ),
@@ -57,23 +56,23 @@ class HousekeepingDetailView extends StatelessWidget {
     );
   }
 
- Widget _buildHeader(BuildContext context) {
-  return Container(
-    decoration: const BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.only(
-        topLeft: Radius.circular(20),
-        topRight: Radius.circular(20),
+  Widget _buildHeader(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
       ),
-    ),
-    child: Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Stack(
-            children: [
-              Center(
-                child: const Text(
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
                   'Request details',
                   style: TextStyle(
                     fontSize: 16,
@@ -82,31 +81,25 @@ class HousekeepingDetailView extends StatelessWidget {
                     color: Colors.black,
                   ),
                 ),
-              ),
-              Positioned(
-                right: 0,
-                top: 0,
-                bottom: 0,
-                child: GestureDetector(
+                GestureDetector(
                   onTap: () => Navigator.pop(context),
                   child: Container(
                     padding: const EdgeInsets.all(4),
                     child: const Icon(Icons.close, size: 20, color: Colors.black54),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        const Divider(
-          height: 1,
-          thickness: 0.5,
-          color: Colors.black26,
-        ),
-      ],
-    ),
-  );
-}
+          const Divider(
+            height: 1,
+            thickness: 0.5,
+            color: Colors.black26,
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _buildRequestInfo(HousekeepingProvider provider) {
     return Container(
@@ -177,7 +170,7 @@ class HousekeepingDetailView extends StatelessWidget {
     );
   }
 
-  Widget _buildServiceDetails(BuildContext context, HousekeepingProvider provider) {
+  Widget _buildServiceDetails(HousekeepingProvider provider) {
     return Column(
       children: [
         // Container 1: Items
@@ -300,18 +293,6 @@ class HousekeepingDetailView extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: 16),
-          // Cancel Button
-          CustomButton(
-            text: 'Cancel Request',
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            backgroundColor: Color(0xFFFF0D0D),
-            textColor: Colors.white,
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            borderRadius: 8,
           ),
         ],
       ],

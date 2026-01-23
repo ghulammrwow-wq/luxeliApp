@@ -3,43 +3,11 @@ import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../models/request_model.dart';
 import '../providers/request_provider.dart';
-import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_detail_view.dart';
-import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
-import 'package:luxeli_app/features/laundry/widgets/laundry_detail_view.dart';
-import 'package:luxeli_app/features/delivery/widgets/delivery_detail_view.dart';
-import 'package:luxeli_app/features/delivery/models/delivery_model.dart';
 
 class RequestCard extends StatelessWidget {
   final RequestModel request;
 
   const RequestCard({super.key, required this.request});
-
-  /// Convert RequestModel to HousekeepingRequest for housekeeping requests
-  HousekeepingRequest _convertToHousekeepingRequest(RequestModel request) {
-    return HousekeepingRequest(
-      id: request.id,
-      serviceType: request.requestTypeDetail ?? 'Standard cleaning',
-      requestTime: request.date,
-      status: request.statusText,
-      notes: 'Request type: ${request.requestTypeDetail ?? "Standard cleaning"}',
-    );
-  }
-
-  /// Convert RequestModel to DeliveryRequest for delivery requests
-  DeliveryRequest _convertToDeliveryRequest(RequestModel request) {
-    return DeliveryRequest(
-      id: request.id,
-      restaurantName: request.requestTypeDetail ?? 'Restaurant',
-      items: [], // You'll need to populate this based on your data
-      totalPrice: 0.0, // You'll need to populate this based on your data
-      createdAt: request.date,
-      updatedAt: request.date,
-      status: request.statusText,
-      customerNotes: 'Request type: ${request.requestTypeDetail ?? "Delivery"}',
-      deliveryDate: request.date,
-      timeSlot: 'Standard', // Default time slot
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -214,17 +182,7 @@ class RequestCard extends StatelessWidget {
         Expanded(
           child: GestureDetector(
             onTap: () {
-              if (request.type == RequestType.housekeeping) {
-                final housekeepingRequest = _convertToHousekeepingRequest(request);
-                HousekeepingDetailView.show(context, housekeepingRequest);
-              } else if (request.type == RequestType.laundry) {
-                LaundryDetailView.show(context, request);
-              } else if (request.type == RequestType.delivery) {
-                final deliveryRequest = _convertToDeliveryRequest(request);
-                DeliveryDetailView.show(context, deliveryRequest);
-              } else {
-                context.read<RequestProvider>().viewRequestDetails(request.id);
-              }
+              context.read<RequestProvider>().viewRequestDetails(request.id);
             },
             child: Container(
               padding: EdgeInsets.symmetric(vertical: 12),
@@ -373,9 +331,6 @@ class RequestCard extends StatelessWidget {
   Color _getStatusBordorColor() {
     switch (request.status) {
       case RequestStatus.pending:
-        return Color(0xFFD1924F40);
-      case RequestStatus.completed:
-        return Color(0xFF16A34A);
         return Color(0xffd1924f40).withOpacity(0.2);
       case RequestStatus.completed:
         return Color(0xFF16A34A).withOpacity(0.2);

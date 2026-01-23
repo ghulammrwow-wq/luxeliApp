@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:luxeli_app/features/bookings/widgets/booking_shared_widgets.dart';
+import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_item_card.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_items_provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/items_needed_provider.dart';
 import 'package:luxeli_app/shared_widgets/custom_text_field.dart';
-
-import 'package:luxeli_app/features/bookings/views/booking_screen.dart'; // For BookingBottomSheetHeader
-import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_item_card.dart';
+import 'package:luxeli_app/shared_widgets/custom_button.dart';
+import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_confirm_sheet.dart';
 
 class ItemsNeededSheet extends StatefulWidget {
   final String serviceTitle;
@@ -16,13 +17,13 @@ class ItemsNeededSheet extends StatefulWidget {
     final housekeepingItemsProvider = context.read<HousekeepingItemsProvider>();
 
     housekeepingItemsProvider.clearSelection();
-    
+
     // Fetch items data
     itemsNeededProvider.fetchItems().then((_) {
       // Set the fetched items to the housekeeping provider
       housekeepingItemsProvider.setAvailableItems(itemsNeededProvider.items);
     });
-    
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -266,14 +267,14 @@ class _ItemsNeededSheetState extends State<ItemsNeededSheet> {
             ],
           ),
           const SizedBox(width: 24),
-          // Expanded(
-          //   child: CustomButton(
-          //     onPressed: () {
-          //       HousekeepingConfirmSheet.show(context);
-          //     },
-          //     label: "Request items",
-          //   ),
-          // ),
+          Expanded(
+            child: CustomButton(
+              onPressed: () {
+                HousekeepingConfirmSheet.show(context);
+              },
+              label: "Request items",
+            ),
+          ),
         ],
       ),
     );

@@ -4,6 +4,7 @@ import 'package:luxeli_app/features/housekeeping/widgets/housekeeping_list.dart'
 import 'package:luxeli_app/shared_widgets/service_header.dart';
 import 'package:provider/provider.dart';
 import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
+import 'package:luxeli_app/features/laundry/views/request_laundry_bottom_sheet.dart';
 import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
 import 'package:luxeli_app/core/constants/app_images.dart';
 import 'package:luxeli_app/shared_widgets/custom_filter_dialog.dart';
@@ -118,7 +119,12 @@ class LaundryScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: ElevatedButton(
           onPressed: () {
-           
+            showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              backgroundColor: Colors.transparent,
+              builder: (ctx) => const RequestLaundryBottomSheet(),
+            );
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF0A3B78),

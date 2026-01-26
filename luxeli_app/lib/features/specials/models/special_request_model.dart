@@ -47,8 +47,17 @@ class SpecialRequestModel {
       rTime = DateTime.now();
     }
 
+    // Prioritize 4-digit integer ID fields if they exist
+    final displayId =
+        (json['requestNo'] ??
+                json['orderId'] ??
+                json['id'] ??
+                json['_id'] ??
+                '')
+            .toString();
+
     return SpecialRequestModel(
-      id: (json['_id'] ?? json['id'] ?? '').toString(),
+      id: displayId,
       status: json['status'] ?? 'Pending',
       requestTime: rTime,
       title: title,

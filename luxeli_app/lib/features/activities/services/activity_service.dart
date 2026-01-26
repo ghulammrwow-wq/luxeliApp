@@ -17,12 +17,25 @@ class ActivityService {
 
     final data = response.data;
 
-    if (data['data'] is List) {
-      return data['data'];
-    } else if (data['data'] != null && data['data']['activities'] is List) {
-      return data['data']['activities'];
+    List<dynamic> list = [];
+    if (data is Map) {
+      if (data['data'] is List) {
+        list = data['data'];
+      } else if (data['data'] is Map) {
+        list =
+            data['data']['activities'] ??
+            data['data']['requests'] ??
+            data['data']['data'] ??
+            [];
+      } else if (data['activities'] is List) {
+        list = data['activities'];
+      } else if (data['requests'] is List) {
+        list = data['requests'];
+      }
+    } else if (data is List) {
+      list = data;
     }
 
-    return [];
+    return list;
   }
 }

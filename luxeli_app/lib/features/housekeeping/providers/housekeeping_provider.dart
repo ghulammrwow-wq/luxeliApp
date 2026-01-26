@@ -111,7 +111,7 @@ class HousekeepingProvider with ChangeNotifier {
     String? partnerId,
     bool forceRefresh = false,
   }) async {
-    if (_isInitialized && _error == null && !forceRefresh) return;
+    if (_isInitialized && !forceRefresh) return;
 
     final prefs = await SharedPreferences.getInstance();
     final token = prefs.getString('auth_token');
@@ -225,10 +225,10 @@ class HousekeepingProvider with ChangeNotifier {
       }
 
       _requests.sort((a, b) => b.requestTime.compareTo(a.requestTime));
-      _isInitialized = true;
     } catch (e) {
       _error = e.toString();
     } finally {
+      _isInitialized = true;
       _isLoading = false;
       notifyListeners();
     }

@@ -3,6 +3,7 @@ import 'package:luxeli_app/core/constants/app_config.dart';
 import 'package:luxeli_app/core/services/api_client.dart';
 import 'package:luxeli_app/features/delivery/models/delivery_model.dart';
 import 'package:luxeli_app/features/delivery/services/delivery_service.dart';
+import 'package:luxeli_app/core/constants/api_endpoints.dart';
 
 class DeliveryProvider with ChangeNotifier {
   late final DeliveryService _service;
@@ -10,7 +11,7 @@ class DeliveryProvider with ChangeNotifier {
 
   List<DeliveryRequest> _requests = [];
   bool _isLoading = false;
-  final bool _isInitialized = false;
+  bool _isInitialized = false;
   String? _error;
   String? _partnerId;
 
@@ -108,11 +109,16 @@ class DeliveryProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> fetchDeliveryRequests([String? partnerId]) async {
+  Future<void> fetchDeliveryRequests({
+    String? partnerId,
+    bool forceRefresh = false,
+  }) async {
     final pId = partnerId ?? _partnerId;
     if (pId == null) {
       return;
     }
+
+    if (_isInitialized && !forceRefresh) return;
 
     _isLoading = true;
     _error = null;
@@ -121,37 +127,45 @@ class DeliveryProvider with ChangeNotifier {
     try {
       final rawData = await _service.fetchDeliveryRequests(pId);
 
-      if (rawData.isNotEmpty) {
-        final firstItem = rawData.first;
-        if (firstItem is Map && firstItem.containsKey('restaurantName')) {
-          // It's a list of restaurants
-          _restaurants = rawData.map<Map<String, String>>((json) {
-            return {
-              "id": json['_id']?.toString() ?? json['id']?.toString() ?? '',
-              "name": json['restaurantName']?.toString() ?? 'Unknown',
-              "image": json['restaurantImage']?.toString() ?? '',
-            };
-          }).toList();
+      _restaurants = [];
+      _availableItems = [];
 
-          if (_restaurants.isNotEmpty && _selectedRestaurantId == null) {
-            _selectedRestaurantId = _restaurants.first['id'];
-          }
-        } else {
-          // Fallback: Assume it's items
-          try {
-            _availableItems = rawData
-                .map((json) => DeliveryItem.fromJson(json))
-                .toList();
-          } catch (e) {
-            print("Error parsing items: $e");
+      for (var json in rawData) {
+        if (json is Map) {
+          final restId = (json['_id'] ?? json['id'] ?? '').toString();
+          final restName = (json['restaurantName'] ?? json['name'] ?? 'Unknown')
+              .toString();
+
+          _restaurants.add({
+            "id": restId,
+            "name": restName,
+            "image": (json['restaurantImage'] ?? json['image'] ?? '')
+                .toString(),
+          });
+
+          // Extract items from this restaurant if they exist (e.g., in 'items' or 'menu' field)
+          final items = json['items'] ?? json['menu'] ?? json['products'];
+          if (items is List) {
+            for (var itemJson in items) {
+              if (itemJson is Map) {
+                // Infuse restaurantId if missing
+                final Map<String, dynamic> mappedItem = Map.from(itemJson);
+                mappedItem['restaurantId'] ??= restId;
+                _availableItems.add(DeliveryItem.fromJson(mappedItem));
+              }
+            }
           }
         }
-      } else {
-        // Empty
+      }
+
+      if (_restaurants.isNotEmpty && _selectedRestaurantId == null) {
+        _selectedRestaurantId = _restaurants.first['id'];
       }
     } catch (e) {
       _error = e.toString();
+      debugPrint('Error fetching delivery data: $e');
     } finally {
+      _isInitialized = true;
       _isLoading = false;
       notifyListeners();
     }
@@ -281,11 +295,43 @@ class DeliveryProvider with ChangeNotifier {
     _isLoading = true;
     notifyListeners();
 
-    await Future.delayed(const Duration(seconds: 1));
-    _requests.insert(0, request);
+    try {
+      final payload = {
+        'restaurantName': request.restaurantName,
+        'totalPrice': request.totalPrice,
+        'deliveryDate': request.deliveryDate.toIso8601String(),
+        'timeSlot': request.timeSlot,
+        'status': request.status,
+        'customerNotes': request.customerNotes,
+        'items': request.items
+            .map(
+              (ci) => {
+                'id': ci.item.id,
+                'name': ci.item.name,
+                'quantity': ci.quantity,
+                'price': ci.item.price,
+              },
+            )
+            .toList(),
+      };
 
-    _isLoading = false;
-    resetFlow();
-    notifyListeners();
+      final resp = await _apiClient.post(
+        ApiEndpoints.inRoomDeliveryRequests,
+        body: payload,
+      );
+
+      if (!resp.success) {
+        throw Exception(resp.error ?? 'Failed to submit delivery order');
+      }
+
+      await fetchDeliveryRequests();
+      resetFlow();
+    } catch (e) {
+      _error = e.toString();
+      rethrow;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 }

@@ -30,6 +30,7 @@ class BookingServiceListSheet extends StatelessWidget {
       final partnerId = qrProvider.scannedRoom?.partnerId;
       if (partnerId != null) {
         settingProvider.setPartnerId(partnerId);
+        provider.setPartnerId(partnerId);
         settingProvider.fetchServices();
       }
     });

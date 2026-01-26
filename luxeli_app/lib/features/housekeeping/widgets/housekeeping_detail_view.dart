@@ -85,17 +85,17 @@ class HousekeepingDetailView extends StatelessWidget {
                   onTap: () => Navigator.pop(context),
                   child: Container(
                     padding: const EdgeInsets.all(4),
-                    child: const Icon(Icons.close, size: 20, color: Colors.black54),
+                    child: const Icon(
+                      Icons.close,
+                      size: 20,
+                      color: Colors.black54,
+                    ),
                   ),
                 ),
               ],
             ),
           ),
-          const Divider(
-            height: 1,
-            thickness: 0.5,
-            color: Colors.black26,
-          ),
+          const Divider(height: 1, thickness: 0.5, color: Colors.black26),
         ],
       ),
     );
@@ -140,27 +140,34 @@ class HousekeepingDetailView extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               child: Column(
                 children: [
-                  _InfoRow(label: 'Service', value: 'Housekeeping'),
-                  const SizedBox(height: 12),
-                  _InfoRow(label: 'ID', value: request.id.length > 5 ? request.id.substring(0, 5) : request.id),
+                  _InfoRow(label: 'Service', value: request.serviceType),
                   const SizedBox(height: 12),
                   _InfoRow(
-                    label: 'Request Date',
-                    value: DateFormat(
-                      'dd/MM/yyyy hh:mm a',
-                    ).format(request.requestTime),
+                    label: 'ID',
+                    value: request.id.length > 6
+                        ? '#${request.id.substring(request.id.length - 6).toUpperCase()}'
+                        : request.id,
                   ),
                   const SizedBox(height: 12),
-                   _InfoRow(label: 'Request type', value: 'Items needed'),
+                  _InfoRow(label: 'Room', value: request.roomName ?? '-'),
+                  const SizedBox(height: 12),
+                  _InfoRow(label: 'Guest', value: request.guestName ?? '-'),
+                  const SizedBox(height: 12),
+                  _InfoRow(
+                    label: 'Requested Date',
+                    value: DateFormat(
+                      'MMM dd, yyyy',
+                    ).format(request.requestTime),
+                  ),
                   const SizedBox(height: 12),
                   const _StatusHeader(),
                   const SizedBox(height: 8),
                   _StatusItem(
-                    time: DateFormat(
-                      'dd/MM/yyyy hh:mm a',
-                    ).format(request.requestTime),
-                    status: request.status,
-                    isPending: request.status.toLowerCase() == 'pending' || request.status.toLowerCase() == 'new',
+                    time: DateFormat('hh:mm a').format(request.requestTime),
+                    status: request.status.toUpperCase(),
+                    isPending:
+                        request.status.toLowerCase() == 'pending' ||
+                        request.status.toLowerCase() == 'new',
                   ),
                 ],
               ),
@@ -215,7 +222,8 @@ class HousekeepingDetailView extends StatelessWidget {
                     children: [
                       _ServiceSummaryCard(request: request),
                       const SizedBox(height: 16),
-                      if (request.items != null && request.items!.isNotEmpty) ...[
+                      if (request.items != null &&
+                          request.items!.isNotEmpty) ...[
                         const Text(
                           'Items',
                           style: TextStyle(
@@ -275,7 +283,10 @@ class HousekeepingDetailView extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _InfoRow(label: 'Service Type', value: request.serviceType),
+                      _InfoRow(
+                        label: 'Service Type',
+                        value: request.serviceType,
+                      ),
                       const SizedBox(height: 24),
                       const Text(
                         'Additional Notes',
@@ -354,11 +365,9 @@ class _ServiceSummaryCard extends StatelessWidget {
                     color: Colors.black,
                   ),
                 ),
-               
               ],
             ),
           ),
-          
         ],
       ),
     );

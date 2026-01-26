@@ -11,6 +11,7 @@ class SpecialsProvider extends ChangeNotifier {
   bool _isLoading = false;
   String? _error;
   bool _isInitialized = false;
+  String? _partnerId;
 
   SpecialsProvider(AppConfig config) : this._(ApiClient(config));
 
@@ -28,6 +29,7 @@ class SpecialsProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
   bool get isInitialized => _isInitialized;
+  String? get partnerId => _partnerId;
 
   void updateTitle(String value) {
     _title = value;
@@ -52,8 +54,13 @@ class SpecialsProvider extends ChangeNotifier {
     }
   }
 
+  void setPartnerId(String? pid) {
+    _partnerId = pid;
+    notifyListeners();
+  }
+
   Future<void> fetchRequests({bool forceRefresh = false}) async {
-    if (_isInitialized && !forceRefresh && _error == null) return;
+    if (_isInitialized && !forceRefresh) return;
 
     _isLoading = true;
     _error = null;
@@ -67,15 +74,17 @@ class SpecialsProvider extends ChangeNotifier {
         _service.api.setAuthToken(token);
       }
 
-      final fetched = await _service.fetchRequests();
+      _partnerId ??= prefs.getString('partner_id');
+
+      final fetched = await _service.fetchRequests(partnerId: _partnerId);
       _specials.clear();
       _specials.addAll(fetched);
       _specials.sort((a, b) => b.requestTime.compareTo(a.requestTime));
-      _isInitialized = true;
     } catch (e) {
       _error = e.toString();
       debugPrint('SpecialsProvider: Error fetching requests: $e');
     } finally {
+      _isInitialized = true;
       _isLoading = false;
       notifyListeners();
     }
@@ -93,6 +102,7 @@ class SpecialsProvider extends ChangeNotifier {
       final response = await _service.submitRequest(
         title: title,
         description: description,
+        partnerId: _partnerId,
       );
 
       if (response.success) {

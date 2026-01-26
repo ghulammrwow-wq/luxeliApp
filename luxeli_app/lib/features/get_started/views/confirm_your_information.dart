@@ -239,6 +239,11 @@ class ConfirmInfoScreen extends StatelessWidget {
                     listen: false,
                   );
                   specialsProvider.setAccessToken(qrProvider.roomToken);
+                  if (qrProvider.scannedRoom?.partnerId != null) {
+                    specialsProvider.setPartnerId(
+                      qrProvider.scannedRoom!.partnerId,
+                    );
+                  }
 
                   final bookingProvider = Provider.of<BookingProvider>(
                     context,

@@ -3,6 +3,7 @@ import 'package:luxeli_app/core/constants/app_config.dart';
 import 'package:luxeli_app/core/services/api_client.dart';
 import 'package:luxeli_app/features/activities/models/activity_request_model.dart';
 import 'package:luxeli_app/features/activities/services/activity_service.dart';
+import 'package:luxeli_app/core/constants/api_endpoints.dart';
 
 class ActivitiesProvider with ChangeNotifier {
   late final ActivityService _service;
@@ -118,7 +119,35 @@ class ActivitiesProvider with ChangeNotifier {
   }
 
   Future<void> fetchRequests() async {
-    // Placeholder for fetching user history
+    _isLoading = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      final response = await _apiClient.get(ApiEndpoints.activityRequests);
+      if (response.success && response.data != null) {
+        final data = response.data;
+        List<dynamic> list = [];
+        if (data is Map) {
+          if (data['data'] is List) {
+            list = data['data'];
+          } else if (data['data'] is Map) {
+            list = data['data']['requests'] ?? data['data']['data'] ?? [];
+          } else if (data['requests'] is List) {
+            list = data['requests'];
+          }
+        } else if (data is List) {
+          list = data;
+        }
+        _requests = list.map((json) => ActivityRequest.fromJson(json)).toList();
+      }
+    } catch (e) {
+      _error = e.toString();
+    } finally {
+      _isInitialized = true;
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 
   void nextStep() {
@@ -195,12 +224,37 @@ class ActivitiesProvider with ChangeNotifier {
     _isLoading = true;
     notifyListeners();
 
-    // Mock API delay
-    await Future.delayed(const Duration(seconds: 1));
-    _requests.insert(0, request);
+    try {
+      final payload = request.toJson();
+      final resp = await _apiClient.post(
+        ApiEndpoints.activityRequests,
+        body: payload,
+      );
 
-    _isLoading = false;
-    resetFlow();
-    notifyListeners();
+      if (!resp.success) {
+        throw Exception(resp.error ?? 'Failed to add activity request');
+      }
+
+      // If there was a list of user requests, fetch it here
+      // For now, inserting locally if successful
+      if (resp.data != null && resp.data is Map) {
+        final confirmedRequest = ActivityRequest.fromJson(resp.data);
+        _requests.insert(0, confirmedRequest);
+      } else if (resp.data != null &&
+          resp.data is List &&
+          resp.data.isNotEmpty) {
+        final confirmedRequest = ActivityRequest.fromJson(resp.data[0]);
+        _requests.insert(0, confirmedRequest);
+      } else {
+        _requests.insert(0, request);
+      }
+      resetFlow();
+    } catch (e) {
+      _error = e.toString();
+      rethrow;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 }

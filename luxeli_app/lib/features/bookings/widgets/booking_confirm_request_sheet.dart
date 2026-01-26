@@ -249,10 +249,11 @@ class BookingConfirmRequestSheet extends StatelessWidget {
         bookingDate: provider.selectedDate!,
         timeSlot: provider.selectedTime!.format(context),
         customerNotes: "",
-        status: "Pending",
+        status: "new",
         category: booking.category,
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
+        location: booking.location,
       );
       await provider.addBooking(newBooking);
       if (!context.mounted) return;

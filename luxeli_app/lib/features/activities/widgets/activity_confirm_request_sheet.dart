@@ -5,6 +5,7 @@ import 'package:luxeli_app/features/activities/providers/activities_provider.dar
 import 'package:luxeli_app/features/bookings/views/booking_screen.dart'; // For BookingBottomSheetHeader and BookingStepIndicator
 import 'package:luxeli_app/shared_widgets/custom_text_field.dart';
 import 'package:luxeli_app/shared_widgets/custom_button.dart';
+import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
 
 class ActivityConfirmRequestSheet extends StatelessWidget {
   const ActivityConfirmRequestSheet({super.key});
@@ -238,6 +239,9 @@ class ActivityConfirmRequestSheet extends StatelessWidget {
     ActivityRequest activity,
   ) async {
     if (provider.selectedDate != null && provider.selectedTime != null) {
+      final qr = Provider.of<QRScannerProvider>(context, listen: false);
+      final room = qr.scannedRoom;
+
       final newRequest = ActivityRequest(
         id: "ACT-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}",
         activityId: activity.activityId,
@@ -248,10 +252,13 @@ class ActivityConfirmRequestSheet extends StatelessWidget {
         activityDate: provider.selectedDate!,
         timeSlot: provider.selectedTime!.format(context),
         customerNotes: "",
-        status: "Pending",
+        status: "new",
         category: activity.category,
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
+        roomName: room?.roomName,
+        residentName: room?.guest?.guestName,
+        service: activity.activityName,
       );
       await provider.addRequest(newRequest);
       if (!context.mounted) return;

@@ -1,32 +1,43 @@
 import 'package:flutter/material.dart';
 import 'package:luxeli_app/features/bookings/models/booking_model.dart';
-// import 'package:dio/dio.dart';
-// import 'package:luxeli_app/core/constants/api_endpoints.dart';
+import '../../../core/services/api_client.dart';
+import '../../../core/constants/api_endpoints.dart';
+import '../../../core/constants/app_config.dart';
 
 class BookingProvider extends ChangeNotifier {
   final List<Booking> _bookings = [];
+  late final ApiClient _apiClient;
   bool _isLoading = false;
   String? _error;
   bool _isInitialized = false;
-  String? _accessToken;
 
   // Multi-step flow state
   int _currentStep = 1;
   DateTime? _selectedDate;
   TimeOfDay? _selectedTime;
-  Booking? _selectedBookingTemplate; // To hold the service being booked
+  Booking? _selectedBookingTemplate;
 
   // UI State
   bool _isSearchVisible = false;
   String _searchText = "";
   bool _isRequestInfoExpanded = true;
   bool _isServiceDetailsExpanded = true;
+  String? _partnerId;
+
+  BookingProvider(AppConfig config) : _apiClient = ApiClient(config);
 
   // Getters
   List<Booking> get bookings => [..._bookings];
   bool get isLoading => _isLoading;
   String? get error => _error;
   bool get isInitialized => _isInitialized;
+  String? get partnerId => _partnerId;
+
+  void setPartnerId(String? id) {
+    _partnerId = id;
+    notifyListeners();
+  }
+
   int get currentStep => _currentStep;
   DateTime? get selectedDate => _selectedDate;
   TimeOfDay? get selectedTime => _selectedTime;
@@ -54,8 +65,9 @@ class BookingProvider extends ChangeNotifier {
   }
 
   void setAccessToken(String? token) {
-    _accessToken = token;
-    debugPrint('Booking token set: $_accessToken');
+    if (token != null) {
+      _apiClient.setAuthToken(token);
+    }
     notifyListeners();
   }
 
@@ -104,60 +116,36 @@ class BookingProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Fetch bookings (frontend only example data for now)
   Future<void> fetchBookings() async {
-    _isLoading = true;
-    _error = null;
+    // Currently no specific endpoint for booking history identified
+    // Keeping it empty to avoid 400 errors
+    _isLoading = false;
     notifyListeners();
-
-    try {
-      // In a real app, you would use _dio to fetch data
-      // For now, we'll use mock data
-      await Future.delayed(const Duration(milliseconds: 500));
-
-      _bookings.clear();
-      _bookings.add(
-        Booking(
-          id: 'BK-9921',
-          serviceId: 'serv-1',
-          serviceName: 'Spa & Wellness',
-          serviceImage:
-              'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&w=800',
-          serviceDescription:
-              'Relax and rejuvenate with our signature massage.',
-          price: 20.0,
-          bookingDate: DateTime(2025, 8, 20),
-          timeSlot: '10:00 AM',
-          customerNotes: 'Qorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit int',
-          status: 'Confirmed',
-          category: 'Spa',
-          createdAt: DateTime.now(),
-          updatedAt: DateTime.now(),
-        ),
-      );
-
-      _isInitialized = true;
-    } catch (e) {
-      _error = e.toString();
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
   }
 
   Future<void> addBooking(Booking booking) async {
-    // Optimistic update
-    _bookings.insert(0, booking);
+    _isLoading = true;
     notifyListeners();
 
     try {
-      // Logic for backend call would go here
-      await Future.delayed(const Duration(milliseconds: 800));
+      final payload = booking.toJson(partnerId: _partnerId);
+      final resp = await _apiClient.post(
+        ApiEndpoints.bookingInternRequests,
+        body: payload,
+      );
+
+      if (!resp.success) {
+        throw Exception(resp.error ?? 'Failed to submit booking');
+      }
+
+      await fetchBookings();
+      resetFlow();
     } catch (e) {
-      _bookings.remove(booking);
       _error = e.toString();
-      notifyListeners();
       rethrow;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
     }
   }
 }

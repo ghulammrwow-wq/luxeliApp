@@ -143,6 +143,7 @@ class ActivityRequestCard extends StatelessWidget {
         textColor = const Color(0xFF1976D2);
         break;
       case 'pending':
+      case 'new':
         backgroundColor = const Color(0xFFFFF3E0);
         textColor = const Color(0xFFEF6C00);
         break;

@@ -19,14 +19,19 @@ class DeliveryItem {
 
   factory DeliveryItem.fromJson(Map<String, dynamic> json) {
     return DeliveryItem(
-      id: json['id'] as String? ?? json['_id'] as String? ?? '',
+      id: (json['id'] ?? json['_id'] ?? '').toString(),
       name:
-          json['name'] as String? ?? json['title'] as String? ?? 'Unknown Item',
-      image: json['image'] as String? ?? 'https://via.placeholder.com/150',
-      description: json['description'] as String? ?? '',
-      price: (json['price'] as num? ?? 0).toDouble(),
-      category: json['category'] as String? ?? 'All',
-      restaurantId: json['restaurantId'] as String? ?? '',
+          (json['name'] ??
+                  json['title'] ??
+                  json['itemName'] ??
+                  json['dishName'] ??
+                  '')
+              .toString(),
+      image: (json['image'] ?? json['imageUrl'] ?? '').toString(),
+      description: (json['description'] ?? '').toString(),
+      price: (json['price'] ?? json['itemPrice'] ?? 0).toDouble(),
+      category: (json['category'] ?? 'All').toString(),
+      restaurantId: (json['restaurantId'] ?? '').toString(),
     );
   }
 }

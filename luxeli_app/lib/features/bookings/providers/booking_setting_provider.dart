@@ -99,7 +99,7 @@ class BookingSettingProvider extends ChangeNotifier {
         return Booking(
           id: json['_id'] ?? '',
           serviceId: json['_id'] ?? '',
-          serviceName: json['serviceName'] ?? json['name'] ?? 'Unknown Service',
+          serviceName: json['serviceName'] ?? json['name'] ?? '',
           serviceImage:
               json['serviceImage'] ??
               json['image'] ??

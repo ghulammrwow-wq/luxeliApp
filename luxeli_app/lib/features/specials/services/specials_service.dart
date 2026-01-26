@@ -11,18 +11,27 @@ class SpecialsService {
   Future<ApiResponse> submitRequest({
     required String title,
     required String description,
+    String? partnerId,
   }) async {
     final payload = {
       'title': title,
       'description': description,
       'status': 'new',
     };
+    if (partnerId != null) {
+      payload['partnerId'] = partnerId;
+    }
     return api.post(ApiEndpoints.customizedServiceRequests, body: payload);
   }
 
-  Future<List<SpecialRequestModel>> fetchRequests() async {
+  Future<List<SpecialRequestModel>> fetchRequests({String? partnerId}) async {
     try {
-      final response = await api.get(ApiEndpoints.customizedServiceRequests);
+      String url = ApiEndpoints.customizedServiceRequests;
+      if (partnerId != null) {
+        url = '$url?partnerId=$partnerId';
+      }
+
+      final response = await api.get(url);
       if (response.success && response.data != null) {
         final data = response.data;
         List<dynamic> list = [];

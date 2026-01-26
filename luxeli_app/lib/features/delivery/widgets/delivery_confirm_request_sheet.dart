@@ -251,7 +251,7 @@ class DeliveryConfirmRequestSheet extends StatelessWidget {
                           deliveryDate: provider.selectedDate ?? DateTime.now(),
                           timeSlot:
                               provider.selectedTime?.format(context) ?? "ASAP",
-                          status: "Pending",
+                          status: "new",
                           customerNotes: "",
                           createdAt: DateTime.now(),
                           updatedAt: DateTime.now(),

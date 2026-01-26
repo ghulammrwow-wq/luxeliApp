@@ -18,7 +18,7 @@ class HousekeepingRequest {
     required this.id,
     required this.serviceType,
     required this.requestTime,
-    this.status = 'New',
+    this.status = 'new',
     this.notes, // Initialize notes
     this.roomId,
     this.partnerId,
@@ -59,8 +59,51 @@ class HousekeepingRequest {
   }
 
   Map<String, dynamic> toJson() {
+    String type = serviceType.toLowerCase().trim();
+
+    if (type == 'laundry') {
+      int totalPiece = 0;
+      List<String> serviceList = [];
+      if (items != null) {
+        serviceList = items!.keys.map((s) {
+          final normalized = s.toLowerCase().replaceAll(' ', '');
+          if (normalized == 'wash&iron') return 'wash&iron';
+          if (normalized == 'drycleaning') return 'dry cleaning';
+          if (normalized == 'other') return 'others';
+          return normalized;
+        }).toList();
+        totalPiece = items!.values.fold(0, (sum, q) => sum + q);
+      }
+
+      String? priority;
+      if (notes != null && notes!.contains('Priority:')) {
+        final match = RegExp(r'Priority:\s*([^,]+)').firstMatch(notes!);
+        final pValue = match?.group(1)?.toLowerCase().trim();
+        if (pValue == 'urgent' || pValue == 'high') {
+          priority = 'urgent';
+        } else if (pValue == 'normal') {
+          priority = 'medium';
+        } else if (pValue == 'low') {
+          priority = 'low';
+        }
+      }
+
+      return {
+        'service': 'laundry',
+        'roomName': roomName ?? 'luxury room',
+        'residentialName': guestName ?? 'ibraheem',
+        'services': serviceList,
+        'piece': totalPiece,
+        'pickup': requestTime.toIso8601String(),
+        'status': status,
+        'priority': priority ?? 'medium',
+        'notes': notes,
+        'partnerId': partnerId,
+      };
+    }
+
     // Map serviceType to backend's expected 'type' enum values
-    String backendType = serviceType.toLowerCase();
+    String backendType = type;
     if (backendType.contains('room') ||
         backendType.contains('refresh') ||
         backendType.contains('clean')) {
@@ -92,20 +135,35 @@ class HousekeepingRequest {
       'roomName': roomName,
       'guestName': guestName,
       'guestPhone': guestPhone,
-      'items': items,
+      'items': items != null
+          ? items!.entries
+                .map((e) => {'id': e.key, 'quantity': e.value})
+                .toList()
+          : null,
     };
   }
 
   factory HousekeepingRequest.fromJson(Map<String, dynamic> json) {
     // Determine service type with fallbacks for Specials (title) and Laundry (services list)
     String sType =
-        json['serviceType'] ?? json['type'] ?? json['cleaningType'] ?? '';
-    if (sType.isEmpty) {
+        (json['serviceType'] ??
+                json['type'] ??
+                json['service'] ??
+                json['cleaningType'] ??
+                '')
+            .toString();
+    if (sType.isEmpty || sType.toLowerCase() == 'null') {
       if (json['title'] != null) {
         sType = json['title'];
       } else if (json['services'] is List) {
         final services = json['services'] as List;
-        sType = services.map((s) => s['name'] ?? s['title'] ?? '').join(', ');
+        sType = services
+            .map((s) {
+              if (s is Map) return s['name'] ?? s['title'] ?? s['label'] ?? '';
+              return s.toString();
+            })
+            .where((s) => s.isNotEmpty)
+            .join(', ');
       }
     }
 
@@ -121,36 +179,62 @@ class HousekeepingRequest {
       rTime = DateTime.now();
     }
 
+    // Map items
+    Map<String, int>? mappedItems;
+    if (json['items'] != null) {
+      if (json['items'] is Map) {
+        mappedItems = Map<String, int>.from(json['items']);
+      } else if (json['items'] is List) {
+        mappedItems = {
+          for (var item in json['items'])
+            if (item is Map)
+              item['id']?.toString() ??
+                  item['name']?.toString() ??
+                  item['_id']?.toString() ??
+                  'unknown': item['quantity'] is int
+                  ? item['quantity']
+                  : int.tryParse(item['quantity']?.toString() ?? '1') ?? 1,
+        };
+      }
+    }
+
+    // Fallback for Laundry services list
+    if ((mappedItems == null || mappedItems.isEmpty) &&
+        json['services'] is List) {
+      final services = json['services'] as List;
+      final piece = json['piece'] ?? 1;
+      mappedItems = {
+        for (var s in services)
+          s.toString(): piece is int
+              ? piece
+              : int.tryParse(piece.toString()) ?? 1,
+      };
+    }
+
     return HousekeepingRequest(
-      id: json['_id'] ?? json['id'] ?? '',
+      id:
+          (json['requestNo'] ??
+                  json['orderId'] ??
+                  json['requestId'] ??
+                  json['id'] ??
+                  json['_id'] ??
+                  '')
+              .toString(),
       serviceType: sType,
       requestTime: rTime,
-      status: json['status'] ?? 'New',
+      status: json['status'] ?? 'new',
       notes: json['notes'] ?? json['requestedFor'] ?? json['description'],
       roomId: json['roomId'],
       partnerId: json['partnerId'],
-      roomName: json['roomName'],
-      guestName: json['guestName'],
+      roomName: json['roomName'] ?? json['room'],
+      guestName:
+          json['guestName'] ??
+          json['residentialName'] ??
+          json['name'] ??
+          json['fullName'],
       guestPhone: json['guestPhone'],
       cleaningType: json['cleaningType'],
-      items: json['items'] != null
-          ? (json['items'] is Map
-                ? Map<String, int>.from(json['items'])
-                : (json['items'] is List
-                      ? {
-                          for (var item in json['items'])
-                            if (item is Map)
-                              item['id']?.toString() ??
-                                  item['_id']?.toString() ??
-                                  'unknown': item['quantity'] is int
-                                  ? item['quantity']
-                                  : int.tryParse(
-                                          item['quantity']?.toString() ?? '1',
-                                        ) ??
-                                        1,
-                        }
-                      : null))
-          : null,
+      items: mappedItems,
     );
   }
 }

@@ -5,6 +5,10 @@ import 'package:luxeli_app/features/laundry/widgets/laundry_service_selector.dar
 import 'package:luxeli_app/features/laundry/widgets/laundry_unit_counter.dart';
 import 'package:luxeli_app/features/laundry/widgets/laundry_schedule_section.dart';
 import 'package:luxeli_app/shared_widgets/custom_button.dart';
+import 'package:luxeli_app/features/housekeeping/providers/housekeeping_provider.dart';
+import 'package:luxeli_app/features/housekeeping/models/housekeeping_model.dart';
+import 'package:luxeli_app/features/scanner/providers/qr_scanner_provider.dart';
+import 'package:luxeli_app/shared_widgets/custom_flushbar.dart';
 
 class RequestLaundryBottomSheet extends StatelessWidget {
   const RequestLaundryBottomSheet({super.key});
@@ -41,7 +45,10 @@ class RequestLaundryBottomSheet extends StatelessWidget {
               Expanded(
                 child: ListView(
                   controller: scrollController,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
                   children: [
                     _buildSubtitle(),
                     const SizedBox(height: 8),
@@ -50,14 +57,11 @@ class RequestLaundryBottomSheet extends StatelessWidget {
                     const LaundryUnitCounter(),
                     const SizedBox(height: 8),
                     const LaundryScheduleSection(),
-                    
-                   
-                    
                   ],
                 ),
               ),
-                _buildSubmitButton(context),
-                const SizedBox(height: 24),
+              _buildSubmitButton(context),
+              const SizedBox(height: 24),
             ],
           ),
         );
@@ -77,7 +81,6 @@ class RequestLaundryBottomSheet extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          
           Center(
             child: const Text(
               'Request Laundry',
@@ -119,11 +122,71 @@ class RequestLaundryBottomSheet extends StatelessWidget {
   }
 
   Widget _buildSubmitButton(BuildContext context) {
-    return CustomButton(
-      label: 'Send Request',
-      onPressed: () {
-        // Handle submission logic here
-        Navigator.pop(context);
+    return Consumer3<
+      LaundryUIProvider,
+      HousekeepingProvider,
+      QRScannerProvider
+    >(
+      builder: (context, laundryUI, housekeeping, qr, child) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: CustomButton(
+            label: 'Send Request',
+            onPressed: () async {
+              try {
+                final room = qr.scannedRoom;
+                // Map service index to label
+                final labels = [
+                  'Wash',
+                  'Wash & Iron',
+                  'Dry Cleaning',
+                  'Duvets',
+                  'Shoes',
+                  'Other',
+                ];
+                final serviceLabel =
+                    (laundryUI.selectedService >= 0 &&
+                        laundryUI.selectedService < labels.length)
+                    ? labels[laundryUI.selectedService]
+                    : 'Wash';
+
+                final request = HousekeepingRequest(
+                  id: '', // Will be handled by backend
+                  serviceType: 'Laundry',
+                  requestTime: DateTime.now(),
+                  notes:
+                      'Priority: ${laundryUI.priority}, Pickup: ${laundryUI.pickupDay}',
+                  roomId: room?.roomId,
+                  partnerId: room?.partnerId,
+                  roomName: room?.roomName ?? 'luxury room',
+                  guestName:
+                      qr.assignedGuest?.guestName ??
+                      room?.guest?.guestName ??
+                      'ibraheem',
+                  items: {serviceLabel: laundryUI.units},
+                );
+
+                await housekeeping.addRequest(request);
+                if (context.mounted) {
+                  CustomFlushbar.showSuccess(
+                    context,
+                    title: 'Success',
+                    message: 'Laundry request sent successfully',
+                  );
+                  Navigator.pop(context);
+                }
+              } catch (e) {
+                if (context.mounted) {
+                  CustomFlushbar.showError(
+                    context,
+                    title: 'Error',
+                    message: e.toString(),
+                  );
+                }
+              }
+            },
+          ),
+        );
       },
     );
   }

@@ -26,7 +26,7 @@ class HousekeepingRequestCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'ID : ${request.id.length > 5 ? request.id.substring(0, 5) : request.id}',
+                  'ID : ${request.id.length > 6 ? "#${request.id.substring(request.id.length - 6).toUpperCase()}" : request.id}',
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,

@@ -12,6 +12,9 @@ class ApiEndpoints {
   static const String bookingSettings =
       '$_baseUrl/api/partner/booking-settings';
 
+  static const String bookingInternRequests =
+      '$_baseUrl/api/partner/booking-intern-requests';
+
   static const String activityRequests =
       '$_baseUrl/api/partner/activity-requests';
 

@@ -88,11 +88,24 @@ class ActivitiesScreen extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: provider.isLoading
-                          ? const Center(child: CircularProgressIndicator())
-                          : provider.requests.isNotEmpty
-                          ? ActivityRequestList(requests: provider.requests)
-                          : _buildNoRequestsState(),
+                      child: RefreshIndicator(
+                        onRefresh: () => provider.fetchRequests(),
+                        color: Colors.transparent,
+                        backgroundColor: Colors.transparent,
+                        notificationPredicate: (notification) => true,
+                        child: provider.isLoading
+                            ? const Center(child: CircularProgressIndicator())
+                            : provider.requests.isNotEmpty
+                            ? ActivityRequestList(requests: provider.requests)
+                            : SingleChildScrollView(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                child: SizedBox(
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.5,
+                                  child: _buildNoRequestsState(),
+                                ),
+                              ),
+                      ),
                     ),
                   ],
                 ),

@@ -95,11 +95,25 @@ class SpecialsScreen extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: specialsProvider.isLoading
-                          ? const SizedBox.shrink() // Blank state for smoother UI
-                          : hasRequests
-                          ? SpecialRequestList(requests: specialRequests)
-                          : _buildNoRequestsState(),
+                      child: RefreshIndicator(
+                        onRefresh: () =>
+                            specialsProvider.fetchRequests(forceRefresh: true),
+                        color: Colors.transparent,
+                        backgroundColor: Colors.transparent,
+                        notificationPredicate: (notification) => true,
+                        child: specialsProvider.isLoading
+                            ? const SizedBox.shrink()
+                            : hasRequests
+                            ? SpecialRequestList(requests: specialRequests)
+                            : SingleChildScrollView(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                child: SizedBox(
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.5,
+                                  child: _buildNoRequestsState(),
+                                ),
+                              ),
+                      ),
                     ),
                   ],
                 ),

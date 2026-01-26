@@ -68,16 +68,18 @@ class ApiClient {
       debugPrint('GET Request: $url');
       debugPrint('GET Headers: $requestHeaders');
 
-      final response = await http.get(url, headers: requestHeaders);
+      final response = await http
+          .get(url, headers: requestHeaders)
+          .timeout(const Duration(seconds: 10));
 
       return _handleResponse(response);
     } catch (e) {
       debugPrint('GET request failed: $e');
-      return ApiResponse(
-        success: false,
-        statusCode: 0,
-        error: 'Network error: ${e.toString()}',
-      );
+      String errorMsg = 'Network error: ${e.toString()}';
+      if (e.toString().contains('TimeoutException')) {
+        errorMsg = 'Request timed out after 10 seconds. Please try again.';
+      }
+      return ApiResponse(success: false, statusCode: 0, error: errorMsg);
     }
   }
 
@@ -96,20 +98,22 @@ class ApiClient {
       debugPrint('POST Headers: $requestHeaders');
       debugPrint('POST Body: ${body != null ? jsonEncode(body) : "null"}');
 
-      final response = await http.post(
-        url,
-        headers: requestHeaders,
-        body: body != null ? jsonEncode(body) : null,
-      );
+      final response = await http
+          .post(
+            url,
+            headers: requestHeaders,
+            body: body != null ? jsonEncode(body) : null,
+          )
+          .timeout(const Duration(seconds: 10));
 
       return _handleResponse(response);
     } catch (e) {
       debugPrint('POST request failed: $e');
-      return ApiResponse(
-        success: false,
-        statusCode: 0,
-        error: 'Network error: ${e.toString()}',
-      );
+      String errorMsg = 'Network error: ${e.toString()}';
+      if (e.toString().contains('TimeoutException')) {
+        errorMsg = 'Request timed out after 10 seconds. Please try again.';
+      }
+      return ApiResponse(success: false, statusCode: 0, error: errorMsg);
     }
   }
 
@@ -123,20 +127,22 @@ class ApiClient {
       final url = Uri.parse(_buildUrl(endpoint));
       debugPrint('PATCH Request: $url');
 
-      final response = await http.patch(
-        url,
-        headers: _getHeaders(additionalHeaders: headers),
-        body: body != null ? jsonEncode(body) : null,
-      );
+      final response = await http
+          .patch(
+            url,
+            headers: _getHeaders(additionalHeaders: headers),
+            body: body != null ? jsonEncode(body) : null,
+          )
+          .timeout(const Duration(seconds: 10));
 
       return _handleResponse(response);
     } catch (e) {
       debugPrint('PATCH request failed: $e');
-      return ApiResponse(
-        success: false,
-        statusCode: 0,
-        error: 'Network error: ${e.toString()}',
-      );
+      String errorMsg = 'Network error: ${e.toString()}';
+      if (e.toString().contains('TimeoutException')) {
+        errorMsg = 'Request timed out after 10 seconds. Please try again.';
+      }
+      return ApiResponse(success: false, statusCode: 0, error: errorMsg);
     }
   }
 
@@ -150,20 +156,22 @@ class ApiClient {
       final url = Uri.parse(_buildUrl(endpoint));
       debugPrint('PUT Request: $url');
 
-      final response = await http.put(
-        url,
-        headers: _getHeaders(additionalHeaders: headers),
-        body: body != null ? jsonEncode(body) : null,
-      );
+      final response = await http
+          .put(
+            url,
+            headers: _getHeaders(additionalHeaders: headers),
+            body: body != null ? jsonEncode(body) : null,
+          )
+          .timeout(const Duration(seconds: 10));
 
       return _handleResponse(response);
     } catch (e) {
       debugPrint('PUT request failed: $e');
-      return ApiResponse(
-        success: false,
-        statusCode: 0,
-        error: 'Network error: ${e.toString()}',
-      );
+      String errorMsg = 'Network error: ${e.toString()}';
+      if (e.toString().contains('TimeoutException')) {
+        errorMsg = 'Request timed out after 10 seconds. Please try again.';
+      }
+      return ApiResponse(success: false, statusCode: 0, error: errorMsg);
     }
   }
 
@@ -176,19 +184,18 @@ class ApiClient {
       final url = Uri.parse(_buildUrl(endpoint));
       debugPrint('DELETE Request: $url');
 
-      final response = await http.delete(
-        url,
-        headers: _getHeaders(additionalHeaders: headers),
-      );
+      final response = await http
+          .delete(url, headers: _getHeaders(additionalHeaders: headers))
+          .timeout(const Duration(seconds: 10));
 
       return _handleResponse(response);
     } catch (e) {
       debugPrint('DELETE request failed: $e');
-      return ApiResponse(
-        success: false,
-        statusCode: 0,
-        error: 'Network error: ${e.toString()}',
-      );
+      String errorMsg = 'Network error: ${e.toString()}';
+      if (e.toString().contains('TimeoutException')) {
+        errorMsg = 'Request timed out after 10 seconds. Please try again.';
+      }
+      return ApiResponse(success: false, statusCode: 0, error: errorMsg);
     }
   }
 

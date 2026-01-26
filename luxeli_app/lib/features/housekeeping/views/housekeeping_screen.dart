@@ -110,11 +110,28 @@ class HousekeepingScreen extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: housekeepingProvider.isLoading
-                          ? const Center(child: CircularProgressIndicator())
-                          : hasRequests
-                          ? const HousekeepingList()
-                          : _buildNoRequestsState(),
+                      child: RefreshIndicator(
+                        onRefresh: () => housekeepingProvider.fetchRequests(
+                          roomId: qrProvider.scannedRoom?.roomId,
+                          partnerId: qrProvider.scannedRoom?.partnerId,
+                          forceRefresh: true,
+                        ),
+                        color: Colors.transparent,
+                        backgroundColor: Colors.transparent,
+                        notificationPredicate: (notification) => true,
+                        child: housekeepingProvider.isLoading
+                            ? const Center(child: CircularProgressIndicator())
+                            : hasRequests
+                            ? const HousekeepingList()
+                            : SingleChildScrollView(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                child: SizedBox(
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.5,
+                                  child: _buildNoRequestsState(),
+                                ),
+                              ),
+                      ),
                     ),
                   ],
                 ),

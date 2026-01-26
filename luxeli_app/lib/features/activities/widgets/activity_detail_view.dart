@@ -129,15 +129,15 @@ class ActivityDetailView extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               child: Column(
                 children: [
-                  _InfoRow(label: 'Service', value: 'Activity'),
+                  _InfoRow(label: 'Service', value: request.activityName),
                   const SizedBox(height: 12),
                   _InfoRow(label: 'ID', value: request.id),
                   const SizedBox(height: 12),
                   _InfoRow(
-                    label: 'Request Date',
+                    label: 'Requested Date',
                     value: DateFormat(
-                      'dd/MM/yyyy hh:mm a',
-                    ).format(request.createdAt),
+                      'dd/MM/yyyy',
+                    ).format(request.activityDate),
                   ),
                   const SizedBox(height: 12),
                   const _StatusHeader(),
@@ -146,8 +146,10 @@ class ActivityDetailView extends StatelessWidget {
                     time: DateFormat(
                       'dd/MM/yyyy hh:mm a',
                     ).format(request.updatedAt),
-                    status: request.status,
-                    isPending: request.status.toLowerCase() == 'pending',
+                    status: request.status.toUpperCase(),
+                    isPending:
+                        request.status.toLowerCase() == 'pending' ||
+                        request.status.toLowerCase() == 'new',
                   ),
                 ],
               ),

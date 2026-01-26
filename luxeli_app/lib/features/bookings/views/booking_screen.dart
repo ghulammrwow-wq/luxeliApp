@@ -22,11 +22,23 @@ class BookingScreen extends StatelessWidget {
           children: [
             _buildHeader(context),
             Expanded(
-              child: provider.isLoading
-                  ? const Center(child: CircularProgressIndicator())
-                  : provider.bookings.isNotEmpty
-                  ? BookingRequestList(bookings: provider.bookings)
-                  : _buildNoRequestsState(),
+              child: RefreshIndicator(
+                onRefresh: () => provider.fetchBookings(),
+                color: Colors.transparent,
+                backgroundColor: Colors.transparent,
+                notificationPredicate: (notification) => true,
+                child: provider.isLoading
+                    ? const Center(child: CircularProgressIndicator())
+                    : provider.bookings.isNotEmpty
+                    ? BookingRequestList(bookings: provider.bookings)
+                    : SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        child: SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.7,
+                          child: _buildNoRequestsState(),
+                        ),
+                      ),
+              ),
             ),
           ],
         ),

@@ -149,7 +149,12 @@ class QRScannerProvider extends ChangeNotifier {
                 // Store in SharedPreferences
                 final prefs = await SharedPreferences.getInstance();
                 await prefs.setString('auth_token', token);
-                debugPrint('💾 Token stored in SharedPreferences');
+                if (pId.isNotEmpty) {
+                  await prefs.setString('partner_id', pId);
+                }
+                debugPrint(
+                  '💾 Token and Partner ID stored in SharedPreferences',
+                );
 
                 // Assign to provider state
                 _roomToken = token;

@@ -12,6 +12,7 @@ class Booking {
   final String category;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final String? location;
 
   Booking({
     required this.id,
@@ -27,41 +28,68 @@ class Booking {
     required this.category,
     required this.createdAt,
     required this.updatedAt,
+    this.location,
   });
 
   // Create a Booking from JSON
   factory Booking.fromJson(Map<String, dynamic> json) {
     return Booking(
-      id: json['id'] as String,
-      serviceId: json['serviceId'] as String,
-      serviceName: json['serviceName'] as String,
-      serviceImage: json['serviceImage'] as String,
-      serviceDescription: json['serviceDescription'] as String,
-      price: (json['price'] as num).toDouble(),
-      bookingDate: DateTime.parse(json['bookingDate'] as String),
-      timeSlot: json['timeSlot'] as String,
-      customerNotes: json['customerNotes'] as String,
-      status: json['status'] as String,
-      category: json['category'] as String? ?? 'All',
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      id: (json['id'] ?? json['_id'] ?? '').toString(),
+      serviceId: (json['serviceId'] ?? json['_id'] ?? '').toString(),
+      serviceName: (json['serviceName'] ?? json['name'] ?? '').toString(),
+      serviceImage: (json['serviceImage'] ?? json['image'] ?? '').toString(),
+      serviceDescription:
+          (json['serviceDescription'] ?? json['description'] ?? '').toString(),
+      price: (json['price'] ?? json['servicePrice'] ?? 0).toDouble(),
+      bookingDate: json['bookingDate'] != null
+          ? DateTime.parse(json['bookingDate'])
+          : (json['startDate'] != null
+                ? DateTime.parse(json['startDate'])
+                : DateTime.now()),
+      timeSlot: (json['timeSlot'] ?? '').toString(),
+      customerNotes: (json['customerNotes'] ?? '').toString(),
+      status: (json['status'] ?? 'Pending').toString(),
+      category: (json['category'] ?? 'All').toString(),
+      createdAt: json['createdAt'] != null
+          ? DateTime.parse(json['createdAt'])
+          : DateTime.now(),
+      updatedAt: json['updatedAt'] != null
+          ? DateTime.parse(json['updatedAt'])
+          : DateTime.now(),
+      location: (json['serviceLocation'] ?? json['location'])?.toString(),
     );
   }
 
   // Convert a Booking to JSON
-  Map<String, dynamic> toJson() {
+  Map<String, dynamic> toJson({String? partnerId}) {
     return {
       'id': id,
       'serviceId': serviceId,
+      'name': serviceName, // Backend expects 'name'
       'serviceName': serviceName,
-      'serviceImage': serviceImage,
+      'category':
+          (category.toLowerCase().contains('club') ||
+              category.toLowerCase().contains('spa'))
+          ? 'spa/clubs'
+          : 'restaurant', // Backend expects mapped enum value
+      'description': serviceDescription, // Backend expects 'description'
       'serviceDescription': serviceDescription,
+      'serviceImage': serviceImage,
       'price': price,
+      'servicePrice': price, // Backend expects 'servicePrice'
       'bookingDate': bookingDate.toIso8601String(),
+      'startDate': bookingDate.toIso8601String(), // Backend expects 'startDate'
+      'endDate': bookingDate.toIso8601String(), // Backend expects 'endDate'
+      'reservationDate': bookingDate
+          .toIso8601String(), // Backend expects 'reservationDate'
       'timeSlot': timeSlot,
+      'reservationTime': timeSlot, // Backend expects 'reservationTime'
       'customerNotes': customerNotes,
       'status': status,
-      'category': category,
+      'serviceLocation':
+          location ?? 'Online', // Backend expects 'serviceLocation'
+      'location': location ?? 'Online',
+      'partnerId': partnerId,
       'createdAt': createdAt.toIso8601String(),
       'updatedAt': updatedAt.toIso8601String(),
     };
